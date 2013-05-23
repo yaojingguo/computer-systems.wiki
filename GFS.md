@@ -8,11 +8,6 @@ Figure 1 in the Paper.
 
 Data never move through the master.
 
-Metadata: 
-* The file and chunk namespaces (persistent on master)
-* The mapping from files to chunks (persistent on master)
-* The locations of each chunk's replicas (reported by slaves)
-
 Client interaction:
 
 1. Client translates the file name and byte offset into chunk index.
@@ -22,8 +17,12 @@ Client interaction:
 1. Client send a request (chunk handle and byte range) to one of the replicas.
 1. Client reads data from replica.
 
+Metadata: 
+* The file and chunk namespaces (persistent on master)
+* The mapping from files to chunks (persistent on master)
+* The locations of each chunk's replicas (reported by slaves)
 
-
+Data structures on master: fsimage (in Hadoop term) and operation log.
 
 
 ## References
