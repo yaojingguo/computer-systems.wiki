@@ -17,13 +17,21 @@ Client interaction:
 1. Client send a request (chunk handle and byte range) to one of the replicas.
 1. Client reads data from replica.
 
-Metadata: 
+Metadata (The first 2 parts are like ext3 inode): 
 * The file and chunk namespaces (persistent on master)
 * The mapping from files to chunks (persistent on master)
 * The locations of each chunk's replicas (reported by slaves)
 
 Data structures on master: fsimage (in Hadoop term) and operation log.
 
+## Consistency Model
+
+<table>
+<tr><td></td><td>Write</td><td>Record Append</td></tr>
+<tr><td>Serial success</td><td>defined</td></tr>
+<tr></tr>
+<tr></tr>
+<table>
 
 ## References
 * [Google File System](http://research.google.com/archive/gfs-sosp2003.pdf)
