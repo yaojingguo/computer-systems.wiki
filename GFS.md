@@ -28,9 +28,9 @@ Data structures on master: fsimage (in Hadoop term) and operation log.
 
 <table>
 <tr><td></td><td>Write</td><td>Record Append</td></tr>
-<tr><td>Serial success</td><td>defined</td></tr>
-<tr></tr>
-<tr></tr>
+<tr><td>Serial success</td><td>_defined_</td><td rowspan="2">_defined_ interspersed with inconsistent</td></tr>
+<tr><td>Concurrent success</td><td>consistent but undefined </td></tr>
+<tr><td>Failure</td><td colspan="2"></td></tr>
 <table>
 
 ## References
