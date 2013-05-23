@@ -7,7 +7,7 @@ Not comply with POSIX.
 Supported oprations: create, delete, open, close, read, write, snapshot and record append.
 
 ## Architecture
-Figure 1.
+![GFS Architecture](https://raw.github.com/yaojingguo/data-mining/master/images/google-file-system.png)
 
 Data never move through the master.
 
