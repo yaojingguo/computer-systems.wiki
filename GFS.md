@@ -22,7 +22,13 @@ Metadata (The first 2 parts are like ext3 inode):
 * The mapping from files to chunks (persistent on master)
 * The locations of each chunk's replicas (reported by slaves)
 
-Data structures on master: fsimage (in Hadoop term) and operation log.
+Data structures on master: in-memory state (fsimage in Hadoop term) and operation log ().
+
+| GFS             | HDFS       |
+|:-----------|------------:|
+| in-memory state | fsimage    |
+| operation log   | commit log |
+
 
 ## Consistency Model
 _consistent_: A file region is consistent if all clients will always see the same data, regardless of which replicas they read from.
