@@ -4,7 +4,7 @@ Don't comply with POSIX.
 Supported oprations: create, delete, open, close, read, write, snapshot and record append.
 
 ## Architecture
-Figure 1 in the Paper.
+Figure 1.
 
 Data never move through the master.
 
@@ -25,6 +25,8 @@ Metadata (The first 2 parts are like ext3 inode):
 Data structures on master: fsimage (in Hadoop term) and operation log.
 
 ## Consistency Model
+_consistent_: A file region is consistent if all clients will always see the same data, regardless of which replicas they read from.
+_defined_: A region is defined after a file data mutation if it is consistent and clients will see what the mutation writes in its entirety.
 
 <table>
 <th><td>Write</td><td>Record Append</td></th>
@@ -32,6 +34,27 @@ Data structures on master: fsimage (in Hadoop term) and operation log.
 <tr><td>Concurrent success</td><td>_consistent_ but _undefined_ </td></tr>
 <tr><td>Failure</td><td colspan="2">_inconsistent_</td></tr>
 <table>
+
+Record append
+  Semantics: _atomically at least once_ 
+
+How to ensure _defined_:
+
+* applying mutations to a chunk in the same order on all its replicas
+* using chunk version numbers to detect any replica that has become stale because it has missed mutations while its chunkserver was down.
+
+## System Interactions
+
+### Leases and Mutation Order
+The global mutation order is defined first by the lease grant order chosen by the
+master, and within a lease by the serial numbers assigned by the primary.
+
+### Write
+See Figure 2. 7 steps for a write. pipelined data flow.
+
+### Append
+
+### Stale replica detection
 
 ## References
 * [Google File System](http://research.google.com/archive/gfs-sosp2003.pdf)
