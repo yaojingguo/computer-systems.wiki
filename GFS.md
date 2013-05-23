@@ -14,6 +14,7 @@ Metadata:
 * The locations of each chunk's replicas (reported by slaves)
 
 Client interaction:
+
 1. Client translates the file name and byte offset into chunk index.
 1. Client send the file name and chunk index to the master.
 1. Master replies with the chunk handle and replica locations.
