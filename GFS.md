@@ -63,9 +63,24 @@ Append is similar to write. The complicate part is step 4.
 
 Check if the records fits. If yes, proceed. Otherwise, pad the last chunk and ask the client retry.
 
+### Snapshot
+Master revokes all the leases. Then wait for all the leases being revoked or expiring.
+Log the snapshot operation.
+Apply the snapshot operation by duplicating the metadata of the sources.
+
+Copy-on-write is used. 
+
 ### Stale replica detection
+Detection: increase chunk version number whenever granting a chunk lease.  
+Client cache refresh:
+- Cache timeout
+- Open operation
+- Informing client the lease holder
 
+Chunkserver:
+- Be informed of chunk version number when copying
 
+When reading stale data happens?
 
 ## References
 * [Google File System](http://research.google.com/archive/gfs-sosp2003.pdf)
