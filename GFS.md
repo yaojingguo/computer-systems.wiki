@@ -1,6 +1,9 @@
+## Development
+Developed by 3 developers in 1 year.
+
 ## Interface
 
-Don't comply with POSIX.
+Not comply with POSIX.
 Supported oprations: create, delete, open, close, read, write, snapshot and record append.
 
 ## Architecture
@@ -76,6 +79,11 @@ Client cache refresh:
 - Cache timeout
 - Open operation
 - Informing client the lease holder
+
+## Evolution of GFS
+Simple master -> Multi-cell (like HDFS federation) 
+Small files? 1) Pack a bound of files together 2) Multi masters.
+Master failover. Google can do it in tens of seconds.
 
 Chunkserver:
 - Be informed of chunk version number when copying
