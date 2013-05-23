@@ -50,11 +50,16 @@ The global mutation order is defined first by the lease grant order chosen by th
 master, and within a lease by the serial numbers assigned by the primary.
 
 ### Write
-See Figure 2. 7 steps for a write. pipelined data flow.
+A write is a per-chunk operation.See Figure 2. 7 steps for a write. Steps 4-7 is similar to the steps specified by a replicated state machine .pipelined data flow.
 
 ### Append
+Append is similar to write. The complicate part is step 4.
+
+Check if the records fits. If yes, proceed. Otherwise, pad the last chunk and ask the client retry.
 
 ### Stale replica detection
+
+
 
 ## References
 * [Google File System](http://research.google.com/archive/gfs-sosp2003.pdf)
