@@ -1,1 +1,2 @@
-Welcome to the data-mining wiki!
+- [GFS](GFS)
+- [Bigtable](Bigtable)
