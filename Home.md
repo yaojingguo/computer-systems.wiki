@@ -1,2 +1,2 @@
-- [GFS](GFS)
-- [Bigtable](Bigtable)
+- [GFS](wiki/GFS)
+- [Bigtable](wiki/Bigtable)
