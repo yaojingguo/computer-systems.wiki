@@ -60,6 +60,8 @@ master, and within a lease by the serial numbers assigned by the primary.
 
 ### Write
 A write is a per-chunk operation.See Figure 2. 7 steps for a write. Steps 4-7 is similar to the steps specified by a replicated state machine .pipelined data flow.
+![write](https://raw.github.com/yaojingguo/data-mining/master/images/write.png)
+
 
 ### Append
 Append is similar to write. The complicate part is step 4.
