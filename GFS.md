@@ -27,7 +27,7 @@ Data structures on master: fsimage (in Hadoop term) and operation log.
 ## Consistency Model
 
 <table>
-<tr><td></td><td>Write</td><td>Record Append</td></tr>
+<th><td></td><td>Write</td><td>Record Append</td></th>
 <tr><td>Serial success</td><td>_defined_</td><td rowspan="2">_defined_ interspersed with inconsistent</td></tr>
 <tr><td>Concurrent success</td><td>_consistent_ but _undefined_ </td></tr>
 <tr><td>Failure</td><td colspan="2">_inconsistent_</td></tr>
