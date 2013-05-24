@@ -70,9 +70,9 @@ Append is similar to write. The complicate part is step 4.
 Check if the records fits. If yes, proceed. Otherwise, pad the last chunk and ask the client retry.
 
 ### Snapshot
-Master revokes all the leases. Then wait for all the leases being revoked or expiring.
-Log the snapshot operation.
-Apply the snapshot operation by duplicating the metadata of the sources.
+* Master revokes all the leases. Then wait for all the leases being revoked or expiring.
+* Log the snapshot operation.
+* Apply the snapshot operation by duplicating the metadata of the sources.
 
 Copy-on-write is used. 
 
