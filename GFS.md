@@ -62,7 +62,6 @@ master, and within a lease by the serial numbers assigned by the primary.
 A write is a per-chunk operation.See Figure 2. 7 steps for a write. Steps 4-7 is similar to the steps specified by a replicated state machine .pipelined data flow.
 ![write](https://raw.github.com/yaojingguo/data-mining/master/images/write.png)
 
-Question: what is the commit point of a write and a record point?
 
 ### Append
 Append is similar to write. The complicate part is step 4.
@@ -83,34 +82,18 @@ Client cache refresh:
 - Open operation
 - Informing client the lease holder
 
+## Evolution of GFS
+- Simple master -> Multi-cell (like HDFS federation) 
+- Small files? 
+ - Pack a bound of files together 
+ - Multi masters.
+- Master failover. Google can do it in tens of seconds.
+
 Chunkserver:
 - Be informed of chunk version number when copying
 
 When reading stale data happens?
 
-## Evolution of GFS
-- Simple master -> Multi-cell (like HDFS federation) 
-- Small files? 
-  - Pack a bound of files together (like HDFS HAR)
-  - Multi masters.
-- Master failover. Google can do it in tens of seconds.
-- Supporting user-facing, latency-sensitive applications on top of a system
-  initially designed for batch-system throughput.
-  - Two logging threads
-  - Colossus
-- Consistency
-  - A single writer per file?
-- Snapshot
-
-## Colossus
-- Next-generation cluster-level file system
-- Automatically sharded metadata layer
-- Data typically written using Reed-Solomon (1.5x)
-- Client-driven replication, encoding and replication
-- Metadata space has enabled availability analyses
-
 ## References
 * [Google File System](http://research.google.com/archive/gfs-sosp2003.pdf)
 * [GFS: Evolution on Fast-forward](http://queue.acm.org/detail.cfm?id=1594206)
-* http://www.quora.com/HDFS/Is-HDFS-way-behind-GFS-If-yes-how-so
-* http://highscalability.com/blog/2010/9/11/googles-colossus-makes-search-real-time-by-dumping-mapreduce.html
