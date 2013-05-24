@@ -100,7 +100,7 @@ When reading stale data happens?
   - Colossus
 - Consistency
   - A single writer per file?
-- Snapshot
+
 
 ## Colossus
 - Automatically sharded metadata layer
