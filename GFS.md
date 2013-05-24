@@ -34,8 +34,8 @@ Data structures on master: in-memory state (fsimage in Hadoop term) and operatio
 
 
 ## Consistency Model
-_consistent_: A file region is consistent if all clients will always see the same data, regardless of which replicas they read from.
-_defined_: A region is defined after a file data mutation if it is consistent and clients will see what the mutation writes in its entirety.
+* _consistent_: A file region is consistent if all clients will always see the same data, regardless of which replicas they read from.
+* _defined_: A region is defined after a file data mutation if it is consistent and clients will see what the mutation writes in its entirety.
 
 <table>
 <th><td>Write</td><td>Record Append</td></th>
