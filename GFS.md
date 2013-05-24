@@ -62,6 +62,7 @@ master, and within a lease by the serial numbers assigned by the primary.
 A write is a per-chunk operation.See Figure 2. 7 steps for a write. Steps 4-7 is similar to the steps specified by a replicated state machine .pipelined data flow.
 ![write](https://raw.github.com/yaojingguo/data-mining/master/images/write.png)
 
+Question: what is the commit point of a write and a record point?
 
 ### Append
 Append is similar to write. The complicate part is step 4.
@@ -85,9 +86,18 @@ Client cache refresh:
 ## Evolution of GFS
 - Simple master -> Multi-cell (like HDFS federation) 
 - Small files? 
- - Pack a bound of files together 
- - Multi masters.
+  - Pack a bound of files together 
+  - Multi masters.
 - Master failover. Google can do it in tens of seconds.
+- Supporting user-facing, latency-sensitive applications on top of a system
+  initially designed for batch-system throughput.
+  - Two logging threads
+  - A new version of GFS
+- Consistency
+  - A single writer per file?
+- Snapshot
+
+  
 
 Chunkserver:
 - Be informed of chunk version number when copying
