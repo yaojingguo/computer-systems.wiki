@@ -83,9 +83,11 @@ Client cache refresh:
 - Informing client the lease holder
 
 ## Evolution of GFS
-Simple master -> Multi-cell (like HDFS federation) 
-Small files? 1) Pack a bound of files together 2) Multi masters.
-Master failover. Google can do it on the order of tens of seconds.
+- Simple master -> Multi-cell (like HDFS federation) 
+- Small files? 
+ - Pack a bound of files together 
+ - Multi masters.
+- Master failover. Google can do it in tens of seconds.
 
 Chunkserver:
 - Be informed of chunk version number when copying
