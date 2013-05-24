@@ -103,7 +103,6 @@ When reading stale data happens?
 - Snapshot
 
 ## Colossus
-- Next-generation cluster-level file system
 - Automatically sharded metadata layer
 - Data typically written using Reed-Solomon (1.5x)
 - Client-driven replication, encoding and replication
