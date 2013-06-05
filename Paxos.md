@@ -1,25 +1,6 @@
-## Terminology
-### Synchronous vs. Asynchronous Systems
-In a synchronous system, there are bounds on:
-- Time of computation
-- Time of message deliver
- 
-An asynchronous system is one that is not synchronous.
-
-## Algorithm Properties
-- Safety
-- Not liveness
-
-## Problems
-* Describe a scenario for not being liveness. 
-* What is the commit point? After the commit point, how is the chosen value is 
-  ensured
+## Questions
+ * What is the commit point? After the commit point, how is the chosen value is ensured
    to be chosen?
-
-Three acceptors: 1, 2, 3. Acceptor 1 accepts (n\_a=1, v\_a=A). Then the proposor 
-dies. Another proposor start a new Paxos. If it proposes to 2 and 3, it can 
-chose a new value. If it proposes to 1 and 2, it will learn (v\_a=A). Is this 
-scenario correct?
 
 ## Reference 
 * [Paxos Made Simple](http://research.microsoft.com/en-us/um/people/lamport/pubs/paxos-simple.pdf)
