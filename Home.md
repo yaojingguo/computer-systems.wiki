@@ -4,7 +4,7 @@ Level 1:
 - [GFS](wiki/GFS)
 - [Bigtable](wiki/Bigtable)
 - Zookeeper
-- Paxos
+- [Paxos](wiki/Paxos)
 - Dynamo
 - Spanner
 
