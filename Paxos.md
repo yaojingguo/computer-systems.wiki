@@ -14,7 +14,11 @@ An asynchronous system is one that is not synchronous.
 * Describe a scenario for not being liveness. 
 * What is the commit point? After the commit point, how is the chosen value is 
   ensured to be chosen?
-* Why the extra instance of Paxos in Section 5.1 of Paxos Made Live?
+### Paxos Made Live
+* Why the extra instance of Paxos in Section 5.1?
+* How does the master lease works in Section 5.2?
+* How to expend the concept of leases to all replicas?
+* Why Epoch numbers?
 
 Three acceptors: 1, 2, 3. Acceptor 1 accepts (n\_a=1, v\_a=A). Then the proposor 
 dies. Another proposor start a new Paxos. If it proposes to 2 and 3, it can 
