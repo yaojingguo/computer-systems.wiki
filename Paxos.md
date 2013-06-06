@@ -13,8 +13,8 @@ An asynchronous system is one that is not synchronous.
 ## Problems
 * Describe a scenario for not being liveness. 
 * What is the commit point? After the commit point, how is the chosen value is 
-  ensured
-   to be chosen?
+  ensured to be chosen?
+* Why the extra instance of Paxos in Section 5.1 of Paxos Made Live?
 
 Three acceptors: 1, 2, 3. Acceptor 1 accepts (n\_a=1, v\_a=A). Then the proposor 
 dies. Another proposor start a new Paxos. If it proposes to 2 and 3, it can 
@@ -26,3 +26,4 @@ scenario correct?
 * [6.033 video](http://techtv.mit.edu/videos/18986)
 * [6.033 slides](http://web.mit.edu/6.033/2012/wwwdocs/lec/s20.pdf)
 * [Paxos wikipedia page](http://en.wikipedia.org/wiki/Paxos_(computer_science)
+* [Paxos Made Live](http://research.google.com/archive/paxos_made_live.pdf)
