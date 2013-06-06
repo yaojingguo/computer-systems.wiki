@@ -15,6 +15,12 @@ An asynchronous system is one that is not synchronous.
 * What is the commit point? After the commit point, how is the chosen value is 
   ensured to be chosen?
 
+### Paxos Made Simple
+* Recite how P2c ensure P2b?
+* Why "To maintain the invariance of P2c , a proposer that wants to issue a proposal numbered n must learn the highest-numbered proposal with number less than n, if any, that has been or **will be** accepted by each acceptor in some majority of acceptors".
+* Why "Note that the proposer can always abandon a proposal and forget all about it—as long as **it never tries to issue another proposal with the same number**"
+* Why "The leader could take the next two commands requested by clients to be commands 136 and 137."
+
 ### Paxos Made Live
 * Why the extra instance of Paxos in Section 5.1?
 * How does the master lease works in Section 5.2?
