@@ -10,7 +10,12 @@ An asynchronous system is one that is not synchronous.
 - Safety
 - Not liveness
 
+## Main Content
+A walk-through of Paxos Made Simple.
+
 ## Problems
+[6.824 paper questions](http://pdos.csail.mit.edu/6.824/questions.html?q=qpaxos) and [lecture examples](http://pdos.csail.mit.edu/6.824/notes/l05.txt)
+
 * Describe a scenario for not being liveness. 
 * What is the commit point? After the commit point, how is the chosen value is 
   ensured to be chosen?
