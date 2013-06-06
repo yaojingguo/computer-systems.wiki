@@ -14,6 +14,7 @@ An asynchronous system is one that is not synchronous.
 * Describe a scenario for not being liveness. 
 * What is the commit point? After the commit point, how is the chosen value is 
   ensured to be chosen?
+
 ### Paxos Made Live
 * Why the extra instance of Paxos in Section 5.1?
 * How does the master lease works in Section 5.2?
