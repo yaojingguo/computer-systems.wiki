@@ -52,3 +52,5 @@ scenario correct?
 * [Paxos wikipedia page](http://en.wikipedia.org/wiki/Paxos_(computer_science)
 * [Paxos Made Live](http://research.google.com/archive/paxos_made_live.pdf)
 * [consensus made simple](http://www.searchtb.com/2013/06/consensus-made-simple-2.html?spm=0.0.0.0.gplaUX)
+* [6.824 Lecture Notes](http://pdos.csail.mit.edu/6.824/notes/l05.txt)
+* [6.824 Paper Question](http://pdos.csail.mit.edu/6.824/questions.html?q=qpaxos)
