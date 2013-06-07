@@ -16,6 +16,12 @@ A walk-through of Paxos Made Simple.
 ## Problems
 [6.824 paper questions](http://pdos.csail.mit.edu/6.824/questions.html?q=qpaxos) and [lecture examples](http://pdos.csail.mit.edu/6.824/notes/l05.txt)
 
+Suppose that the acceptors are A, B, and C. A and B are also proposers. How does Paxos ensure that the following sequence of events can't happen? What actually happens, and which value is ultimately chosen?
+- A sends prepare requests with proposal number 1, and gets responses from A, B, and C.
+- A sends accept(1, "foo") to A and C and gets responses from both. Because a majority accepted, A thinks that "foo" has been chosen. However, A crashes before sending an accept to B.
+- B sends prepare messages with proposal number 2, and gets responses from B and C.
+- B sends accept(2, "bar") messages to B and C and gets responses from both, so B thinks that "bar" has been chosen.
+
 * Describe a scenario for not being liveness. 
 * What is the commit point? After the commit point, how is the chosen value is 
   ensured to be chosen?
