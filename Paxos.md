@@ -14,18 +14,13 @@ An asynchronous system is one that is not synchronous.
 A walk-through of Paxos Made Simple.
 
 ## Problems
+[6.824 paper questions](http://pdos.csail.mit.edu/6.824/questions.html?q=qpaxos) and [lecture examples](http://pdos.csail.mit.edu/6.824/notes/l05.txt)
 
-### 6.824 Questions
-Suppose that the acceptors are A, B, and C. A and B are also proposers. How does Paxos ensure that the following sequence of events can't happen? What actually happens, and which value is ultimately chosen?
-- A sends prepare requests with proposal number 1, and gets responses from A, B, and C.
-- A sends accept(1, "foo") to A and C and gets responses from both. Because a majority accepted, A thinks that "foo" has been chosen. However, A crashes before sending an accept to B.
-- B sends prepare messages with proposal number 2, and gets responses from B and C.
-- B sends accept(2, "bar") messages to B and C and gets responses from both, so B thinks that "bar" has been chosen.
-
-### Paxos Made Simple
 * Describe a scenario for not being liveness. 
 * What is the commit point? After the commit point, how is the chosen value is 
   ensured to be chosen?
+
+### Paxos Made Simple
 * Recite how P2c ensure P2b?
 * Why "To maintain the invariance of P2c , a proposer that wants to issue a proposal numbered n must learn the highest-numbered proposal with number less than n, if any, that has been or **will be** accepted by each acceptor in some majority of acceptors".
 * Why "Note that the proposer can always abandon a proposal and forget all about it—as long as **it never tries to issue another proposal with the same number**"
