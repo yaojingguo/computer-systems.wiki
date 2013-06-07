@@ -43,3 +43,4 @@ scenario correct?
 * [6.033 slides](http://web.mit.edu/6.033/2012/wwwdocs/lec/s20.pdf)
 * [Paxos wikipedia page](http://en.wikipedia.org/wiki/Paxos_(computer_science)
 * [Paxos Made Live](http://research.google.com/archive/paxos_made_live.pdf)
+* [consensus made simple](http://www.searchtb.com/2013/06/consensus-made-simple-2.html?spm=0.0.0.0.gplaUX)
