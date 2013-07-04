@@ -59,7 +59,7 @@ How to ensure _defined_:
 The global mutation order is defined first by the lease grant order chosen by the
 master, and within a lease by the serial numbers assigned by the primary.
 
-### Write
+#### Write
 A write is a per-chunk operation.See Figure 2. 7 steps for a write. Steps 4-7 is 
 similar to the steps specified by a replicated state machine .pipelined data 
 flow.
@@ -68,7 +68,7 @@ flow.
 
 Question: what is the commit point of a write and a record point?
 
-### 3.3 Append
+### 3.3 Atomic Record Appends
 Append is similar to write. The complicate part is step 4.
 
 Check if the records fits. If yes, proceed. Otherwise, pad the last chunk and ask the client retry.
@@ -81,8 +81,15 @@ Check if the records fits. If yes, proceed. Otherwise, pad the last chunk and as
 Copy-on-write is used. 
 
 ## 4. MASTER OPERATION
+1. Namespace operations.
+1. Chunk replicas management.
 
 ### 4.1 Namespace Management and Locking
+Namespace:
+- No per-directory data
+- A lookup table from full pathnames to metadata
+- Each node has a read-write lock. Hierarchial locking.
+
 
 ### 4.5 Stale Deplica Detection
 Detection: increase chunk version number whenever granting a chunk lease.  
@@ -110,7 +117,7 @@ When reading stale data happens?
   - A single writer per file?
 
 
-## Colossus
+### Colossus
 - Automatically sharded metadata layer
 - Data typically written using Reed-Solomon (1.5x)
 - Client-driven replication, encoding and replication
