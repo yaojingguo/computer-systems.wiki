@@ -1,12 +1,13 @@
 ## Development
 Developed by 3 developers in 1 year.
 
-## Interface
+# 2. DESIGN OVERVIEW
+## 2.1 Interface
 
 Not comply with POSIX.
 Supported oprations: create, delete, open, close, read, write, snapshot and record append.
 
-## Architecture
+## 2.2 Architecture
 ![GFS Architecture](https://raw.github.com/yaojingguo/data-mining/master/images/google-file-system.png)
 
 Data never move through the master.
@@ -33,7 +34,7 @@ Data structures on master: in-memory state (fsimage in Hadoop term) and operatio
 | operation log   | commit log |
 
 
-## Consistency Model
+## 2.7 Consistency Model
 * _consistent_: A file region is consistent if all clients will always see the same data, regardless of which replicas they read from.
 * _defined_: A region is defined after a file data mutation if it is consistent and clients will see what the mutation writes in its entirety.
 
@@ -52,7 +53,7 @@ How to ensure _defined_:
 * applying mutations to a chunk in the same order on all its replicas
 * using chunk version numbers to detect any replica that has become stale because it has missed mutations while its chunkserver was down.
 
-## System Interactions
+## SYSTEM INTERACTIONS
 
 ### Leases and Mutation Order
 The global mutation order is defined first by the lease grant order chosen by the
