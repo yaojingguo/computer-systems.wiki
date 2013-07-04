@@ -1,13 +1,13 @@
 ## Development
 Developed by 3 developers in 1 year.
 
-# 2. DESIGN OVERVIEW
-## 2.1 Interface
+## 2. DESIGN OVERVIEW
+### 2.1 Interface
 
 Not comply with POSIX.
 Supported oprations: create, delete, open, close, read, write, snapshot and record append.
 
-## 2.2 Architecture
+### 2.2 Architecture
 ![GFS Architecture](https://raw.github.com/yaojingguo/data-mining/master/images/google-file-system.png)
 
 Data never move through the master.
@@ -34,7 +34,7 @@ Data structures on master: in-memory state (fsimage in Hadoop term) and operatio
 | operation log   | commit log |
 
 
-## 2.7 Consistency Model
+### 2.7 Consistency Model
 * _consistent_: A file region is consistent if all clients will always see the same data, regardless of which replicas they read from.
 * _defined_: A region is defined after a file data mutation if it is consistent and clients will see what the mutation writes in its entirety.
 
@@ -53,31 +53,38 @@ How to ensure _defined_:
 * applying mutations to a chunk in the same order on all its replicas
 * using chunk version numbers to detect any replica that has become stale because it has missed mutations while its chunkserver was down.
 
-## SYSTEM INTERACTIONS
+## 3. SYSTEM INTERACTIONS
 
-### Leases and Mutation Order
+### 3.1 Leases and Mutation Order
 The global mutation order is defined first by the lease grant order chosen by the
 master, and within a lease by the serial numbers assigned by the primary.
 
 ### Write
-A write is a per-chunk operation.See Figure 2. 7 steps for a write. Steps 4-7 is similar to the steps specified by a replicated state machine .pipelined data flow.
+A write is a per-chunk operation.See Figure 2. 7 steps for a write. Steps 4-7 is 
+similar to the steps specified by a replicated state machine .pipelined data 
+flow.
+
 ![write](https://raw.github.com/yaojingguo/data-mining/master/images/write.png)
 
 Question: what is the commit point of a write and a record point?
 
-### Append
+### 3.3 Append
 Append is similar to write. The complicate part is step 4.
 
 Check if the records fits. If yes, proceed. Otherwise, pad the last chunk and ask the client retry.
 
-### Snapshot
+### 3.4 Snapshot
 * Master revokes all the leases. Then wait for all the leases being revoked or expiring.
 * Log the snapshot operation.
 * Apply the snapshot operation by duplicating the metadata of the sources.
 
 Copy-on-write is used. 
 
-### Stale replica detection
+## 4. MASTER OPERATION
+
+### 4.1 Namespace Management and Locking
+
+### 4.5 Stale Deplica Detection
 Detection: increase chunk version number whenever granting a chunk lease.  
 Client cache refresh:
 - Cache timeout
