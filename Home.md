@@ -3,9 +3,8 @@ Level 1:
 - [MapReduce](wiki/MapReduce)
 - [GFS](wiki/GFS)
 - [Bigtable](wiki/Bigtable)
-- Zookeeper
 - [Paxos](wiki/Paxos)
-- Dynamo
+- [Dynamo](wiki/Dynamo)
 - Spanner
 
 Level 2:
