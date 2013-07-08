@@ -5,7 +5,7 @@ Level 1:
 - [Bigtable](wiki/Bigtable)
 - [Paxos](wiki/Paxos)
 - [Dynamo](wiki/Dynamo)
-- Spanner
+- [Spanner](wiki/Spanner)
 
 Level 2:
 
