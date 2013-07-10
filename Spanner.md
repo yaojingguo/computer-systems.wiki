@@ -14,3 +14,8 @@
 #### 4.2.2 Read-Only Transactions
 #### 4.2.3 Schema-Change Transactions
 #### 4.4.4 Refinements
+## References
+* [OSDI12](https://www.usenix.org/conference/osdi12/elmo-building-globally-distributed-highly-available-database)
+* [DSRG Post](http://pdos.csail.mit.edu/dsrg/blog/2013/05/30/spanner/)
+* [6.824 Notes](http://pdos.csail.mit.edu/6.824/notes/l07.txt)
+* [6.830 Notes](http://db.csail.mit.edu/6.830/lectures/lec21-notes.pdf)
