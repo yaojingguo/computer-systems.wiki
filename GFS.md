@@ -5,8 +5,10 @@ Developed by 3 developers in 1 year.
 ### 2.1 Interface
 
 Not comply with POSIX.
-Supported oprations: create, delete, open, close, read, write, snapshot and record append. For example, 
-POSIX write can write a data of arbitrary size in a single operation. However, GFS write must beak a write straddling a boundary must be broken down into multiple write operations. 
+Supported oprations: create, delete, open, close, read, write, snapshot and 
+record append. For example, POSIX write can write a data of an arbitrary size in 
+a single operation. However, GFS write must beak a write straddling a chunk 
+boundary must be broken down into multiple write operations. 
 
 ### 2.2 Architecture
 ![GFS Architecture](https://raw.github.com/yaojingguo/data-mining/master/images/google-file-system.png)
@@ -36,8 +38,10 @@ Data structures on master: in-memory state (fsimage in Hadoop term) and operatio
 
 
 ### 2.7 Consistency Model
-* _consistent_: A file region is consistent if all clients will always see the same data, regardless of which replicas they read from.
-* _defined_: A region is defined after a file data mutation if it is consistent and clients will see what the mutation writes in its entirety.
+* _consistent_: A file region is consistent if all clients will always see the 
+  same data, regardless of which replicas they read from.
+* _defined_: A region is defined after a file data mutation if it is consistent 
+  and clients will see what the mutation writes in its entirety.
 
 <table>
 <th><td>Write</td><td>Record Append</td></th>
@@ -52,7 +56,8 @@ Record append
 How to ensure _defined_:
 
 * applying mutations to a chunk in the same order on all its replicas
-* using chunk version numbers to detect any replica that has become stale because it has missed mutations while its chunkserver was down.
+* using chunk version numbers to detect any replica that has become stale 
+  because it has missed mutations while its chunkserver was down.
 
 ## 3. SYSTEM INTERACTIONS
 
@@ -67,7 +72,14 @@ flow.
 
 ![write](https://raw.github.com/yaojingguo/data-mining/master/images/write.png)
 
-Question: what is the commit point of a write and a record point?
+Question: what is the commit point of a write and a record append?
+There is not a commit point for a write as a whole. Every replica of data chunk 
+being written has a commit point. Primary's commit point is mutation application 
+in step-4.  Secondary replicas' commit point is mutation application in step-5.  
+Primary's commit point always happens before secondary replicas' commit point.
+
+There is a commit point for a record append as a whole. After the client receive 
+success reply from the primary, a record append is committed.
 
 ### 3.3 Atomic Record Appends
 Append is similar to write. The complicate part is step 4.
