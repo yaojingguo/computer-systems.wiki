@@ -72,7 +72,8 @@ flow.
 
 ![write](https://raw.github.com/yaojingguo/data-mining/master/images/write.png)
 
-Question: what is the commit point of a write and a record append?
+- Question: what is the commit point of a write and a record append?
+
 There is not a commit point for a write as a whole. Every replica of data chunk 
 being written has a commit point. Primary's commit point is mutation application 
 in step-4.  Secondary replicas' commit point is mutation application in step-5. 
