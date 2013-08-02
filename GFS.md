@@ -5,7 +5,8 @@ Developed by 3 developers in 1 year.
 ### 2.1 Interface
 
 Not comply with POSIX.
-Supported oprations: create, delete, open, close, read, write, snapshot and record append.
+Supported oprations: create, delete, open, close, read, write, snapshot and record append. For example, 
+POSIX write can write a data of arbitrary size in a single operation. However, GFS write must beak a write straddling a boundary must be broken down into multiple write operations. 
 
 ### 2.2 Architecture
 ![GFS Architecture](https://raw.github.com/yaojingguo/data-mining/master/images/google-file-system.png)
