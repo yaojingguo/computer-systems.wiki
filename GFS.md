@@ -75,7 +75,7 @@ flow.
 Question: what is the commit point of a write and a record append?
 There is not a commit point for a write as a whole. Every replica of data chunk 
 being written has a commit point. Primary's commit point is mutation application 
-in step-4.  Secondary replicas' commit point is mutation application in step-5.  
+in step-4.  Secondary replicas' commit point is mutation application in step-5. 
 Primary's commit point always happens before secondary replicas' commit point.
 
 There is a commit point for a record append as a whole. After the client receive 
