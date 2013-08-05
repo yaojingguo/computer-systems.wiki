@@ -5,5 +5,5 @@
 - [Paxos](wiki/Paxos)
 - [Dynamo](wiki/Dynamo)
 - [Spanner](wiki/Spanner)
-- Time and Clocks
+- [Time and Clocks](wiki/Time)
 - Consistency
