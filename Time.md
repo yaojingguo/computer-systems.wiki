@@ -1,7 +1,20 @@
 ## Logical Clocks
-Clock Condition.  For any events a, b: `if a --> b then C(a) < C(b)`.
-Since `A--> B` is equivalent to `!B --> `!A. We have: `if C(a> >= C(b) then a 
-!--> b`.
+Clock Condition.  For any events `a`, `b`: `if a --> b then C(a) < C(b)`.
+Since `A--> B` is equivalent to `!B --> !A`, we have: `if C(a) >= C(b) then a 
+!--> b`. We ignore the case `C(a) == C(b)`, we have `if C(a) > C(b) then a !--> 
+b` which is equivalent to `if C(b) < C(a) then b --> a or a and b are 
+concurrent`. Since `a` and `b` are symmetrical, we have `if C(a) < C(b) then a 
+--> b or a and b are concurrent`. Therefore when we order events `a` and `b` 
+according to this rule, if we have `C(a) < C(b)`, we know:
+
+- `a happened before b` or
+- `a` and `b` are concurrent 
+
+For both two cases, we order `a` and `b`. And we ensure that we respects Clock 
+Condition since `b !--> a`.
+
+
 
 ## References 
-* [Time, Clocks and the Ordering of Events in a Distributed System](http://research.microsoft.com/en-us/um/people/lamport/pubs/time-clocks.pdf)
+* [Time, Clocks and the Ordering of Events in a Distributed 
+  System](http://research.microsoft.com/en-us/um/people/lamport/pubs/time-clocks.pdf)
