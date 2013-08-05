@@ -10,7 +10,7 @@ according to this rule, if we have `C(a) < C(b)`, we know:
 - `a happened before b` or
 - `a` and `b` are concurrent 
 
-For both two cases, we order `a` and `b`. And we ensure that we respects Clock 
+For both two cases, we order `a` and `b`. And we ensure that we respect Clock 
 Condition since `b !--> a`.
 
 
