@@ -12,9 +12,15 @@
 #### 4.1.4 Assigning Timestamps to RO Transactions
 ### 4.2 Details
 #### 4.2.1 Read-Write Transactions
+Spanner chooses timestamps at commit point as the time stamp for transactions.
+
 #### 4.2.2 Read-Only Transactions
 #### 4.2.3 Schema-Change Transactions
 #### 4.4.4 Refinements
+## 5 Evaluation
+#### 5.1 Microbenchmarks
+- How the replica not in the Paxos quorum is handled?
+
 ## References
 * [OSDI12](https://www.usenix.org/conference/osdi12/elmo-building-globally-distributed-highly-available-database)
 * [DSRG Post](http://pdos.csail.mit.edu/dsrg/blog/2013/05/30/spanner/)
