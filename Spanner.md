@@ -1,7 +1,13 @@
 ## 1 Introduction
 ## 2 Implementation
 ### 2.1 Spanserver Software Stack
+Paxos in Spanner is Multi-Paxos.
+
 ### 2.2 Directories and Placement
+RSM re-configuration is not supported.
+Witness is mentioned. My guess is that it has the similar usage as Harp and 
+Cheap Paxos.
+
 ### 2.3 Data Model
 ## 3 TrueTime
 ## 4 Concurrency Control
