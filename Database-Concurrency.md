@@ -5,6 +5,16 @@ some serial (i.e., non-interleaved) execution of those transactions. It is impor
 to note that serializability does not specify any particular serial order, but rather
 , only that the execution is equivalent to some serial order.
 
+- strict serializability
+- linearizability (external consistency)
+
+<pre>
+A = 100 B = 50
+xfer(A, B, 10) int(0.1)
+1. A = 99, B = 66 (xfer -> int)
+2. A = 100, B = 65 (int -> xfer)
+</pre>
+
 # Schedule
 
 A schedule
@@ -37,9 +47,6 @@ __Release its write locks only after it has aborted or committed__
 
 Strong strict two-phase locking (SS2PL):  
 __Release all of its locks only after it has aborted or committed__
-
-- strict serializability
-- linearizability (external consistency)
 
 # Reference
  * http://db.csail.mit.edu/6.830/lectures/franklin97concurrency.pdf
