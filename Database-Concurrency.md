@@ -44,10 +44,10 @@ xfer(A, B, 10) int(0.1)
 1. A = 99,  B = 66 (xfer -> int)
 2. A = 100, B = 65 (int -> xfer)
 Bad schedule
-xfer:  RA        WA       RBWB
-       100       90       5060
-int:        RA       WA         RBWB
-            100      110        6066
+xfer:  RA        WA       RB WB
+       100       90       50 60
+int:        RA       WA          RB WB
+            100      110         60 66
 Result is: A = 110, B = 66.
 </pre>
 
@@ -63,7 +63,6 @@ xfer:       RA  RW            RB WB
             100 90            50 60
 report_sum:         RA  RB 
                     90  50
-
 report_sum report 140.                  
 </pre>
 
