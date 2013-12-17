@@ -9,11 +9,13 @@ to note that serializability does not specify any particular serial order, but r
 
 A schedule
 for a set of transaction executions is a partial ordering of the operations performed by those transactions, which shows how the operations are interleaved. The ordering defined by a schedule can be partial in the sense that it is only required to specify two types of dependencies:
+
 1. All operations of a given transaction for which an order is specified by that transaction must
 appear in that order in the schedule. 
 2. The ordering of all conflicting operations from different transactions must be specified.
 Two operations are said to conflict if they both operate on the same data item and at least
 one of them is a write().
+
 # Schedule Equivalence
 
 # Two-phase Locking
