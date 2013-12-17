@@ -26,7 +26,7 @@ A schedule is said to be serializable if and only if it is equivalent to some se
 
 # Two-phase Locking
 Two phase locking requires that all transactions be well-formed and that they respect the following rule:  
---Once a transaction has released a lock, it is not allowed to obtain any additional locks.--
+-Once a transaction has released a lock, it is not allowed to obtain any additional locks._  
 This rule results in transactions that have two phases:
 1. A growing phase in which the transaction is acquiring locks; and
 2. A shrinking phase in which locks are released.
