@@ -12,7 +12,16 @@ Capacity computation:
 ## Cache
 Tablet location caching is similar to B+tree index caching in a database. 
 - 3 round-trips if cache is empty
+ - Fetch Chubby File
+ - Fetch Root tablet
+ - Fetch METADATA tablet
 - 6 round-trips if cache is stale
+ - Read from UserTablet (miss)
+ - Read from METADATA tablet (miss)
+ - Read from Root tablet (miss)
+ - Fetch Chubby File
+ - Fetch Root tablet
+ - Fetch METADATA tablet
 - prefech METADATA tablets
 
 SSTable: a persistent, ordered immutable map from keys to values (indexed).
