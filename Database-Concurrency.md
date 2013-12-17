@@ -5,11 +5,12 @@ some serial (i.e., non-interleaved) execution of those transactions. It is impor
 to note that serializability does not specify any particular serial order, but rather
 , only that the execution is equivalent to some serial order.
 
-## strict serializability
-Strict serializability: transactions that are already in serial order in a 
+__Strict serializability__: transactions that are already in serial order in a 
 history must remain in the same relative order.
 
-- linearizability (external consistency)
+__Linearizability__: Linearizability can be viewed as a special case of strict 
+serializability where transactions are restricted to consist of a single 
+operation applied to a single object.
 
 xfer operation:
 
