@@ -8,11 +8,18 @@ to note that serializability does not specify any particular serial order, but r
 - strict serializability
 - linearizability (external consistency)
 
+Read-Write Conflict Example:
 <pre>
 A = 100 B = 50
 xfer(A, B, 10) int(0.1)
-1. A = 99, B = 66 (xfer -> int)
+1. A = 99,  B = 66 (xfer -> int)
 2. A = 100, B = 65 (int -> xfer)
+Bad schedule
+xfer:  RA        WA       RBWB
+       100       90       5060
+int:        RA       WA         RBWB
+            100      110        6066
+Result is: A = 110, B = 66.
 </pre>
 
 # Schedule
