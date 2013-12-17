@@ -7,6 +7,7 @@
 - [Spanner](wiki/Spanner)
 - [Time and Clocks](wiki/Time)
 - Consistency
+- [Database Concurrency Control](wiki/concurrency)
 
 # Serializability
 Serializability is the property that a (possibly interleaved) execution of a group
