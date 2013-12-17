@@ -16,3 +16,10 @@ to note that serializability does not specify any particular serial order, but r
 , only that the execution is equivalent to some serial order.
 
 # Schedule
+
+# Schedule Equivalence
+
+# Two-phase Locking
+
+- strict serializability
+- linearizability
