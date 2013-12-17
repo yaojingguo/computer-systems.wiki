@@ -17,6 +17,10 @@ Two operations are said to conflict if they both operate on the same data item a
 one of them is a write().
 
 # Schedule Equivalence
+Two schedules are said to be equivalent if:
+
+1. They contain the same transactions and operations; and
+2. They order all conflicting operations of non-aborting transactions in the same way.
 
 # Two-phase Locking
 
