@@ -6,10 +6,6 @@ to note that serializability does not specify any particular serial order, but r
 , only that the execution is equivalent to some serial order.
 
 ## strict serializability
-Strict serializability is an additional requirement on top of serializability: 
-It imposes that transactions be serialized without reversing the order of 
-temporally nonoverlapping transactions.
-
 Strict serializability: transactions that are already in serial order in a 
 history must remain in the same relative order.
 
@@ -110,4 +106,5 @@ __Release all of its locks only after it has aborted or committed__
  * http://db.csail.mit.edu/6.830/lectures/franklin97concurrency.pdf
  * http://en.wikipedia.org/wiki/Two-phase\_locking
  * Useless Actions Make a Difference: Strict Serializability of Database Updates
- * Strict Serializability is Harmless: A New Architecture for Enterprise Applications
+ * The Serializability of Concurrent Database Updates
+
