@@ -1,5 +1,7 @@
 # Building Blocks
-SSTable: a persistent, ordered immutable map from keys to values (indexed).
+SSTable: a persistent, ordered immutable map from keys to values (indexed). To locate a key,
+two binary searches are needed. One is for locating the block. Another is for locating the
+key in the block.
 
 Lock service:
 - Ensure that there is at most one active master at any time
