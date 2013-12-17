@@ -1,4 +1,23 @@
+# Building Blocks
+SSTable: a persistent, ordered immutable map from keys to values (indexed).
+
+Lock service:
+- Ensure that there is at most one active master at any time
+- Store the bootstrap location of Bigtable data
+- Discover tablet servers and finalize tablet server deaths
+- Store schema
+- Store access control lists
+
 # 5 Implementation
+Master
+- Assigning tablets to tablet servers
+- Detecting the addition and expiration of tablet servers
+- Balancing the tablet-server load
+- Garbage collection of files in GFS
+
+Tablet server
+- Handle reads and writes
+- Tablet split
 # 5.1 Tablet Locations
 Tablet location is a three-level hierarchy analogous to a B+tree index in a database system
 
@@ -22,9 +41,7 @@ Tablet location caching is similar to B+tree index caching in a database.
  - Fetch Chubby File
  - Fetch Root tablet
  - Fetch METADATA tablet
-- prefech METADATA tablets
-
-SSTable: a persistent, ordered immutable map from keys to values (indexed).
+- prefetch METADATA tablets
 
 ## Questions
 - Why duplicated log entries are generated during log switching?
