@@ -11,6 +11,16 @@ to note that serializability does not specify any particular serial order, but r
 Read-Write Conflict Example:
 <pre>
 A = 100 B = 50
+xfer(A, B, amount):
+1 A_bal = Read(A)
+2 A_bal = A bal - amount
+3 Write(A, A_bal)
+4 B_bal := Read(B)
+5 B_bal := B bal + A_bal
+Write(B,B_bal)
+
+int:
+report_sum: 
 xfer(A, B, 10) int(0.1)
 1. A = 99,  B = 66 (xfer -> int)
 2. A = 100, B = 65 (int -> xfer)
