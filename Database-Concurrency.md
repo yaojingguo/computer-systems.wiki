@@ -8,9 +8,6 @@ to note that serializability does not specify any particular serial order, but r
 - strict serializability
 - linearizability (external consistency)
 
-Read-Write Conflict Example:
-
-A = 100 B = 50
 xfer operation:
 <pre>
 xfer(A, B, amount):
@@ -39,7 +36,10 @@ report_sum(A, B):
 1 A_bal = Read(A)
 2 B_bal = Read(B)
 3 Print(A_bal + B_bal)
+
+Read-Write Conflict Example:
 </pre>
+A = 100 B = 50
 xfer(A, B, 10) int(0.1)
 1. A = 99,  B = 66 (xfer -> int)
 2. A = 100, B = 65 (int -> xfer)
@@ -51,10 +51,24 @@ int:        RA       WA         RBWB
 Result is: A = 110, B = 66.
 </pre>
 
-# Schedule
+Write-Write Conflict Example:
+</pre>
+A = 100 B = 50
+xfer(A, B, 10) report_sum(0.1)
+1. A = 99,  B = 66 (xfer -> report_sum)
+2. A = 100, B = 65 (report_sum -> xfer)
+And report_sum always reports 150
+Bad schedule
+xfer:       RA  RW            RB WB 
+            100 90            50 60
+report_sum:         RA  RB 
+                    90  50
 
-A schedule
-for a set of transaction executions is a partial ordering of the operations performed by those transactions, which shows how the operations are interleaved. The ordering defined by a schedule can be partial in the sense that it is only required to specify two types of dependencies:
+report_sum report 140.                  
+</pre>
+
+# Schedule
+A schedule for a set of transaction executions is a partial ordering of the operations performed by those transactions, which shows how the operations are interleaved. The ordering defined by a schedule can be partial in the sense that it is only required to specify two types of dependencies:
 
 1. All operations of a given transaction for which an order is specified by that transaction must
 appear in that order in the schedule. 
