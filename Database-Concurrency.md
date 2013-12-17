@@ -37,7 +37,7 @@ report_sum(A, B):
 2 B_bal = Read(B)
 3 Print(A_bal + B_bal)
 
-Read-Write Conflict Example:
+Write-Write Conflict Example:
 </pre>
 A = 100 B = 50
 xfer(A, B, 10) int(0.1)
@@ -51,7 +51,7 @@ int:        RA       WA         RBWB
 Result is: A = 110, B = 66.
 </pre>
 
-Write-Write Conflict Example:
+Read-Write Conflict Example:
 </pre>
 A = 100 B = 50
 xfer(A, B, 10) report_sum(0.1)
