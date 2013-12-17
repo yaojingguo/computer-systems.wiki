@@ -43,6 +43,10 @@ Tablet location caching is similar to B+tree index caching in a database.
  - Fetch METADATA tablet
 - prefetch METADATA tablets
 
+## 5.3 Tablet Serving
+Common log stores redo log records. Undo log records are unneeded since only
+single-row transactions are provided.
+
 ## Questions
 - Why duplicated log entries are generated during log switching?
 - How does Bigtable ensure not to read stale GFS data?
