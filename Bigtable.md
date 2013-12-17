@@ -45,7 +45,8 @@ Tablet location caching is similar to B+tree index caching in a database.
 
 ## 5.3 Tablet Serving
 Common log stores redo log records. Undo log records are unneeded since only
-single-row transactions are provided.
+single-row transactions are provided. For the same reason, Bigtable provides
+strict serializability.
 
 ## Questions
 - Why duplicated log entries are generated during log switching?
