@@ -36,6 +36,7 @@ report_sum(A, B):
 1 A_bal = Read(A)
 2 B_bal = Read(B)
 3 Print(A_bal + B_bal)
+</pre>
 
 Write-Write Conflict Example:
 <pre>
