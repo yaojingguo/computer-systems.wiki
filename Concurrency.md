@@ -24,12 +24,19 @@ Two schedules are said to be equivalent if:
 
 A schedule is said to be serializable if and only if it is equivalent to some serial schedule. 
 
-# Two-phase Locking
+# Two-phase Locking (2PL)
 Two phase locking requires that all transactions be well-formed and that they respect the following rule:  
--Once a transaction has released a lock, it is not allowed to obtain any additional locks._  
-This rule results in transactions that have two phases:
+__Once a transaction has released a lock, it is not allowed to obtain any additional locks.__  
+This rule results in transactions that have two phases:  
+
 1. A growing phase in which the transaction is acquiring locks; and
 2. A shrinking phase in which locks are released.
+
+Strict two-phase locking (S2PL):  
+__Release its write locks only after it has aborted or committed__
+
+Strong strict two-phase locking (SS2PL):  
+__Release all of its locks only after it has aborted or committed__
 
 - strict serializability
 - linearizability (external consistency)
