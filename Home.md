@@ -22,4 +22,4 @@ to note that serializability does not specify any particular serial order, but r
 # Two-phase Locking
 
 - strict serializability
-- linearizability
+- linearizability (external consistency)
