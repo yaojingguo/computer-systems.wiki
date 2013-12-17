@@ -52,7 +52,7 @@ Result is: A = 110, B = 66.
 </pre>
 
 Read-Write Conflict Example:
-</pre>
+<pre>
 A = 100 B = 50
 xfer(A, B, 10) report_sum(0.1)
 1. A = 99,  B = 66 (xfer -> report_sum)
