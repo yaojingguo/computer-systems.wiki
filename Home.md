@@ -7,5 +7,5 @@
 - [Spanner](wiki/Spanner)
 - [Time and Clocks](wiki/Time)
 - Consistency
-- [Database Concurrency Control](wiki/concurrency)
+- [Database Concurrency Control](wiki/Database-Concurrency)
 
