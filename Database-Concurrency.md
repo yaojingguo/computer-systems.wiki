@@ -38,7 +38,7 @@ report_sum(A, B):
 3 Print(A_bal + B_bal)
 
 Write-Write Conflict Example:
-</pre>
+<pre>
 A = 100 B = 50
 xfer(A, B, 10) int(0.1)
 1. A = 99,  B = 66 (xfer -> int)
