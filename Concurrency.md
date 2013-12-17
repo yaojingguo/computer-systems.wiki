@@ -40,3 +40,7 @@ __Release all of its locks only after it has aborted or committed__
 
 - strict serializability
 - linearizability (external consistency)
+
+# Reference
+ * http://db.csail.mit.edu/6.830/lectures/franklin97concurrency.pdf
+ * http://en.wikipedia.org/wiki/Two-phase_locking
