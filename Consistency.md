@@ -26,5 +26,6 @@ Essentially as uniprocessor model, very intuitive consistency model.
 ### Sequential Consistency
 A reasonable model: sequential consistency
 Is an execution of a set of operations correct? There must be some order of operations such that:
+
 1. each machine's instructions appear in-order in the order
 2. all machines see results consistent with that order, i.e. reads see most recent write in the order
