@@ -1,3 +1,21 @@
+## Ordering
+A (non-strict) partial order is a binary relation "<=" over a set P which is 
+antisymmetric, transitive, and reflexive, i.e., for all a, b, and c in P, we 
+have that:
+
+- a <= a (reflexivity) for all a in P;
+- if a <= b and b <= a then a = b (antisymmetry);
+- if a <= b and b <= c then a <= c (transitivity).
+In other words, a partial order is an antisymmetric preorder.
+
+If X is totally ordered under <=, then the following statements hold for all a, b 
+and c in X:
+
+- a <= a for all a (reflexivity);
+- If a <= b and b <= a then a = b (antisymmetry);
+- If a <= b and b <= c then a <= c (transitivity);
+- a <= b or b <= a (totality).
+
 ### Strict Consistency
 <pre>
 Each instruction stamped with its start time (global time).
