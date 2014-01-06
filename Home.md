@@ -6,6 +6,6 @@
 - [Dynamo](wiki/Dynamo)
 - [Spanner](wiki/Spanner)
 - [Time and Clocks](wiki/Time)
-- Consistency
+- [Consistency](wiki/Consistency)
 - [Database Concurrency Control](wiki/Database-Concurrency)
 
