@@ -45,6 +45,7 @@ Is an execution of a set of operations correct? There must be some order of oper
     release does nothing, so maybe defer work to future release
     sends write diffs just to acquirer, not everyone
 </pre>
+Java Memory Mode is like LRC.
 ## Reference
 - http://pdos.csail.mit.edu/6.824/notes/l09.txt
 - http://pdos.csail.mit.edu/6.824/notes/l10.txt
