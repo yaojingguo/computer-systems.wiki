@@ -29,3 +29,8 @@ Is an execution of a set of operations correct? There must be some order of oper
 
 1. each machine's instructions appear in-order in the order
 2. all machines see results consistent with that order, i.e. reads see most recent write in the order
+
+## Reference
+- http://pdos.csail.mit.edu/6.824/notes/l09.txt
+- http://pdos.csail.mit.edu/6.824/notes/l10.txt
+
