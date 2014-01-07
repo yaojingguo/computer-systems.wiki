@@ -30,6 +30,21 @@ Is an execution of a set of operations correct? There must be some order of oper
 1. each machine's instructions appear in-order in the order
 2. all machines see results consistent with that order, i.e. reads see most recent write in the order
 
+### Release Consistency (RC)
+<pre>
+  no-one should read data w/o holding a lock!
+    so let's assume a lock server, like Lab 1
+  send out write diffs on release
+    to *all* machines with a copy of the written page(s)
+</pre>
+
+### Lazy Release Consistency (LRC)
+<pre>
+  only send write diffs to next acquirer of released lock
+  lazier than RC in two ways:
+    release does nothing, so maybe defer work to future release
+    sends write diffs just to acquirer, not everyone
+</pre>
 ## Reference
 - http://pdos.csail.mit.edu/6.824/notes/l09.txt
 - http://pdos.csail.mit.edu/6.824/notes/l10.txt
