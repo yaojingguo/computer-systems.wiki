@@ -46,6 +46,14 @@ Is an execution of a set of operations correct? There must be some order of oper
     sends write diffs just to acquirer, not everyone
 </pre>
 Java Memory Mode is like LRC.
+
+### Causal Consistency
+<pre>
+  If write W1 contributed to write W2,
+    everyone sees W1 before W2
+</pre>
+
+### Eventually Consistency 
 ## Reference
 - http://pdos.csail.mit.edu/6.824/notes/l09.txt
 - http://pdos.csail.mit.edu/6.824/notes/l10.txt
