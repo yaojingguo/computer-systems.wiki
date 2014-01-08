@@ -1,6 +1,13 @@
 ## Development
 Developed by 3 developers in 1 year.
 
+## 1. INTRODUCTION
+- Component failures are the norm rather than the exception
+- Files are huge by traditional standards
+For offline data processing, files are huge. But for online transaction processing, the files are still small.
+- Most files are mutated by appending new data rather than overwriting existing data
+- Co-designing the applications and the file system API benefits the overall system by increasing our flexibility
+
 ## 2. DESIGN OVERVIEW
 ### 2.1 Interface
 
