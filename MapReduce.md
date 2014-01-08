@@ -1,3 +1,9 @@
+### Master Data Structures
+- For map and reduce tasks:
+ - state
+ - worker machine for non-idle tasks
+- Locations of intermediate files
+
 Preparation readings: 
 
 * http://research.google.com/archive/mapreduce-osdi04.pdf
