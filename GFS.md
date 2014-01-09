@@ -1,6 +1,10 @@
 ## Development
 Developed by 3 developers in 1 year.
 
+##
+Features seem to be useful but absent from GFS paper.
+- Client cache.
+
 ## 1. INTRODUCTION
 - Component failures are the norm rather than the exception
 - Files are huge by traditional standards
@@ -15,14 +19,16 @@ Not comply with POSIX.
 Supported oprations: create, delete, open, close, read, write, snapshot and 
 record append. For example, POSIX write can write a data of an arbitrary size in 
 a single operation. However, GFS write must beak a write straddling a chunk 
-boundary must be broken down into multiple write operations. 
+boundary must be broken down into multiple write operations. read operation 
+specified chunk handle and byte range. 
 
-### 2.2 Architecture
+### 2.3 Architecture
 ![GFS Architecture](https://raw.github.com/yaojingguo/data-mining/master/images/google-file-system.png)
 
 Data never move through the master.
 
-Client interaction:
+### 2.4 Single Master
+Read interaction:
 
 1. Client translates the file name and byte offset into chunk index.
 1. Client send the file name and chunk index to the master.
