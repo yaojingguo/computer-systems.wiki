@@ -117,12 +117,12 @@ The global mutation order is defined first by the lease grant order chosen by th
 master, and within a lease by the serial numbers assigned by the primary.
 
 <pre>
-                        |<-            60s           ->|
+                        |--            60s           --|
 Master         ------+--+--------------------------------->
                    /     \
                  /         \ 
 Chuckserver    -+------------+---------------------------->
-                |<-             60s               ->|
+                |--             60s               --|
 </pre>
 Assume that the clocks at master and chunkserve progress at the same speed. But the
 time on master and chunkserver is not synchronized. From the diagram, it can be seen
