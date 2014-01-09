@@ -116,6 +116,8 @@ Two usage cases are described:
 The global mutation order is defined first by the lease grant order chosen by the
 master, and within a lease by the serial numbers assigned by the primary.
 
+![Lease Management](https://raw.github.com/yaojingguo/data-mining/master/images/lease.png)
+
 #### Write
 A write is a per-chunk operation.See Figure 2. 7 steps for a write. Steps 4-7 is 
 similar to the steps specified by a replicated state machine .pipelined data 
@@ -124,22 +126,21 @@ flow.
 ![write](https://raw.github.com/yaojingguo/data-mining/master/images/write.png)
 
 - Question: what is the commit point of a write and a record append?
+When the master reply success to clients.
+- Why not to automatically handle erros during 7-step flow?
+For simplicity.
+- Why to restart from step-3 instead of step-4?
+To start from step-3 is to start from the scratch. If data is available on all 
+the replicas, there is not need to push the data again. The authors may think 
+that restart is rare. So a simple and reliable approach is employed.
 
-There is not a commit point for a write as a whole. Every replica of data chunk 
-being written has a commit point. Primary's commit point is mutation application 
-in step-4.  Secondary replicas' commit point is mutation application in step-5. 
-Primary's commit point always happens before secondary replicas' commit point.
-
-There is a commit point for a record append as a whole. After the client receive 
-success reply from the primary, a record append is committed.
-
-### 3.3 Atomic Record Appends
-Append is similar to write. The complicate part is step 4.
+## 3.3 Atomic Record Appends
+Append is similar to write. The complicated part is step 4.
 
 Check if the records fits. If yes, proceed. Otherwise, pad the last chunk and ask the client retry.
 
 ### 3.4 Snapshot
-* Master revokes all the leases. Then wait for all the leases being revoked or expiring.
+* Invalidate all the involved leases.
 * Log the snapshot operation.
 * Apply the snapshot operation by duplicating the metadata of the sources.
 
