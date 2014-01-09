@@ -23,12 +23,15 @@ Supported oprations: create, delete, open, close, read, write, snapshot and
 record append. For example, POSIX write can write a data of an arbitrary size in 
 a single operation. However, GFS write must beak a write straddling a chunk 
 boundary must be broken down into multiple write operations. read operation 
-specified chunk handle and byte range. 
+specified chunk handle and byte range. And unlie, read and write operations 
+specifies offset. They are more like POSIX pread and pwrite.
 
 ### 2.3 Architecture
 ![GFS Architecture](https://raw.github.com/yaojingguo/data-mining/master/images/google-file-system.png)
 
-Data never move through the master.
+Data never move through the master.  
+The client caches metadta not data. The arugment is that the file data is huge
+for targeted applications. But if hot spots exist, data caching is needed.
 
 ### 2.4 Single Master
 Read interaction:
@@ -46,13 +49,11 @@ To cache 1-TB file's metadata, the memory is needed:
 1TB/64MB/8(chunk handle is 64 bit) = 16M
 </pre>
 For hot spots situation, the author suggests to transfer data between clients. 
-Facebook is now using BitTorrent to distribute executables to servers.
+This suggests client cache. Facebook is now using BitTorrent to distribute 
+executables to servers.
 
 ### 2.6 Metadata
-
-
-
-Metadata (The first 2 parts are like ext3 inode): 
+Metadata (Essential an ext3 inode structure on multiple machines): 
 * The file and chunk namespaces (persistent on master)
 * The mapping from files to chunks (persistent on master)
 * The locations of each chunk's replicas (reported by slaves)
@@ -64,6 +65,17 @@ Data structures on master: in-memory state (fsimage in Hadoop term) and operatio
 | in-memory state | fsimage    |
 | operation log   | commit log |
 
+The single-master and memory-only approach is a problem for usage cases of a lot 
+of small files. 
+
+
+Why not keep chunk locations on master?
+- Too mach of informations need to be sent to the master frequently.
+- Chunkservers are the owner of chunk locations. Master are a client for this 
+  information. 
+
+Commit group is used for operation log. Operation log is is a REDO log. Database 
+logging and recovery techniques are used for operation log.
 
 ### 2.7 Consistency Model
 * _consistent_: A file region is consistent if all clients will always see the 
@@ -73,7 +85,8 @@ Data structures on master: in-memory state (fsimage in Hadoop term) and operatio
 
 <table>
 <th><td>Write</td><td>Record Append</td></th>
-<tr><td>Serial success</td><td>_defined_</td><td rowspan="2">_defined_ interspersed with inconsistent</td></tr>
+<tr><td>Serial success</td><td>_defined_</td><td rowspan="2">_defined_ 
+interspersed with inconsistent</td></tr>
 <tr><td>Concurrent success</td><td>_consistent_ but _undefined_ </td></tr>
 <tr><td>Failure</td><td colspan="2">_inconsistent_</td></tr>
 <table>
@@ -86,6 +99,16 @@ How to ensure _defined_:
 * applying mutations to a chunk in the same order on all its replicas
 * using chunk version numbers to detect any replica that has become stale 
   because it has missed mutations while its chunkserver was down.
+
+Stale read is possible. Cache refreshes when 1) cache entry is timed out or file 
+is re-opened.
+
+Checksums are used against data corruption. 
+
+Two usage cases are described:
+- Writing all data and renaming or checkpointing
+- Record append. Checksum can be used to discard extra padding and record 
+  fragments. For duplicated records, unique identifiers can be used.
 
 ## 3. SYSTEM INTERACTIONS
 
