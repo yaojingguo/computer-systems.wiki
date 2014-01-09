@@ -116,7 +116,19 @@ Two usage cases are described:
 The global mutation order is defined first by the lease grant order chosen by the
 master, and within a lease by the serial numbers assigned by the primary.
 
-![Lease Management](https://raw.github.com/yaojingguo/data-mining/master/images/lease.jpg)
+<pre>
+                        |<-            60s           ->|
+Master         ------+--+--------------------------------->
+                   /     \
+                 /         \ 
+Chuckserver    -+------------+---------------------------->
+                |<-             60s               ->|
+</pre>
+Assume that the clocks at master and chunkserve progress at the same speed. But the
+time on master and chunkserver is not synchronized. From the diagram, it can be seen
+that there is some interval when lease is not granted to any chunkservers. This interval
+can be shortened if time on master and chunkservers are synchronized and time on master
+is piggybacked to chunkserver.
 
 #### Write
 A write is a per-chunk operation.See Figure 2. 7 steps for a write. Steps 4-7 is 
