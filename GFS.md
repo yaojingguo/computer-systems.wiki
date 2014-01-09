@@ -211,4 +211,4 @@ Such an acknowledge delays the master's response to client.
 * [Google File System](http://research.google.com/archive/gfs-sosp2003.pdf)
 * [GFS: Evolution on Fast-forward](http://queue.acm.org/detail.cfm?id=1594206)
 * http://www.quora.com/HDFS/Is-HDFS-way-behind-GFS-If-yes-how-so
-* http://highscalability.com/blog/2010/9/11/googles-colossus-makes-search-real-time-by-dumping-mapreduce.html
+* [Google's Colossus Makes Search Real-Time By Dumping MapReduce](http://highscalability.com/blog/2010/9/11/googles-colossus-makes-search-real-time-by-dumping-mapreduce.html)
