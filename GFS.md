@@ -116,7 +116,7 @@ Two usage cases are described:
 The global mutation order is defined first by the lease grant order chosen by the
 master, and within a lease by the serial numbers assigned by the primary.
 
-![Lease Management](https://raw.github.com/yaojingguo/data-mining/master/images/lease.png)
+![Lease Management](https://raw.github.com/yaojingguo/data-mining/master/images/lease.jpg)
 
 #### Write
 A write is a per-chunk operation.See Figure 2. 7 steps for a write. Steps 4-7 is 
