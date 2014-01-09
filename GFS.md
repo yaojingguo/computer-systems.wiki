@@ -192,6 +192,7 @@ Such an acknowledge delays the master's response to client.
 - Small files? 
   - Pack a bound of files together (like HDFS HAR)
   - Multi masters.
+- Use Bigtable to store metadata
 - Master failover. Google can do it in tens of seconds.
 - Supporting user-facing, latency-sensitive applications on top of a system
   initially designed for batch-system throughput.
