@@ -8,9 +8,12 @@ Features seem to be useful but absent from GFS paper.
 ## 1. INTRODUCTION
 - Component failures are the norm rather than the exception
 - Files are huge by traditional standards
- - For offline data processing, files are huge. But for online transaction processing, the files are still small.
-- Most files are mutated by appending new data rather than overwriting existing data
-- Co-designing the applications and the file system API benefits the overall system by increasing our flexibility
+ - For offline data processing, files are huge. But for online transaction 
+   processing, the files are still small.
+- Most files are mutated by appending new data rather than overwriting existing 
+  data
+- Co-designing the applications and the file system API benefits the overall 
+  system by increasing our flexibility
 
 ## 2. DESIGN OVERVIEW
 ### 2.1 Interface
@@ -36,6 +39,18 @@ Read interaction:
 1. Client caches the chunk handle and the replica locations.
 1. Client send a request (chunk handle and byte range) to one of the replicas.
 1. Client reads data from replica.
+
+### 2.5 Chunk Size
+To cache 1-TB file's metadata, the memory is needed:
+<pre>
+1TB/64MB/8(chunk handle is 64 bit) = 16M
+</pre>
+For hot spots situation, the author suggests to transfer data between clients. 
+Facebook is now using BitTorrent to distribute executables to servers.
+
+### 2.6 Metadata
+
+
 
 Metadata (The first 2 parts are like ext3 inode): 
 * The file and chunk namespaces (persistent on master)
