@@ -172,6 +172,7 @@ Concurrency control:
 Namespace:
 - No per-directory data
 - A lookup table from full pathnames to metadata
+- Prefix compression is used. Does HDFS NameNode use prefix compression?
 
 ### 4.5 Stale Deplica Detection
 Detection: increase chunk version number whenever granting a chunk lease.  
