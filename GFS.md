@@ -100,8 +100,8 @@ How to ensure _defined_:
 * using chunk version numbers to detect any replica that has become stale 
   because it has missed mutations while its chunkserver was down.
 
-Stale read is possible. Cache refreshes when 1) cache entry is timed out or file 
-is re-opened.
+Stale read is possible. Cache refreshes when 1) cache entry is timed out or 2) 
+file is re-opened.
 
 Checksums are used against data corruption. 
 
@@ -163,23 +163,29 @@ Copy-on-write is used.
 1. Chunk replicas management.
 
 ### 4.1 Namespace Management and Locking
+Concurrency control:
+- Read-write locks
+- Hierarchial locking
+- Lazy lock allocation
+- Lock ordering is used to prevent deadlocks.
+
 Namespace:
 - No per-directory data
 - A lookup table from full pathnames to metadata
-- Each node has a read-write lock. Hierarchial locking.
-
 
 ### 4.5 Stale Deplica Detection
 Detection: increase chunk version number whenever granting a chunk lease.  
-Client cache refresh:
-- Cache timeout
-- Open operation
-- Informing client the lease holder
+Client:
+- Include chunk version number when informing clients of lease holder.
+Although not mentioned in the paper, I think that chunk version number is also 
+sent to client by the master during a read.
 
 Chunkserver:
 - Be informed of chunk version number when copying
 
-When reading stale data happens?
+Does the master wait for replicas to acknowledge the receive of chunk version 
+numbers?  
+Such an acknowledge delays the master's response to client.
 
 ## Evolution of GFS
 - Simple master -> Multi-cell (like HDFS federation) 
