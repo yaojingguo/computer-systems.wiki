@@ -172,6 +172,9 @@ Concurrency control:
 Namespace:
 - No per-directory data
 - A lookup table from full pathnames to metadata
+  - Originally an inode structure is used. But is ineffecient for accessing 
+    files in a large directory. No binary search is used to look up files inside 
+    a directory. A possible optimization is name lookup caches.
 - Prefix compression is used. Does HDFS NameNode use prefix compression?
 
 ### 4.5 Stale Deplica Detection
@@ -187,6 +190,25 @@ Chunkserver:
 Does the master wait for replicas to acknowledge the receive of chunk version 
 numbers?  
 Such an acknowledge delays the master's response to client.
+
+## 6. MEASUREMENTS
+
+The paper says "The write rate for one client is 6.3MB/s, about half of the 
+limit." If multicast can be used, the write rate should be doubled.
+
+Metadata at chunkservers:
+- Checksumschunk version number for each 64KB block
+- Chunk version number for each chunk
+
+Metadata at master:
+- File level:
+  - File name
+  - File ownership and permissions
+  - Mapping from files to chunks
+- Chunk level:
+  - Chunk version number
+  - Replica location
+  - Reference count
 
 ## Evolution of GFS
 - Simple master -> Multi-cell (like HDFS federation) 
