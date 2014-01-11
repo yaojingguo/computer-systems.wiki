@@ -1,6 +1,7 @@
 # Distributed System Paper Summary
 - [MapReduce](wiki/MapReduce)
 - [GFS](wiki/GFS)
+- [FDS](wiki/FDS)
 - [Bigtable](wiki/Bigtable)
 - [Paxos](wiki/Paxos)
 - [Dynamo](wiki/Dynamo)
