@@ -1,5 +1,11 @@
 ## 1 Introduction
+- millions of machines
+- hundreds of datacenters
+- trillions of database rows
 ## 2 Implementation
+zonemaster, location proxy and spannservser are like tablet controller, router 
+and storage unit in [PNUTS].
+
 ### 2.1 Spanserver Software Stack
 Paxos in Spanner is Multi-Paxos.
 
@@ -25,10 +31,10 @@ Spanner chooses timestamps at commit point as the time stamp for transactions.
 #### 4.4.4 Refinements
 ## 5 Evaluation
 #### 5.1 Microbenchmarks
-- How the replica not in the Paxos quorum is handled?
 
 ## References
 * [OSDI12](https://www.usenix.org/conference/osdi12/elmo-building-globally-distributed-highly-available-database)
 * [DSRG Post](http://pdos.csail.mit.edu/dsrg/blog/2013/05/30/spanner/)
 * [6.824 Notes](http://pdos.csail.mit.edu/6.824/notes/l07.txt)
 * [6.830 Notes](http://db.csail.mit.edu/6.830/lectures/lec21-notes.pdf)
+* [PNUTS](http://www.brianfrankcooper.net/pubs/pnuts.pdf)
