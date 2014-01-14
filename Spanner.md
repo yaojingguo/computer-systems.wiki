@@ -4,7 +4,7 @@
 - trillions of database rows
 ## 2 Implementation
 zonemaster, location proxy and spannservser are like tablet controller, router 
-and storage unit in [PNUTS].
+and storage unit in [PNUTS][].
 
 ### 2.1 Spanserver Software Stack
 Paxos in Spanner is Multi-Paxos.
