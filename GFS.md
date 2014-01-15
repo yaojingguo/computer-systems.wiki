@@ -83,6 +83,9 @@ logging and recovery techniques are used for operation log.
 * _defined_: A region is defined after a file data mutation if it is consistent 
   and clients will see what the mutation writes in its entirety.
 
+_define_ resemble undefined behaviour in C++. C++ trade the programming easiness 
+for high efficiency. Java disallows such kind of undefined behaviour.
+
 <table>
 <th><td>Write</td><td>Record Append</td></th>
 <tr><td>Serial success</td><td>_defined_</td><td rowspan="2">_defined_ 
