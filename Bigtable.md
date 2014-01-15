@@ -89,8 +89,9 @@ switches to the other GFS server which hosts the other commit log.
 
 There do exist some consistency problem if the tablet server performs some GFS 
 operations concurrently:
-- Concurrent writes to the commit log.
-- Concurrent writes to the SSTable.  
+
+1. Concurrent writes to the commit log.
+1. Concurrent writes to the SSTable.  
 
 But as far as I can imagine, such kind of usages are meaningless to Bigtable. So 
 they are not a problem. 
