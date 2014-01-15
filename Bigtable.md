@@ -80,8 +80,11 @@ strict serializability.
 
 ## Questions
 - Why duplicated log entries are generated during log switching?
-- How does Bigtable ensure not to read stale GFS data?
 
+Duplicates is possible GFS record append even w/o log switching. The tablet server will also cause duplicated log entries.A GFS primary finishes the record append. And it is sending response to the tablet server. But the tablet server thinks that the GFS primary is responding too slow. So the tablet server switches to the other GFS server which hosts the other commit log.
+  
+- How does Bigtable ensure not to read stale GFS data?
+One tablet is owned by one tablet server. If anything GFS writes, the tablet server will be informed. w/o a write failure, even a GFS replica is partitioned. The tablet server is also guaranteed to see updated data.
 
 ## Reference
 - [Bigtable Paper](http://research.google.com/archive/bigtable-osdi06.pdf)
