@@ -9,5 +9,9 @@
 - [Time and Clocks](wiki/Time)
 - [Consistency](wiki/Consistency)
 - [Database Concurrency Control](wiki/Database-Concurrency)
-
+<table><tr><td>
 <a href="https://www.usenix.org/conference/osdi14/cfp"><img src="https://www.usenix.org/sites/default/files/osdi14_cfp_button_125.png" border="0" alt="OSDI '14 Call for Papers"></a>
+</td><td>
+<a href="https://www.usenix.org/conference/nsdi14"><img src="https://www.usenix.org/sites/default/files/nsdi14_button_125.png" border="0" width="125" height="125" alt="NSDI '14"></a>
+</td></tr>
+</table>
