@@ -103,6 +103,10 @@ __Release its write locks only after it has aborted or committed__
 Strong strict two-phase locking (SS2PL):  
 __Release all of its locks only after it has aborted or committed__
 
+# Recovery
+
+
+
 # Reference
  * http://db.csail.mit.edu/6.830/lectures/franklin97concurrency.pdf
  * http://en.wikipedia.org/wiki/Two-phase\_locking
