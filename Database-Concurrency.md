@@ -105,6 +105,7 @@ __Release all of its locks only after it has aborted or committed__
 
 # Hierarchial Locking
 Database implementations which supports this feature.
+
 | Database             |   Hierarchial Locking     |  Lock Escalation |
 |:-----------|------------|----:|
 | MS SQL Server | Yes    | Yes |
