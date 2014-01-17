@@ -111,12 +111,11 @@ Database implementations which supports this feature.
 | MS SQL Server | Yes    | Yes |
 | IBM DB2   | Yes | Yes |
 
-
 # Recovery
 ARIES logging protocol.
 
 # Reference
- * http://db.csail.mit.edu/6.830/lectures/franklin97concurrency.pdf
+ * [Concurrency Control and Recovery](http://db.csail.mit.edu/6.830/lectures/franklin97concurrency.pdf)
  * http://en.wikipedia.org/wiki/Two-phase\_locking
  * Useless Actions Make a Difference: Strict Serializability of Database Updates
  * The Serializability of Concurrent Database Updates
