@@ -103,9 +103,12 @@ __Release its write locks only after it has aborted or committed__
 Strong strict two-phase locking (SS2PL):  
 __Release all of its locks only after it has aborted or committed__
 
+# Hierarchial Locking
+
+
+
 # Recovery
-
-
+ARIES logging protocol.
 
 # Reference
  * http://db.csail.mit.edu/6.830/lectures/franklin97concurrency.pdf
