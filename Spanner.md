@@ -20,6 +20,21 @@ Cheap Paxos.
 ### 4.1 Timestamp Management
 #### 4.1.1 Paxos Leader Leases
 #### 4.1.2 Assigning Timestamps to RW Transactions
+<pre>
+Why "As a result, they can be assigned timestamps at any time when all locks 
+have been acquired, but before any locks have been released"?
+
+Consider the following situation. Even T1 can see T2's writes, T1 timestamp s1 
+is less than T2's timestamp s2.
+
+      lk1   lk2             lk3 
+T1 ---|-----|---------------|-----------
+            s1
+               lk3     commit
+T2 ------------|-------|---------------
+               s2
+
+</pre>
 #### 4.1.3 Serving Reads at a Timestamp
 #### 4.1.4 Assigning Timestamps to RO Transactions
 ### 4.2 Details
