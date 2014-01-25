@@ -1,7 +1,10 @@
-# Data Model
+# 1 Introduction
+# 2 Data Model
 A Bigtable is a sparse, distributed, persistent, multi-dimensional sorted map.
 
-# Building Blocks
+# 3 API
+
+# 4 Building Blocks
 SSTable: a persistent, ordered immutable map from keys to values (indexed). To locate a key,
 two binary searches are needed. One is for locating the block. Another is for locating the
 key in the block.
@@ -28,6 +31,30 @@ Master keep the following data in its memory:
 Tablet server
 - Handle reads and writes
 - Tablet split
+
+## 5.2 Tablet assignment
+Tablet assignment changes:
+1. Tablet merge
+2. Tablet movement for load balancing or tablet server failures
+3. Tablet split
+
+Only 3 is initialized by a tablet server. A tablet server can do 1 and 2 since 
+1 and 2 needs involvements from more than one tablet server. The master can also do 3. 
+But in order to minimize load on the master, 3 is initialized by a tablet 
+server.
+
+<pre>
+Why does the master periodically ask each tablet server for the status of its 
+lock? Why not let master only monitor the server file in Chubby?
+
+The lock on the server file held by tablet server will expire if something is 
+wrong with the tablet server. So it is enough for the master to periodically 
+check the lock on the server file. In this way, master will only interact with 
+tablet servers for tablet assignment changes. With tablet assignment changes, 
+no interaction between the master and tablet servers. Maybe the approach in the 
+paper is for reducing workloads on Chubby.
+</pre>
+
 # 5.1 Tablet Locations
 Tablet location is a three-level hierarchy analogous to a B+tree index in a database system
 
@@ -78,6 +105,26 @@ Common log stores redo log records. Undo log records are unneeded since only
 single-row transactions are provided. For the same reason, Bigtable provides
 strict serializability.
 
+# 6 Refinements
+## Caching for read performance
+- Scan Cache:
+- Block Cache: If the tablet server is collocated with a GFS chunkserver, there 
+  is already a block buffer in Linux. So there is the double-caching problem.
+
+# 7 Performance Evaluation
+
+GFS replication level is not specified in the test setup. Google Bigtable does 
+not talk about collocating tablet servers with GFS chunkservers. But HBase does 
+it to improve performance.
+
+## Scaling
+Both GFS and Bigtable perform load balancing.
+- GFS:       chunk level
+- Bigtable:  tablet level
+
+For a good load balancing, both replication and sharding mechanisms should be 
+provided.
+
 ## Questions
 - Why duplicated log entries are generated during log switching?
 
@@ -103,3 +150,4 @@ The tablet server is also guaranteed to see updated data.
 
 ## Reference
 - [Bigtable Paper](http://research.google.com/archive/bigtable-osdi06.pdf)
+- [Bigtable Paper HTML version](https://www.usenix.org/legacy/events/osdi06/tech/chang/chang_html/index.html)

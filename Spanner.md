@@ -19,6 +19,9 @@ Cheap Paxos.
 ## 4 Concurrency Control
 ### 4.1 Timestamp Management
 #### 4.1.1 Paxos Leader Leases
+Spanner's lease management is much complicated than GFS. In GFS, all lease 
+management is through the single master.
+
 #### 4.1.2 Assigning Timestamps to RW Transactions
 <pre>
 Why "As a result, they can be assigned timestamps at any time when all locks 
