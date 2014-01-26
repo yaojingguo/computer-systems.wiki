@@ -19,8 +19,10 @@ Cheap Paxos.
 ## 4 Concurrency Control
 ### 4.1 Timestamp Management
 #### 4.1.1 Paxos Leader Leases
-Spanner's lease management is much complicated than GFS. In GFS, all lease 
-management is through the single master.
+Spanner's lease management is much complicated than GFS. Spanner's leader-lease 
+management not only ensure of the disjointness of a live leader but also the 
+disjointness of timesamps across intervals.  In GFS, all lease management is 
+through the single master.
 
 #### 4.1.2 Assigning Timestamps to RW Transactions
 <pre>
@@ -42,13 +44,41 @@ T2 ------------|-------|---------------
 #### 4.1.4 Assigning Timestamps to RO Transactions
 ### 4.2 Details
 #### 4.2.1 Read-Write Transactions
-Spanner chooses timestamps at commit point as the time stamp for transactions.
+Spanner chooses timestamps at commit point as the time stamp for transactions. 
+Spanner uses SS2PL (strong strict 2 phase locking).
 
 #### 4.2.2 Read-Only Transactions
 #### 4.2.3 Schema-Change Transactions
 #### 4.4.4 Refinements
 ## 5 Evaluation
-#### 5.1 Microbenchmarks
+### 5.1 Microbenchmarks
+<pre>
+The paper says "As the number of replicas increases, the latency stays roughly constant 
+with less standard deviation because Paxos executes in parallel at a group’s 
+replicas.". 
+  Why the latency stays roughly constant? 
+    If only 1 replica is involved, no Paxos network latency. So as the number 
+    replica increases, the Paxos latency should increase. But since Paxos 
+    latency is lower-bounded by commit wait. So the latency stays roughly the 
+    same.
+  Why less standard deviation?
+    As the number of replicas increases, a Paxos write involves more machines. 
+    So the latency is decided by more machines stead of one.
+
+Why "As the number of replicas increases, the latency to achieve a quorum 
+becomes less sensitive to slowness at one slave replica."?
+  As the number of replicas increases, the number of concurrent failures n to 
+  fail Paxos increases. Assume that the probability of a single machine failure 
+  is p, then the probability to fail a Paxos is p^n.
+  6.824-2012 lab7 returns to a client request only if all replicas succeed. But 
+  Spanner only requires a quorum of replica successes.
+</pre>
+
+### 5.4 F1
+<pre>
+Why the even larger standard deviation in read latencies than in write latencies?
+  The reason is than write involves more servers and read involves less servers.
+</pre>
 
 ## References
 * [OSDI12](https://www.usenix.org/conference/osdi12/elmo-building-globally-distributed-highly-available-database)

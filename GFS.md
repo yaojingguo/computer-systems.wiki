@@ -160,6 +160,8 @@ For simplicity.
 To start from step-3 is to start from the scratch. If data is available on all 
 the replicas, there is not need to push the data again. The authors may think 
 that restart is rare. So a simple and reliable approach is employed.
+- Why not let to the client combine 3 and 4 in one network transfer to avoid the 
+  ACK of data transfer?
 
 ## 3.3 Atomic Record Appends
 Append is similar to write. The complicated part is step 4.
