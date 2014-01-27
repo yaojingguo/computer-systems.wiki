@@ -50,6 +50,10 @@ Spanner uses SS2PL (strong strict 2 phase locking).
 #### 4.2.2 Read-Only Transactions
 #### 4.2.3 Schema-Change Transactions
 #### 4.4.4 Refinements
+- t.sate.TM
+- LastTS()
+- t.safe.Paxos
+- MinNextTS()
 ## 5 Evaluation
 ### 5.1 Microbenchmarks
 <pre>
@@ -59,10 +63,10 @@ replicas.".
   Why the latency stays roughly constant? 
     If only 1 replica is involved, no Paxos network latency. So as the number 
     replica increases, the Paxos latency should increase. But since Paxos 
-    latency is lower-bounded by commit wait. So the latency stays roughly the 
-    same.
+    latency is lower-bounded by commit wait. And replicas in a Paxos group 
+    execute in parallel. So the latency stays roughly the same.
   Why less standard deviation?
-    As the number of replicas increases, a Paxos write involves more machines. 
+    As the number of replicas increases, a Paxos write involves more machines.  
     So the latency is decided by more machines stead of one.
 
 Why "As the number of replicas increases, the latency to achieve a quorum 
@@ -78,6 +82,9 @@ becomes less sensitive to slowness at one slave replica."?
 <pre>
 Why the even larger standard deviation in read latencies than in write latencies?
   The reason is than write involves more servers and read involves less servers.
+What is the replication level of Colossus?
+  The paper doest not specify it. But I think that the replication level is 1. 
+  The reason is that F1 is replicated 5 ways at tablet level.
 </pre>
 
 ## References
