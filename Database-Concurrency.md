@@ -55,6 +55,7 @@ xfer:  RA        WA       RB WB
 int:        RA       WA          RB WB
             100      110         60 66
 Result is: A = 110, B = 66.
+WA in int transaction overwrites WA in xfer transaction.
 </pre>
 
 Read-Write Conflict Example:
@@ -70,6 +71,8 @@ xfer:       RA  RW            RB WB
 report_sum:         RA  RB 
                     90  50
 report_sum report 140.                  
+In report_sum transaction, RA sees WA in xfer transaction. But RB in report_sum 
+does not see WB in xfer transaction.
 </pre>
 
 # Schedule
