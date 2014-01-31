@@ -61,8 +61,8 @@ Read-Write Conflict Example:
 <pre>
 A = 100 B = 50
 xfer(A, B, 10) report_sum(A, B)
-1. A = 99,  B = 66 (xfer -> report_sum)
-2. A = 100, B = 65 (report_sum -> xfer)
+1. A = 90,  B = 60 (xfer -> report_sum)
+2. A = 90,  B = 60 (report_sum -> xfer)
 And report_sum always reports 150
 Bad schedule
 xfer:       RA  RW            RB WB 
