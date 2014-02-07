@@ -2,6 +2,7 @@
 - millions of machines
 - hundreds of datacenters
 - trillions of database rows
+
 ## 2 Implementation
 zonemaster, location proxy and spannservser are like tablet controller, router 
 and storage unit in [PNUTS].
