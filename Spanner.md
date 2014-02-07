@@ -3,6 +3,18 @@
 - hundreds of datacenters
 - trillions of database rows
 
+### External Consistency
+If a transaction T1 commits before another transaction T2 starts, then T1's 
+timestamp is smaller than T2's.
+
+Without sharding, if timestamps are assigned as specified in section 4.1.2, 
+external consistency is achieved. The reason is that if only a single node is 
+involved, the time on the single node can be seen as TrueTime without 
+uncertainty.
+
+With sharding, a TrueTime involving all the nodes are needed to ensure external 
+consistency.
+
 ## 2 Implementation
 zonemaster, location proxy and spannservser are like tablet controller, router 
 and storage unit in [PNUTS].
