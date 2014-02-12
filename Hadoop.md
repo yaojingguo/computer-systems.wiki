@@ -1,5 +1,4 @@
-HBase
-=====
+# HBase
 1.  Group commit. Delay committing to do commit group for HBase. The current 
     LogSyncer sacrifice durability for performance. After writting returns, the 
     data is only still in memory. How google do commit group? How leveldb do it?  
@@ -30,16 +29,16 @@ HBase
     file name is quicker. Refer to the source code in xv6. ext3 should have done 
     optimization for this kind of cases.
 
-HDFS
-====
+# HDFS
 1. Configuable consistency.
 2. Configurale replication policy and placement policy like Colossus.
 3. HDFS on top of a local file system with only block management function. Refer 
    to "End-To-End Arguments in System Design".
 
-MapReduce
-=========
-# Speed up Tianya Hadoop MapReduce Computation #
+dfs.datanode.sync.behind.writes
+
+# MapReduce
+## Speed up Tianya Hadoop MapReduce Computation #
 
 The cause for the low MapReduce performance is the bad network environment. All 
 the following solutions are aiming to utility the scarce network bandwidth in an 
