@@ -35,7 +35,10 @@
 3. HDFS on top of a local file system with only block management function. Refer 
    to "End-To-End Arguments in System Design".
 
-dfs.datanode.sync.behind.writes
+## dfs.datanode.sync.behind.writes
+Classes: BlockReceiver.(receivePacket) PacketReceiver.receiveNextPacket
+https://issues.apache.org/jira/browse/HDFS-2465
+Flush after every packet is received not after the write operation is finished.
 
 # MapReduce
 ## Speed up Tianya Hadoop MapReduce Computation #
