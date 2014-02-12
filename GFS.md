@@ -16,7 +16,7 @@ Features seem to be useful but absent from GFS paper.
   system by increasing our flexibility
 
 ## 2. DESIGN OVERVIEW
-### 2.1 Interface
+### 2.2 Interface
 
 Not comply with POSIX.
 Supported oprations: create, delete, open, close, read, write, snapshot and 
@@ -25,6 +25,13 @@ a single operation. However, GFS write must beak a write straddling a chunk
 boundary must be broken down into multiple write operations. read operation 
 specified chunk handle and byte range. And unlie, read and write operations 
 specifies offset. They are more like POSIX pread and pwrite.
+<pre>
+create(filename)
+delete(filename)
+open(file name, chunk index)
+read(chunk handle, byte range)
+write(chunk handle, byte range)
+</pre>
 
 ### 2.3 Architecture
 ![GFS Architecture](https://raw.github.com/yaojingguo/data-mining/master/images/google-file-system.png)
@@ -43,10 +50,13 @@ Read interaction:
 1. Client send a request (chunk handle and byte range) to one of the replicas.
 1. Client reads data from replica.
 
+Client cache: `(filename, chunkindex): (chunkhandle, locations of the 
+replicas)`.
+
 ### 2.5 Chunk Size
 To cache 1-TB file's metadata, the memory is needed:
 <pre>
-1TB/64MB/8(chunk handle is 64 bit) = 16M
+1TB/64MB * (8(chunkhandle is 64 bit) + ()) = 128M
 </pre>
 For hot spots situation, the author suggests to transfer data between clients. 
 This suggests client cache. Facebook is now using BitTorrent to distribute 
