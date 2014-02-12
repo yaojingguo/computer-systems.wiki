@@ -60,7 +60,7 @@ To cache 1-TB file's metadata, the memory is needed:
 key-size = 64 (file name) + 8 (chunkindex) = 72 bytes
 val-size = 8 (chunkhandle) + 2 (2^16=65536 chunk servers) = 10 bytes
 entry-size = key-size + val-size = 82
-cache-size = \#blocks * entry-size = 16M * 82 = 1312
+cache-size = \#blocks * entry-size = 16M * 82 = 1312 M
 </pre>
 For hot spots situation, the author suggests to transfer data between clients. 
 This suggests client cache. Facebook is now using BitTorrent to distribute 
