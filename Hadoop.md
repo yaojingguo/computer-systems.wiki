@@ -40,6 +40,14 @@
 - https://issues.apache.org/jira/browse/HDFS-2465
 - Flush after every packet is received not after the write operation is finished.
 
+## javadoc
+To generte all javadocs for all classes:
+- Edit hadoop-project-dist/pom.xml
+  - Comment out 
+  `<doclet>org.apache.hadoop.classification.tools.ExcludePrivateAnnotationsStandardDoclet</doclet>`
+  - Add <show>package<show>
+- mvn javadoc:javadoc
+
 # MapReduce
 ## Speed up Tianya Hadoop MapReduce Computation #
 
