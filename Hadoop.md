@@ -4,7 +4,7 @@
     data is only still in memory. How google do commit group? How leveldb do it?  
     commit log grouping (compromise durable) (what about mysql and postgresql)
 2.  two log writing threads. each with its own log file.
-3.  Configurale consistency like Dynamo.
+3.  Configurabale consistency like Dynamo.
 4.  Co-locate SSTables for a specific tablet on a tablet server. Then these 
     SSTables can be merged w/o network traffic.
 5.  Think HBase in db way (Eric Brewer).
@@ -36,9 +36,9 @@
    to "End-To-End Arguments in System Design".
 
 ## dfs.datanode.sync.behind.writes
-Classes: BlockReceiver.(receivePacket) PacketReceiver.receiveNextPacket
-https://issues.apache.org/jira/browse/HDFS-2465
-Flush after every packet is received not after the write operation is finished.
+- Classes: BlockReceiver.(receivePacket) PacketReceiver.receiveNextPacket
+- https://issues.apache.org/jira/browse/HDFS-2465
+- Flush after every packet is received not after the write operation is finished.
 
 # MapReduce
 ## Speed up Tianya Hadoop MapReduce Computation #

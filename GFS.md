@@ -72,6 +72,10 @@ Metadata (Essential an ext3 inode structure on multiple machines):
 * The mapping from files to chunks (persistent on master)
 * The locations of each chunk's replicas (reported by slaves)
 
+Maps:
+* (filename: [chunk...])
+* (chunk: locations)
+
 Data structures on master: in-memory state (fsimage in Hadoop term) and operation log ().
 
 | GFS             | HDFS       |
