@@ -109,6 +109,15 @@ Strong strict two-phase locking (SS2PL):
 __Release all of its locks only after it has aborted or committed__
 
 # Hierarchial Locking
+single granualarity locking
+
+| granualarity | concurrency | locking overhead |
+|:-----------|------------|----:|
+| fine | high | high  |
+| coarse | low | low |
+
+Hierarchial locking is to optimize the above trade-off.
+
 Database implementations which supports this feature.
 
 | Database             |   Hierarchial Locking     |  Lock Escalation |
