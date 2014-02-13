@@ -252,6 +252,7 @@ Metadata at master:
 - terabytes of information
 - millions of objects
 
+### Improvements
 - Simple master -> Multi-cell (like HDFS federation) 
 - Small files? 
   - Pack a bound of files together (like HDFS HAR)
