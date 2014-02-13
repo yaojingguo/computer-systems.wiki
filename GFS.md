@@ -212,9 +212,6 @@ Namespace:
     a directory. A possible optimization is name lookup caches.
 - Prefix compression is used. 
 
-### HDFS
-HDFS use inode structrue similar to ext4. Directory entries are sorted inside a 
-directory inode. Refer to: FSNamesystem, FSDirectory, and INodeDirectory.
 
 ### 4.5 Stale Deplica Detection
 Detection: increase chunk version number whenever granting a chunk lease.  

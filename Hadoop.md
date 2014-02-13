@@ -35,6 +35,10 @@
 3. HDFS on top of a local file system with only block management function. Refer 
    to "End-To-End Arguments in System Design".
 
+HDFS use inode structrue similar to ext4. Directory entries are sorted inside a 
+directory inode. Refer to: FSNamesystem, FSDirectory, and INodeDirectory. In 
+0.20.2, rootdir is used as lock. In 3.0.0, ReentrantReadWriteLock is used.
+
 ## dfs.datanode.sync.behind.writes
 - Classes: BlockReceiver.(receivePacket) PacketReceiver.receiveNextPacket
 - https://issues.apache.org/jira/browse/HDFS-2465
