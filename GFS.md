@@ -242,6 +242,12 @@ Metadata at master:
   - Reference count
 
 ## Evolution of GFS
+
+### Intended Use Case at the Beginning
+- multi-gigabyte files
+- terabytes of information
+- millions of objects
+
 - Simple master -> Multi-cell (like HDFS federation) 
 - Small files? 
   - Pack a bound of files together (like HDFS HAR)
