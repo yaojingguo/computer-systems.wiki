@@ -118,6 +118,14 @@ single granualarity locking
 
 Hierarchial locking is to optimize the above trade-off.
 
+|     | IS | IX | S | SIX | X |
+|:----|----|----|---|-----|--:|
+| IS  | y  | y  | y |     | n |  
+| IX  | y  | y  | n |     | n |
+| S   | y  | n  | y |     | n |
+| SIX |    |    |   |     |   |
+| X   | n  | n  | n |     | n |
+
 Database implementations which supports this feature.
 
 | Database             |   Hierarchial Locking     |  Lock Escalation |
