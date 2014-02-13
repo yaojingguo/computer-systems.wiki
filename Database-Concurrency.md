@@ -126,7 +126,8 @@ Compatibility Matrix
 | S   | y  | n  | y |  n  | n |
 | SIX | y  | n  | n |  n  | n |
 | X   | n  | n  | n |  n  | n |
-`n` if granting the indented locks ensure lock conflicts.
+
+`n` if granting the indented locks ensures lock conflicts.
 
 Database implementations which supports this feature.
 
