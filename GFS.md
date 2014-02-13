@@ -71,7 +71,8 @@ Metadata (Essential an ext3 inode structure on multiple machines):
 * The file and chunk namespaces (persistent on master)
 * The mapping from files to chunks (persistent on master)
 * The locations of each chunk's replicas (reported by slaves)
-Storage:
+
+Maps:
 * (filename: [chunk...])
 * (chunk: locations)
 
