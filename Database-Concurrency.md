@@ -116,9 +116,8 @@ single granualarity locking
 | fine | high | high  |
 | coarse | low | low |
 
-Hierarchial locking is to optimize the above trade-off.
+Hierarchial locking is to optimize the above trade-off. Compatibility Matrix
 
-Compatibility Matrix
 |     | IS | IX | S | SIX | X |
 |:----|----|----|---|-----|--:|
 | IS  | y  | y  | y |  y  | n |  
