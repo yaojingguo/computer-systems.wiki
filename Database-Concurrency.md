@@ -118,13 +118,15 @@ single granualarity locking
 
 Hierarchial locking is to optimize the above trade-off.
 
+Compatibility Matrix
 |     | IS | IX | S | SIX | X |
 |:----|----|----|---|-----|--:|
-| IS  | y  | y  | y |     | n |  
-| IX  | y  | y  | n |     | n |
-| S   | y  | n  | y |     | n |
-| SIX |    |    |   |     |   |
-| X   | n  | n  | n |     | n |
+| IS  | y  | y  | y |  y  | n |  
+| IX  | y  | y  | n |  n  | n |
+| S   | y  | n  | y |  n  | n |
+| SIX | y  | n  | n |  n  | n |
+| X   | n  | n  | n |  n  | n |
+`n` if granting the indented locks ensure lock conflicts.
 
 Database implementations which supports this feature.
 
