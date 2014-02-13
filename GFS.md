@@ -210,7 +210,11 @@ Namespace:
   - Originally an inode structure is used. But is ineffecient for accessing 
     files in a large directory. No binary search is used to look up files inside 
     a directory. A possible optimization is name lookup caches.
-- Prefix compression is used. Does HDFS NameNode use prefix compression?
+- Prefix compression is used. 
+
+### HDFS
+HDFS use inode structrue similar to ext4. Directory entries are sorted inside a 
+directory inode. Refer to: FSNamesystem, FSDirectory, and INodeDirectory.
 
 ### 4.5 Stale Deplica Detection
 Detection: increase chunk version number whenever granting a chunk lease.  
