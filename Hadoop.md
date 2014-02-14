@@ -13,6 +13,6 @@ To generte all javadocs for all classes:
 - Edit hadoop-project-dist/pom.xml
   - Comment out 
   `<doclet>org.apache.hadoop.classification.tools.ExcludePrivateAnnotationsStandardDoclet</doclet>`
-  - Add <show>package<show>
+  - Add `<show>package<show>`
 - mvn javadoc:javadoc
 
