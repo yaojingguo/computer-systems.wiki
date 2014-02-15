@@ -147,6 +147,6 @@ Double Checked Locking
 
 ## Reference
  * [Concurrency Control and Recovery](http://db.csail.mit.edu/6.830/lectures/franklin97concurrency.pdf)
- * http://en.wikipedia.org/wiki/Two-phase_locking
+ * http://en.wikipedia.org/wiki/Two-phase\_locking
  * The Serializability of Concurrent Database Updates
 
