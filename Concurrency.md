@@ -1,4 +1,5 @@
-# Serializability
+# Database
+## Serializability
 Serializability is the property that a (possibly interleaved) execution of a group
 transactions has the same effect on the database, and produces the same output as
 some serial (i.e., non-interleaved) execution of those transactions. It is important
@@ -77,7 +78,7 @@ does not see WB in xfer transaction. RA in report_sum sees uncommitted write
 (READ UNCOMMITTED isolation level).
 </pre>
 
-# Schedule
+## Schedule
 A schedule for a set of transaction executions is a partial ordering of the operations performed by those transactions, which shows how the operations are interleaved. The ordering defined by a schedule can be partial in the sense that it is only required to specify two types of dependencies:
 
 1. All operations of a given transaction for which an order is specified by that transaction must
@@ -86,7 +87,7 @@ appear in that order in the schedule.
 Two operations are said to conflict if they both operate on the same data item and at least
 one of them is a write().
 
-# Schedule Equivalence
+## Schedule Equivalence
 Two schedules are said to be equivalent if:
 
 1. They contain the same transactions and operations; and
@@ -94,7 +95,7 @@ Two schedules are said to be equivalent if:
 
 A schedule is said to be serializable if and only if it is equivalent to some serial schedule. 
 
-# Two-phase Locking (2PL)
+## Two-phase Locking (2PL)
 Two phase locking requires that all transactions be well-formed and that they respect the following rule:  
 __Once a transaction has released a lock, it is not allowed to obtain any additional locks.__  
 This rule results in transactions that have two phases:  
@@ -108,7 +109,7 @@ __Release its write locks only after it has aborted or committed__
 Strong strict two-phase locking (SS2PL):  
 __Release all of its locks only after it has aborted or committed__
 
-# Hierarchial Locking
+## Hierarchial Locking
 single granualarity locking
 
 | granualarity | concurrency | locking overhead |
@@ -135,11 +136,17 @@ Database implementations which supports this feature.
 | MS SQL Server | Yes    | Yes |
 | IBM DB2   | Yes | Yes |
 
-# Recovery
+## Recovery
 ARIES logging protocol.
 
-# Reference
+# Java
+Double Checked Locking
+* http://jeremymanson.blogspot.hk/2008/05/double-checked-locking.html
+* http://www.cs.umd.edu/~pugh/java/memoryModel/DoubleCheckedLocking.html
+
+
+## Reference
  * [Concurrency Control and Recovery](http://db.csail.mit.edu/6.830/lectures/franklin97concurrency.pdf)
- * http://en.wikipedia.org/wiki/Two-phase\_locking
+ * http://en.wikipedia.org/wiki/Two-phase_locking
  * The Serializability of Concurrent Database Updates
 
