@@ -143,10 +143,44 @@ ARIES logging protocol.
 Double Checked Locking
 * http://jeremymanson.blogspot.hk/2008/05/double-checked-locking.html
 * http://www.cs.umd.edu/~pugh/java/memoryModel/DoubleCheckedLocking.html
+* http://jeremymanson.blogspot.hk/2007/08/causality-and-java-memory-model.html
 
+<pre>
+1         private volatile Helper helper = null;
+2         public Helper getHelper() {
+3             if (helper == null) {
+4                 synchronized(this) {
+5                     if (helper == null)
+6                         helper = new Helper();
+7                 }
+8            }
+9            return helper;
+10        }
+
+Divide 6 into:
+w1: construct a helper instance
+w2: assign a ref for the new help instance
+w2: assign the ref to helper
+
+r1: read helper in 3.
+
+Initially, helper == null
+-----------+-----------
+Thread 1   | Thread 2
+-----------+-----------
+w1         | r1
+w2         | 
+w3         |
+-----------+-----------
+Without volatile, w2 can be executed during due to happens-before (w1 will always lead 
+to the execution of w2). So w2 is executed. w3 is also executed due to happens-before. 
+Now r1 can be executed since w2 and w3 have been justified. As a result, r1 can see 
+an uninitialized helper instance. `w2 w3 r1 w1`.
+
+With volatile, synchronization-order consistency demands that r1 can 
+</pre>
 
 ## Reference
  * [Concurrency Control and Recovery](http://db.csail.mit.edu/6.830/lectures/franklin97concurrency.pdf)
  * http://en.wikipedia.org/wiki/Two-phase\_locking
  * The Serializability of Concurrent Database Updates
-
