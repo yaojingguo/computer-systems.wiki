@@ -32,6 +32,8 @@ Tablet server
 - Handle reads and writes
 - Tablet split
 
+Bigtable handles table split/merge in a way similar to B-Tree.
+
 ## 5.2 Tablet assignment
 Tablet assignment changes:
 1. Tablet merge
@@ -74,12 +76,14 @@ Tablet location caching is similar to B+tree index caching in a database.
  - Fetch Root tablet
  - Fetch METADATA tablet
 - 6 round-trips if cache is stale
- - Read from UserTablet (miss)
- - Read from METADATA tablet (miss)
- - Read from Root tablet (miss)
- - Fetch Chubby File
- - Fetch Root tablet
- - Fetch METADATA tablet
+ 1. Read from user tablet (miss: the user table does not contain the row)
+ 2. Read from METADATA tablet (miss: the METADATA tablet does not contain the row)
+ 3. Read from Root tablet 
+  - If the row is can't be found in Root tablet, skip step-4 and step-5.
+  - If Root tablet can't found, go to step-4.
+ 4. Fetch Chubby File
+ 5. Fetch Root tablet
+ 6. Fetch METADATA tablet
 
 METADATA tablets are prefetched.
 

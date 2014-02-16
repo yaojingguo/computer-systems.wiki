@@ -26,12 +26,15 @@ boundary must be broken down into multiple write operations. read operation
 specified chunk handle and byte range. And unlie, read and write operations 
 specifies offset. They are more like POSIX pread and pwrite.
 <pre>
+type range: offset(offset inside the chunk), count(count of bytes needed be read or written)
 create(filename)
 delete(filename)
 open(file name, chunk index)
 read(chunk handle, byte range)
 write(chunk handle, byte range)
+append(chunk hanle, count)
 </pre>
+An open is needed before a read or write on a chunk.
 
 ### 2.3 Architecture
 ![GFS Architecture](https://raw.github.com/yaojingguo/data-mining/master/images/google-file-system.png)
