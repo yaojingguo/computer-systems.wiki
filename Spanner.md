@@ -35,7 +35,7 @@ Cheap Paxos.
 #### 4.1.1 Paxos Leader Leases
 Spanner's lease management is much complicated than GFS. Spanner's leader-lease 
 management not only ensure of the disjointness of a live leader but also the 
-disjointness of timesamps across intervals.  In GFS, all lease management is 
+disjointness of timesamps across intervals. In GFS, all lease management is 
 through the single master.
 
 #### 4.1.2 Assigning Timestamps to RW Transactions
@@ -46,8 +46,7 @@ have been acquired, but before any locks have been released"?
 Consider the following situation. Even T1 can see T2's writes, T1 timestamp s1 
 is less than T2's timestamp s2.
 
-      lk1   lk2             lk3 
-T1 ---|-----|---------------|-----------
+      lk1   lk2             lk3 T1 ---|-----|---------------|-----------
             s1
                lk3     commit
 T2 ------------|-------|---------------
@@ -58,8 +57,46 @@ T2 ------------|-------|---------------
 #### 4.1.4 Assigning Timestamps to RO Transactions
 ### 4.2 Details
 #### 4.2.1 Read-Write Transactions
-Spanner chooses timestamps at commit point as the time stamp for transactions. 
-Spanner uses SS2PL (strong strict 2 phase locking).
+Read-write transactions happens in two-phases: read-phase and write-phase.  
+Spanner automatically infers the read locks (see the first paragraph of 4.2.2).  
+And after the read-phase is finished, spanner infers the write locks. The 
+difficult transaction in [Case] can be handled well by Spanner.
+
+<pre>
+y = read(x)
+write(y)
+</pre>
+
+Is there some general transactions which Spanner can't do the lock inference?
+It is possible that Spanner can't handle some transaction written in a extremely 
+dynamically way.
+
+Spanner chooses timestamps at commit point as the time stamp for transactions.  
+
+Spanner uses SS2PL (strong strict 2 phase locking). Understand why the following 
+sentence from 4.1.2 holds for read-write transactions.  
+
+Why "greater than any timestamps the leader has assigned to previous 
+transactions?"
+The coordinator leader (CL) receives T1. is 7ms when computing 
+s1=TT.now().lastest=13ms at 8ms. s1 is assigned to T1. Then CL synchronizes 
+time with time master. CL receives T2. And CL compute s2=TT.now().latest=10 at 
+9ms. s2 is assigned to T2. s1 > s2 which breaks "A single leader replica can 
+trivially assign timestamps in monotonically increasing order."
+<pre>
+       1       8       13
+T1 ----|-------|-------|-----------
+               8 9 10
+T2 ------------|-|-|---------------
+</pre>
+
+TT.now() "TT.now().latest at the time the coordinator received its commit 
+message" is e^server event.
+
+<pre>
+As a result, they can be assigned timestamps at any time when all locks have 
+been acquired, but before any locks have been released.
+</pre>
 
 #### 4.2.2 Read-Only Transactions
 #### 4.2.3 Schema-Change Transactions
@@ -107,3 +144,4 @@ What is the replication level of Colossus?
 * [6.824 Notes](http://pdos.csail.mit.edu/6.824/notes/l07.txt)
 * [6.830 Notes](http://db.csail.mit.edu/6.830/lectures/lec21-notes.pdf)
 * [PNUTS](http://www.brianfrankcooper.net/pubs/pnuts.pdf)
+* [] The Case for Determinism in Database Systems
