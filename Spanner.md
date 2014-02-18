@@ -46,7 +46,8 @@ have been acquired, but before any locks have been released"?
 Consider the following situation. Even T1 can see T2's writes, T1 timestamp s1 
 is less than T2's timestamp s2.
 
-      lk1   lk2             lk3 T1 ---|-----|---------------|-----------
+      lk1   lk2             lk3
+T1 ---|-----|---------------|-----------
             s1
                lk3     commit
 T2 ------------|-------|---------------
