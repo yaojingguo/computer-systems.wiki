@@ -79,11 +79,12 @@ sentence from 4.1.2 holds for read-write transactions.
 
 Why "greater than any timestamps the leader has assigned to previous 
 transactions?"
-The coordinator leader (CL) receives T1. is 7ms when computing 
+The coordinator leader (CL) receives T1. `e` is 7ms when computing 
 s1=TT.now().lastest=13ms at 8ms. s1 is assigned to T1. Then CL synchronizes 
-time with time master. CL receives T2. And CL compute s2=TT.now().latest=10 at 
-9ms. s2 is assigned to T2. s1 > s2 which breaks "A single leader replica can 
-trivially assign timestamps in monotonically increasing order."
+time with time master. `e` is 1ms. CL receives T2. And CL compute 
+s2=TT.now().latest=10 at 9ms. s2 is assigned to T2. s1 > s2 which breaks "A 
+single leader replica can trivially assign timestamps in monotonically 
+increasing order."
 <pre>
        1       8       13
 T1 ----|-------+-------|-----------
