@@ -86,9 +86,9 @@ time with time master. CL receives T2. And CL compute s2=TT.now().latest=10 at
 trivially assign timestamps in monotonically increasing order."
 <pre>
        1       8       13
-T1 ----|-------|-------|-----------
+T1 ----|-------+-------|-----------
                8 9 10
-T2 ------------|-|-|---------------
+T2 ------------|-+-|---------------
 </pre>
 
 TT.now() "TT.now().latest at the time the coordinator received its commit 
