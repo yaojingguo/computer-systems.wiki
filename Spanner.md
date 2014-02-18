@@ -17,7 +17,8 @@ consistency.
 
 ## 2 Implementation
 zonemaster, location proxy and spannservser are like tablet controller, router 
-and storage unit in [PNUTS].
+and storage unit in [PNUTS]. Placement driver does the load balancing at 
+universe level.
 
 ### 2.1 Spanserver Software Stack
 Paxos in Spanner is Multi-Paxos.

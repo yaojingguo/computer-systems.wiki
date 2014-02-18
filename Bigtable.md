@@ -105,6 +105,10 @@ storage. Otherwise, how can it commit a split?
 
 
 ## 5.3 Tablet Serving
+Tablet server metadata stored in METADATA table:
+- A list of SSTables
+- A set of redo points
+
 Common log stores redo log records. Undo log records are unneeded since only
 single-row transactions are provided. For the same reason, Bigtable provides
 strict serializability.
