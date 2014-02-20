@@ -1,10 +1,12 @@
 # Database
 ## Serializability
-Serializability is the property that a (possibly interleaved) execution of a group
-transactions has the same effect on the database, and produces the same output as
-some serial (i.e., non-interleaved) execution of those transactions. It is important
-to note that serializability does not specify any particular serial order, but rather
-, only that the execution is equivalent to some serial order.
+Serializability definition: Serializability is the property that a (possibly 
+interleaved) execution of a group transactions has the same effect on the 
+database, and produces the same output as some serial (i.e., non-interleaved) 
+execution of those transactions. 
+
+It is important to note that serializability does not specify any particular 
+serial order, but rather, only that the execution is equivalent to some serial order.
 
 __Strict serializability__: transactions that are already in serial order in a 
 history must remain in the same relative order.
@@ -68,7 +70,7 @@ xfer(A, B, 10) report_sum(A, B)
 2. A = 90,  B = 60 (report_sum -> xfer)
 And report_sum always reports 150
 Bad schedule
-xfer:       RA  RW            RB WB 
+xfer:       RA  WA            RB WB 
             100 90            50 60
 report_sum:         RA  RB 
                     90  50
@@ -86,6 +88,19 @@ appear in that order in the schedule.
 2. The ordering of all conflicting operations from different transactions must be specified.
 Two operations are said to conflict if they both operate on the same data item and at least
 one of them is a write().
+
+Actual, 1 can relaxed. If SS2PL is used, `4 5 6` can be reordered before `1 2 
+3` since `4 5 6 1 2 3` satisfies serializability definition. Consider the 
+following transaction:
+<pre>
+1 Read(A)
+2 Write(B)
+3 Read(C)
+4 Write(D)
+</pre>
+Spanner will execute it in `1 3 2 4` with SS2PL because Spanner needs to execute 
+a read-write transaction in two phases: read-phase and write-phase. `1 3 2 4` 
+with SS2PL also satisfies serializability definition.
 
 ## Schedule Equivalence
 Two schedules are said to be equivalent if:
@@ -108,6 +123,10 @@ __Release its write locks only after it has aborted or committed__
 
 Strong strict two-phase locking (SS2PL):  
 __Release all of its locks only after it has aborted or committed__
+
+Enforcing SS2PL is like enforcing data-race-free in Java. Java Memory Model 
+guarantees sequential consistency to data-race-free programs. SS2PL guarantees 
+serializability to DB transactions.
 
 ## Hierarchial Locking
 single granualarity locking

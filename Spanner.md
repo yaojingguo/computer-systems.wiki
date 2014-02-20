@@ -40,18 +40,31 @@ through the single master.
 
 #### 4.1.2 Assigning Timestamps to RW Transactions
 <pre>
-Why "As a result, they can be assigned timestamps at any time when all locks 
-have been acquired, but before any locks have been released"?
+Why this requirement "As a result, they can be assigned timestamps at any time 
+when all locks have been acquired, but before any locks have been released"?
 
-Consider the following situation. Even T1 can see T2's writes, T1 timestamp s1 
-is less than T2's timestamp s2.
+t-abs(e^all-locks-acquired) <= s <= t-abs(e^any-lock-released)
+
+t-abs(e^all-locks-acquired) <= t-abs(e^computing-s)
+t-abs(e^computing-s) <= s
+s < t-abs(e^commit)
+t-abs(e^commit) <= t-abs(e^any-lock-released)
+
+Without this condition, the following situation might occur. Even T1 can see 
+T2's writes, T1 timestamp s1 is less than T2's timestamp s2.
 
       lk1   lk2             lk3
-T1 ---|-----|---------------|-----------
-            s1
-               lk3     commit
-T2 ------------|-------|---------------
+T1 ---|-----|--|------------|-----------
+               s1
+            lk3      commit
+T2 ---------|-----|---|---------------
                s2
+
+Requiremnts for commit timstamp:
+  s >= TT.now().latest which is computed after e-i^server
+
+Actually, Spanner pick s = TT.now().latest after acquiring all locks, which is 
+for satisfying the above requirement.
 
 </pre>
 #### 4.1.3 Serving Reads at a Timestamp
@@ -137,7 +150,8 @@ Why the even larger standard deviation in read latencies than in write latencies
   The reason is than write involves more servers and read involves less servers.
 What is the replication level of Colossus?
   The paper doest not specify it. But I think that the replication level is 1. 
-  The reason is that F1 is replicated 5 ways at tablet level.
+  The reason is that F1 is replicated 5 ways at tablet level. And Colossus uses 
+  Reed–Solomon error correction.
 </pre>
 
 ## References
