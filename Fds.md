@@ -20,8 +20,8 @@ Client:
 `Hash(o) mod m` is the ordinary hashing which maps object `o` to `m` servers. 
 The problem is that a lot of data movements occurs when `m` is changed.
 
-In FDS, 'Tract Locator = (Hash(g)+i) mod TLT\_Length` is used to map a tract to a 
-tractserver. Since TLT\_Length is fixed, there is no the above problem. Dynamo 
+In FDS, `Tract Locator = (Hash(g)+i) mod TLT\_Length` is used to map a tract to a 
+tractserver. Since TLT_Length is fixed, there is no the above problem. Dynamo 
 divide the hash space to partions (consistent hashing) to avoid the above problem.
 
 For ordinary hash table, the resizes only happens for the following two cases. 
