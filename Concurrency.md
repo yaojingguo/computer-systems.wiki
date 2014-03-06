@@ -159,7 +159,14 @@ Database implementations which supports this feature.
 ARIES logging protocol.
 
 # Java
-Double Checked Locking
+## Spurious Wakeup
+People use spurious wakeup to mean different things. There are two different 
+meanings:
+- [An Introduction to Programming with C# Threads](http://research.microsoft.com/pubs/70177/tr-2005-68.pdf)
+- [Wikipedia entry](http://en.wikipedia.org/wiki/Spurious_wakeup), 
+  java.lang.Object.wait method
+
+## Double Checked Locking
 * http://jeremymanson.blogspot.hk/2008/05/double-checked-locking.html
 * http://www.cs.umd.edu/~pugh/java/memoryModel/DoubleCheckedLocking.html
 * http://jeremymanson.blogspot.hk/2007/08/causality-and-java-memory-model.html
