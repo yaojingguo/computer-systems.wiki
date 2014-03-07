@@ -160,5 +160,5 @@ What is the replication level of Colossus?
 * [6.824 Notes](http://pdos.csail.mit.edu/6.824/notes/l07.txt)
 * [6.830 Notes](http://db.csail.mit.edu/6.830/lectures/lec21-notes.pdf)
 * [PNUTS](http://www.brianfrankcooper.net/pubs/pnuts.pdf)
-* [Case] The Case for Determinism in Database Systems
-* [InfoQ Talk] http://www.infoq.com/presentations/spanner-distributed-google
+* [The Case for Determinism in Database Systems] (http://www.infoq.com/presentations/spanner-distributed-google)
+* [InfoQ Talk](http://www.infoq.com/presentations/spanner-distributed-google)
