@@ -16,3 +16,14 @@ To generte all javadocs for all classes:
   - Add `<show>package<show>`
 - mvn javadoc:javadoc
 
+## MapR
+### MapR FS
+Distributed metadata management. Container: directories, files and blocks. 
+Volumes: group of containers.
+### HBase
+<pre>
+Not
+client --> table --> file
+But
+client --> file
+</pre>
