@@ -17,6 +17,8 @@ To generte all javadocs for all classes:
 - mvn javadoc:javadoc
 
 ## MapR
+[MapR Architecture Guide](http://doc.mapr.com/display/MapR/Architecture+Guide)
+
 ### MapR FS
 Distributed metadata management. Container: directories, files and blocks. 
 Volumes: group of containers.

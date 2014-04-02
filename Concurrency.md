@@ -146,7 +146,25 @@ Hierarchial locking is to optimize the above trade-off. Compatibility Matrix
 | SIX | y  | n  | n |  n  | n |
 | X   | n  | n  | n |  n  | n |
 
-`n` if granting the indented locks ensures lock conflicts.
+`n` if granting the indented locks ensures lock conflicts. Intention locks are 
+invented to easy the detection of locking conflicts. Without intention locks, 
+hierarchial locking still works. For example, if A want to X-lock tuple-1 in 
+page-1. If page-1 is already S-locked, lock conflicts. If tuple-2 in page-1 is 
+X-locked, then check whether tuple-1 and tuple-2 are the same tuple. If 
+yes, lock conflicts. This procedure corresponds to the following part of 
+Compatibility Matrix. Page Level:
+
+|    |  IX |
+|:--:|:---:|
+| S  |  n  |
+| IX |  y  |
+
+Tuple Level:
+
+|    |  X |
+|:--:|:---:|
+| S  |  n  |
+| X  |  n  |
 
 Database implementations which supports this feature.
 
