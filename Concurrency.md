@@ -166,7 +166,7 @@ Tuple Level:
 | S  |  n  |
 | X  |  n  |
 
-Database implementations which supports this feature.
+Database implementations which support this feature.
 
 | Database             |   Hierarchial Locking     |  Lock Escalation |
 |:-----------|------------|----:|
