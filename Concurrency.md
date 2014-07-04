@@ -173,6 +173,29 @@ Database implementations which support this feature.
 | MS SQL Server | Yes    | Yes |
 | IBM DB2   | Yes | Yes |
 
+## Two-Phase Commit Protocol
+<pre>
+COORD:  coordiator
+SUBORD: subordinator
+USER:
+
+6.830 way
+1 USER sends the whole SQL to COORD
+2 COORD parse the whole SQL to SQLs related to different SQLs and sends these 
+  SQLs to corresponding SUBORDs.
+3 Once COORD gets a commit from USER, it initializes 2PC.
+
+6.824 way
+1 USER sends SQL to SUBORDs
+2 USER sends a commit to COORD
+3 COORD initializes 2PC.
+
+Spanner way
+1 USER sends SQL to SUBORDs
+2 USER initliazes the first phase of 2PC.
+3 COORD initliazes the second phase of 2PC.
+</pre>
+
 ## Recovery
 ARIES logging protocol.
 
