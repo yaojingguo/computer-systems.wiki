@@ -196,6 +196,9 @@ Spanner way
 3 COORD initliazes the second phase of 2PC.
 </pre>
 
+* [6.830]http://db.csail.mit.edu/6.830/lectures/lec16-notes.pdf
+* [6.824]http://pdos.csail.mit.edu/6.824-2013/notes/l15.txt
+
 ## Recovery
 ARIES logging protocol.
 
