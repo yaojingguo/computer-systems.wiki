@@ -181,7 +181,7 @@ USER:
 
 6.830 way
 1 USER sends the whole SQL to COORD
-2 COORD parse the whole SQL to SQLs related to different SQLs and sends these 
+2 COORD parses the whole SQL to SQLs related to different SUBORDs and sends these 
   SQLs to corresponding SUBORDs.
 3 Once COORD gets a commit from USER, it initializes 2PC.
 
