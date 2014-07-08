@@ -201,6 +201,12 @@ Spanner way
 
 ## Recovery
 ARIES logging protocol.
+<pre>
+Why ARIES logging does not need to log actions performed by lock manager? 
+  The reason is that the log sequence in the log file represent the schedule 
+  which obeys the corrrect locking rules. If action A precedes action B, then 
+  either A precedes B or A and B are concurrent in the schedule.
+</pre>
 
 # Java
 ## Spurious Wakeup
