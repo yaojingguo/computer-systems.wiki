@@ -20,6 +20,11 @@ zonemaster, location proxy and spannservser are like tablet controller, router
 and storage unit in [PNUTS]. Placement driver does the load balancing at 
 universe level.
 
+The number of replicas in a Paxos group is not fixed. It is dynamically adjusted by
+location driver. One reason is that the paper says "The placement driver 
+periodically communicates with the spanservers to find data that needs to be 
+moved, either to meet updated replication constraints or to balance load."
+
 ### 2.1 Spanserver Software Stack
 Paxos in Spanner is Multi-Paxos.
 
