@@ -183,6 +183,14 @@ the replicas, there is not need to push the data again. The authors may think
 that restart is rare. So a simple and reliable approach is employed.
 - Why not let to the client combine 3 and 4 in one network transfer to avoid the 
   ACK of data transfer?
+Image the first data flow as described in Section 3.2
+<pre>
+client --> Replica A --> Replica B --> Replica C
+</pre>
+Replica A is closest to client. So the data flow pipe line will start at 
+Replica A. If Replica A is the primary, combining 3 and 4 is fine. If Replica B 
+or Replica C is the primary, they can't know the point when the data flow is 
+successfully finished.
 
 ## 3.3 Atomic Record Appends
 Append is similar to write. The complicated part is step 4.
