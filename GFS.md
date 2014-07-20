@@ -173,6 +173,22 @@ flow.
 
 ![write](https://raw.github.com/yaojingguo/data-mining/master/images/write.png)
 
+In step-4, the primary must ensure that step-4 and step-5 are finished before its 
+lease expires. Otherwise, consistent semantics are broken. Assume replica A 
+start step-4 before its lease expires. After step-4 is finished, its
+lease expires. Another write begins at this time. And the master grants the 
+lease to replica B. B finishes step-4 before step-5 of the previous write begins. 
+The following picture shows the chunk state:
+
+<pre>
+ A   B   C
+ A_  B   C
+ A_ _B   C
+</pre>
+
+A has the mutation for the previous write. B has the mutation for the next 
+write. No failure occurs. But the consistent semantics are broken.
+
 - Question: what is the commit point of a write and a record append?
 When the master reply success to clients.
 - Why not to automatically handle erros during 7-step flow?
@@ -226,13 +242,21 @@ Namespace:
 
 ### 4.5 Stale Deplica Detection
 Detection: increase chunk version number whenever granting a chunk lease.  
-Client:
-- Include chunk version number when informing clients of lease holder.
-Although not mentioned in the paper, I think that chunk version number is also 
-sent to client by the master during a read.
 
-Chunkserver:
-- Be informed of chunk version number when copying
+Safeguards:
+1 Client: Include chunk version number when informing clients of lease holder.  
+  Although not mentioned in the paper, I think that chunk version number is also 
+  sent to client by the master during a read.
+2 Chunkserver: be informed of chunk version number when copying.
+
+I don't think that these safeguards are necessary. For safeguard 1, the reason 
+is that the chunkservers given by the master must have the up-to-date replicas 
+at the moment when the master responds to the client. So when the client contact 
+these chunkservers, "V-master (chunk version number given by the master) > 
+V-chunkserver (chunk version number given the contacted chunkserver)" is 
+impossible. One possibility is that V-chunkserver is increased before the client 
+contacts the chunk server. In such a case, V-chunkserver > M-master. The 
+argument applies to the safeguard 2.
 
 Does the master wait for replicas to acknowledge the receive of chunk version 
 numbers?  
