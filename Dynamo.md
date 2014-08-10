@@ -14,3 +14,7 @@ a put to Sz which has D4([Sx,2],[Sz,1]).
 
 ### 4.6 Handing Failures: Hinted Handoff
 Sloppy quorum is similar to using witness in Harp.
+
+# References
+- http://docs.basho.com/riak/1.3.1/references/dynamo/
+- http://vimeo.com/18450323
