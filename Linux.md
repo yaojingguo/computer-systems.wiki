@@ -14,6 +14,6 @@ asmlinkage long sys_hello(void)
 }
 ```
 hello/Makefile
-`obj-y := hello.o`
+```obj-y := hello.o```
 
 
