@@ -1,8 +1,7 @@
 ## Add a Syscall
 
-Get the source: `apt-get source linux-image-$(uname -r)`
-
-Define the new syscall
+Get the source: `apt-get source linux-image-$(uname -r)`.
+Define the new syscall:
 
 hello/hello.c
 ```
