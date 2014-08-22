@@ -1,8 +1,8 @@
 ## Add a Syscall
 
 Get the source: `apt-get source linux-image-$(uname -r)`.
-Define the new syscall:
 
+### Define the Syscall
 hello/hello.c
 
 ```
@@ -21,4 +21,43 @@ Makefile:
 
 ```core-y          += kernel/ mm/ fs/ ipc/ security/ crypto/ block/ hello/```
 
+arch/x86/syscalls/syscall_64.tbl
+```
+314    common    hello    sys_hello
+```
+
+include/linux/syscalls.h
+```
+asmlinkage long sys_hello(void);
+```
+
+### Install the Image
+make
+make install
+reboot
+
+### Use the Syscall
+$HOME/sysHello.c
+```
+#include <stdio.h>
+#include <linux/kernel.h>
+#include <sys/syscall.h>
+#include <unistd.h>
+
+int main()
+{
+  long int rtn = syscall(351);
+  printf(“System call sys_hello return %ld\n”, rtn);
+  return 0;
+}
+```
+```
+gcc sysHello.c
+./a.out
+```
+`tail /var/log/syslog` should show:
+```
+...
+Aug 23 05:53:26 userver kernel: [   79.473407] Hello world
+```
 
