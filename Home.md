@@ -17,7 +17,6 @@
 - [RPC](wiki/RPC)
 
 # Blog
-
 - [Linux](wiki/Linux)
 
 
