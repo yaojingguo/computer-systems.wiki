@@ -1,6 +1,6 @@
 ## Add a Syscall
 
-Get the source: `apt-get source linux-image-$(uname -r)`.
+I am using Ubuntu Server 14.04 64 bit. Get the source: `apt-get source linux-image-$(uname -r)`.
 
 ### Define the Syscall
 hello/hello.c
