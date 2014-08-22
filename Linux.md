@@ -32,10 +32,11 @@ asmlinkage long sys_hello(void);
 ```
 
 ### Install the Image
+```
 make
 make install
 reboot
-
+```
 ### Use the Syscall
 $HOME/sysHello.c
 ```
