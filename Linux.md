@@ -14,5 +14,7 @@ asmlinkage long sys_hello(void)
 ```
 hello/Makefile
 ```obj-y := hello.o```
+Makefile:
+```core-y          += kernel/ mm/ fs/ ipc/ security/ crypto/ block/ hello/```
 
 
