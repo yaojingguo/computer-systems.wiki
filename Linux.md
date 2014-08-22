@@ -47,9 +47,8 @@ $HOME/sysHello.c
 
 int main()
 {
-  long int rtn = syscall(351);
-  printf(“System call sys_hello return %ld\n”, rtn);
-  return 0;
+  long int rtn = syscall(314);
+  printf("System call sys_hello return %ld\n", rtn);
 }
 ```
 ```
