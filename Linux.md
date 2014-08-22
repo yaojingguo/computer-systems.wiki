@@ -5,7 +5,7 @@ I am using Ubuntu Server 14.04 64 bit. Get the source: `apt-get source linux-ima
 ### Define the Syscall
 hello/hello.c
 
-```
+```C
 #include <linux/kernel.h>
 asmlinkage long sys_hello(void)
 {
@@ -39,7 +39,7 @@ reboot
 ```
 ### Use the Syscall
 $HOME/sysHello.c
-```
+```C
 #include <stdio.h>
 #include <linux/kernel.h>
 #include <sys/syscall.h>
