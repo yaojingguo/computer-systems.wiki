@@ -61,3 +61,7 @@ gcc sysHello.c
 Aug 23 05:53:26 userver kernel: [   79.473407] Hello world
 ```
 
+###
+LWN references:
+- [Anatomy of a system call, part 1](http://lwn.net/Articles/604287/)
+- [Anatomy of a system call, part 2](http://lwn.net/Articles/604515/)
