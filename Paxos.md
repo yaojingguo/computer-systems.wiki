@@ -46,3 +46,4 @@ scenario correct?
 * [Paxos wikipedia page](http://en.wikipedia.org/wiki/Paxos_(computer_science)
 * [Paxos Made Live](http://research.google.com/archive/paxos_made_live.pdf)
 * [consensus made simple](http://www.searchtb.com/2013/06/consensus-made-simple-2.html?spm=0.0.0.0.gplaUX)
+* [Camille Fournier on The Chubby lock service for loosely-coupled distributed systems](https://speakerdeck.com/paperswelove/camille-fournier-on-the-chubby-lock-service-for-loosely-coupled-distributed-systems)
