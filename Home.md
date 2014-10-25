@@ -17,6 +17,9 @@
 - [RPC](wiki/RPC)
 
 ## Paper Reading
+- [Should I read papers?](http://michaelrbernste.in/2014/10/21/should-i-read-papers.html)
+
+### Paper We Loved
 - [Github](https://github.com/papers-we-love/papers-we-love)
 - [Youtube](https://www.youtube.com/user/PapersWeLove)
 - [Meetup](http://www.meetup.com/papers-we-love/)
