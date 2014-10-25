@@ -21,6 +21,7 @@
 - [Youtube](https://www.youtube.com/user/PapersWeLove)
 - [Meetup](http://www.meetup.com/papers-we-love/)
 - [Speakerdeck](https://speakerdeck.com/paperswelove)
+- [Twitter](https://twitter.com/papers_we_love)
 
 
 
