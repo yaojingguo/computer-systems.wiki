@@ -16,7 +16,11 @@
 - [Basics](wiki/Basics)
 - [RPC](wiki/RPC)
 
-
+## Paper Reading
+- [Github](https://github.com/papers-we-love/papers-we-love)
+- [Youtube][https://www.youtube.com/user/PapersWeLove]
+- [Meetup](http://www.meetup.com/papers-we-love/)
+- [Speakerdeck](https://speakerdeck.com/paperswelove)
 
 
 
