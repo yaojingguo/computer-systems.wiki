@@ -27,7 +27,7 @@ clock:
 1. Client A writes the value with ([Sx,1],[Sy,1],[Sz,1]). Sx is the coordinator. 
 	 The new version clock is ([Sx,3],[Sy,1],[Sz,1]). 3 is not successive with 1.
 
-Like GFS, Dynamo does not provide write atomicity. Image a system with 
+Like GFS, Dynamo does not provide write atomicity. Imagine a system with 
 (N=3,R=2,W=2). Sx is the coordinator for a write request. Sx first write 
 ([Sx,2], [Sy,1],[Sz,1]) locally. But it fails to contact Sy and Sz. So the write 
 fails. But there is no mechanism to revert the local change on Sx.
