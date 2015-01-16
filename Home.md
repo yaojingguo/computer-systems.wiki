@@ -1,3 +1,6 @@
+<p>
+<a href="attachments/HDP-2.2">Local PDFs</a>
+</p>
 # System Paper Summary
 ## Distributed System
 - [MapReduce](wiki/MapReduce)
