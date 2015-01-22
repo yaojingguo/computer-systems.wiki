@@ -108,6 +108,8 @@ Two schedules are said to be equivalent if:
 1. They contain the same transactions and operations; and
 2. They order all conflicting operations of non-aborting transactions in the same way.
 
+Given the same database state A, equivalent schedules transform the database into the same state B.
+
 A schedule is said to be serializable if and only if it is equivalent to some serial schedule. 
 
 ## Two-phase Locking (2PL)
