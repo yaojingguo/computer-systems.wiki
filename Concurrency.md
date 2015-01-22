@@ -209,12 +209,13 @@ Why ARIES logging does not need to log actions performed by lock manager?
 </pre>
 
 The following condition needs to be ensure for log replaying. Log replaying involves
-apply log records to in-memory database pages. When it involves flush pages to disk
+applying log records to in-memory database pages. When it involves flushing pages to disk
 does not matter for this discussion.
 
 <pre>
-Normal_Schedule <=> Serial_Schedule_A <=> Serial_Schedule_B <=> Replay_Schedule
+Normal_Schedule == Serial_Schedule_A == Serial_Schedule_B == Replay_Schedule
 <=> means schedule equivalence
+Normal_Schedule: schedule for normal operations
 </pre>
 
 Replaying the log records one by one can ensure the above condition. Otherwise, 
