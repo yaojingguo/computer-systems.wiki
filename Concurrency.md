@@ -208,18 +208,28 @@ Why ARIES logging does not need to log actions performed by lock manager?
   either A precedes B or A and B are concurrent in the schedule.
 </pre>
 
-When doing recovery, it is vital to re-play the log records one by one. 
-Ensure that the replaying the log events 
-
-The same serial schedule
-Two equivalent serial schedule
+The following condition needs to be ensure for log replaying. Log replaying involves
+apply log records to in-memory database pages. When it involves flush pages to disk
+does not matter for this discussion.
 
 <pre>
-A_BEGIN A_UPDATE A_COMMIT 
-B_BEGIN                   B_UPDATE B_COMMIT
+Normal_Schedule <=> Serial_Schedule_A <=> Serial_Schedule_B <=> Replay_Schedule
+<=> means schedule equivalence
 </pre>
-A_UPDATE and B_UPDATE are conflicting operations. So the schedule is A -> B.
 
+Replaying the log records one by one can ensure the above condition. Otherwise, 
+the condition may be broken.
+
+<pre>
+        A_BEGIN A_UPDATE A_COMMIT 
+B_BEGIN                           B_UPDATE B_COMMIT
+</pre>
+A_UPDATE and B_UPDATE are conflicting operations. So the schedule is A -> B in 
+Normal_Schedule. During the log record replaying, if A_UPDATE is replayed after 
+B_UPDATE. A schedule B -> B will be produced.
+
+Replaying the log records one by one is too strict. If two transaction are not
+conflicting, it is OK to play them in any order or in parallel. 
 
 # Java
 ## Spurious Wakeup
