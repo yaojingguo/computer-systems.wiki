@@ -208,6 +208,19 @@ Why ARIES logging does not need to log actions performed by lock manager?
   either A precedes B or A and B are concurrent in the schedule.
 </pre>
 
+When doing recovery, it is vital to re-play the log records one by one. 
+Ensure that the replaying the log events 
+
+The same serial schedule
+Two equivalent serial schedule
+
+<pre>
+A_BEGIN A_UPDATE A_COMMIT 
+B_BEGIN                   B_UPDATE B_COMMIT
+</pre>
+A_UPDATE and B_UPDATE are conflicting operations. So the schedule is A -> B.
+
+
 # Java
 ## Spurious Wakeup
 People use spurious wakeup to mean different things. There are two different 
