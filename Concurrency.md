@@ -58,9 +58,9 @@ xfer:  RA        WA       RB WB
 int:        RA       WA          RB WB
             100      110         60 66
 Result is: A = 110, B = 66.
+</pre>
 WA in int transaction overwrites WA in xfer transaction. RA in int is not 
 repeatable (REPEATABLE READ isolation level).
-</pre>
 
 Read-Write Conflict Example:
 <pre>
@@ -75,10 +75,10 @@ xfer:       RA  WA            RB WB
 report_sum:         RA  RB 
                     90  50
 report_sum report 140.                  
+</pre>
 In report_sum transaction, RA sees WA in xfer transaction. But RB in report_sum 
 does not see WB in xfer transaction. RA in report_sum sees uncommitted write 
 (READ UNCOMMITTED isolation level).
-</pre>
 
 ## Schedule
 A schedule for a set of transaction executions is a partial ordering of the operations performed by those transactions, which shows how the operations are interleaved. The ordering defined by a schedule can be partial in the sense that it is only required to specify two types of dependencies:
