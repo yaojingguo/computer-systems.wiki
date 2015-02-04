@@ -76,9 +76,8 @@ report_sum:         RA  RB
                     90  50
 report_sum report 140.                  
 </pre>
-In report_sum transaction, RA sees WA in xfer transaction. But RB in report_sum 
-does not see WB in xfer transaction. RA in report_sum sees uncommitted write 
-(READ UNCOMMITTED isolation level).
+report_sum's RA sees xfer's WA which is an uncommitted write. But report_sum's RB 
+does not see xfer's WB. The isolation level for schdedule is READ UNCOMMITTED .
 
 ## Schedule
 A schedule for a set of transaction executions is a partial ordering of the operations performed by those transactions, which shows how the operations are interleaved. The ordering defined by a schedule can be partial in the sense that it is only required to specify two types of dependencies:
