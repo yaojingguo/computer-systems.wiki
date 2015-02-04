@@ -79,7 +79,7 @@ report_sum report 140.
 </pre>
 report_sum's RA sees xfer's WA which is an uncommitted write. But report_sum's RB 
 does not see xfer's WB. The isolation level for this schedule is READ UNCOMMITTED.
-A Write-Write conflict free schedule with Read-Write conflicts produces the same database state as the same as produced by some serial schedule. But it let the outside world see database states which can't be 
+A Write-Write conflict free schedule with Read-Write conflicts produces a database state as the same as produced by some serial schedule. But it lets the outside world see database states which can't be 
 seen in any serial schedule.
 
 
