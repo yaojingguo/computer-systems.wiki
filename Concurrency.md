@@ -46,7 +46,7 @@ report_sum(A, B):
 3 Print(A_bal + B_bal)
 </pre>
 
-Write-Write Conflict Example:
+Write-Write Conflict example:
 <pre>
 A = 100 B = 50
 xfer(A, B, 10) int(0.1)
@@ -63,7 +63,7 @@ int's WA overwrites xfer's WA. int's RA is not repeatable.
 (violate REPEATABLE READ isolation level).
 If a schedule has Write-Write conflicts, it may produce database states which can't be produced by serial schedules.
 
-Read-Write Conflict Example:
+Read-Write Conflict example:
 <pre>
 A = 100 B = 50
 xfer(A, B, 10) report_sum(A, B)
