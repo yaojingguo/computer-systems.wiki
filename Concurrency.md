@@ -61,9 +61,10 @@ Result is: A = 110, B = 66.
 </pre>
 int's WA overwrites xfer's WA. int's RA is not repeatable.
 (violate REPEATABLE READ isolation level).
-If a schedule has Write-Write conflicts, it may produce database states which can't be produced by serial schedules.
+If a schedule has Write-Write conflicts, it may produce database states which 
+can't be produced by serial schedules.
 
-Read-Write Conflict example:
+Write-Read Conflict example:
 <pre>
 A = 100 B = 50
 xfer(A, B, 10) report_sum(A, B)
@@ -79,12 +80,17 @@ report_sum report 140.
 </pre>
 report_sum's RA sees xfer's WA which is an uncommitted write. But report_sum's RB 
 does not see xfer's WB. The isolation level for this schedule is READ UNCOMMITTED.
-A Write-Write conflict free schedule with Read-Write conflicts produces a database state as the same as produced by some serial schedule. But it lets the outside world see database states which can't be 
-seen in any serial schedule.
+A Write-Write conflict free schedule with Write-Read conflicts produces a 
+database state as the same as produced by some serial schedule. But it lets the 
+outside world see database states which can't be seen in any serial schedule.
 
+Another conflict is Read-Write conflict. For details, check the reference.
 
 ## Schedule
-A schedule for a set of transaction executions is a partial ordering of the operations performed by those transactions, which shows how the operations are interleaved. The ordering defined by a schedule can be partial in the sense that it is only required to specify two types of dependencies:
+A schedule for a set of transaction executions is a partial ordering of the 
+operations performed by those transactions, which shows how the operations are 
+interleaved. The ordering defined by a schedule can be partial in the sense that 
+it is only required to specify two types of dependencies:
 
 1. All operations of a given transaction for which an order is specified by that transaction must
 appear in that order in the schedule. 
@@ -102,7 +108,7 @@ following transaction:
 4 Write(D)
 </pre>
 Spanner will execute it in `1 3 2 4` with SS2PL because Spanner needs to execute 
-a read-write transaction in two phases: read-phase and write-phase. `1 3 2 4` 
+a Write-Read transaction in two phases: read-phase and write-phase. `1 3 2 4` 
 with SS2PL also satisfies serializability definition.
 
 ## Schedule Equivalence
@@ -116,8 +122,10 @@ Given the same database state A, equivalent schedules transform the database int
 A schedule is said to be serializable if and only if it is equivalent to some serial schedule. 
 
 ## Two-phase Locking (2PL)
-Two phase locking requires that all transactions be well-formed and that they respect the following rule:  
-__Once a transaction has released a lock, it is not allowed to obtain any additional locks.__  
+Two phase locking requires that all transactions be well-formed and that they 
+respect the following rule:  
+__Once a transaction has released a lock, it is not allowed to obtain any 
+additional locks.__  
 This rule results in transactions that have two phases:  
 
 1. A growing phase in which the transaction is acquiring locks; and
