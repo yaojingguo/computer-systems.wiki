@@ -59,8 +59,9 @@ int:        RA       WA          RB WB
             100      110         60 66
 Result is: A = 110, B = 66.
 </pre>
-WA in int transaction overwrites WA in xfer transaction. RA in int is not 
-repeatable (REPEATABLE READ isolation level).
+int's WA overwrites xfer's WA. int's RA is not repeatable.
+(violate REPEATABLE READ isolation level).
+If a schedule has Write-Write conflicts, it may produce database states which can be produced by serial schedules.
 
 Read-Write Conflict Example:
 <pre>
@@ -77,7 +78,10 @@ report_sum:         RA  RB
 report_sum report 140.                  
 </pre>
 report_sum's RA sees xfer's WA which is an uncommitted write. But report_sum's RB 
-does not see xfer's WB. The isolation level for schdedule is READ UNCOMMITTED .
+does not see xfer's WB. The isolation level for this schedule is READ UNCOMMITTED.
+A Write-Write conflict free schedule with Read-Write conflicts produces the same database state as the same as produced by some serial schedule. But it let the outside world see database states which can't be 
+seen in any serial schedule.
+
 
 ## Schedule
 A schedule for a set of transaction executions is a partial ordering of the operations performed by those transactions, which shows how the operations are interleaved. The ordering defined by a schedule can be partial in the sense that it is only required to specify two types of dependencies:
