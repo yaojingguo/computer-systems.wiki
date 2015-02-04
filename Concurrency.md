@@ -61,7 +61,7 @@ Result is: A = 110, B = 66.
 </pre>
 int's WA overwrites xfer's WA. int's RA is not repeatable.
 (violate REPEATABLE READ isolation level).
-If a schedule has Write-Write conflicts, it may produce database states which can be produced by serial schedules.
+If a schedule has Write-Write conflicts, it may produce database states which can't be produced by serial schedules.
 
 Read-Write Conflict Example:
 <pre>
