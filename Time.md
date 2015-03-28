@@ -13,6 +13,12 @@ according to this rule, if we have `C(a) < C(b)`, we know:
 For both two cases, we order `a` and `b`. And we ensure that we respect Clock 
 Condition since `b !--> a`.
 
+IR2. (a) I f event a is the sending of a message m
+by process P~, then the message m contains a timestamp
+T m = Ci(a). (b) U p o n receiving a message m, process
+Pi sets Ci greater than or equal to its present value and
+greater than Tin.
+
 References: 
 * [Time, Clocks and the Ordering of Events in a Distributed 
   System](http://research.microsoft.com/en-us/um/people/lamport/pubs/time-clocks.pdf)
