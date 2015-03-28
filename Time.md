@@ -24,7 +24,7 @@ Condition since `b !--> a`.
 > Pj sets Cj greater than or equal to its present value and
 > greater than Tm.
 
-(b) says `Pj = max(Pj', Tm)`. But is not precise. Take the following example,
+(b) says `Pj = max(Pj', Tm)`. But it's not precise. Take the following example,
 if if Q? = Q2, (b) is satified. But the result is that Q has two events that
 have the same LC. And the first `Q2 hb P1` which is not true.
 <pre>
@@ -32,7 +32,7 @@ have the same LC. And the first `Q2 hb P1` which is not true.
 P --------|-------------------------------->
            \
             \
-Q -|---|----|------------------------------>
+Q -|---|-----|----------------------------->
    Q1  Q2   Q?
 </pre>
 The exact algorithm should be:
@@ -56,4 +56,5 @@ Spanner uses it.
 
 ## Hybrid Logical Clock (HLC)
 
-
+## Network Time Protocol
+[RFC](https://tools.ietf.org/html/rfc5905)
