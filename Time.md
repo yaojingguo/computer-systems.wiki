@@ -56,5 +56,7 @@ Spanner uses it.
 
 ## Hybrid Logical Clock (HLC)
 
+## AugmentedTime (AT)
+
 ## Network Time Protocol
 [RFC](https://tools.ietf.org/html/rfc5905)
