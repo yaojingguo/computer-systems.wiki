@@ -59,4 +59,6 @@ Spanner uses it.
 ## AugmentedTime (AT)
 
 ## Network Time Protocol
-[RFC](https://tools.ietf.org/html/rfc5905)
+- [RFC](https://tools.ietf.org/html/rfc5905)
+- [Executive Summary: Computer Network Time Synchronization](http://www.eecis.udel.edu/~mills/exec.html)
+- [How NTP Works](http://www.eecis.udel.edu/~mills/ntp/html/warp.html)
