@@ -158,7 +158,6 @@ with involves any of key1, key2 and key3. Such an optimization is not feasible.
 - MinNextTS(). If MinNextTS(10) = 100, then t<sub>safe><sup>Paxos</sub> can be 
  advanced to 99 since the next Paxos write has a timestamp no less than 100.
 
-```
 ## 5 Evaluation
 ### 5.1 Microbenchmarks
 <pre>
