@@ -73,6 +73,10 @@ for satisfying the above requirement.
 
 </pre>
 #### 4.1.3 Serving Reads at a Timestamp
+
+t<sub>safe</sub>
+
+
 #### 4.1.4 Assigning Timestamps to RO Transactions
 ### 4.2 Details
 #### 4.2.1 Read-Write Transactions
