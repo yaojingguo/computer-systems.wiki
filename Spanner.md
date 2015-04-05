@@ -68,7 +68,7 @@ T2 ---------|-----|---|---------------
 Requiremnts for commit timstamp:
   s >= TT.now().latest which is computed after e-i^server
 
-Actually, Spanner pick s = TT.now().latest after acquiring all locks, which is 
+Actually, Spanner picks s = TT.now().latest after acquiring all locks, which is 
 for satisfying the above requirement.
 
 </pre>
@@ -132,7 +132,7 @@ been acquired, but before any locks have been released.
 #### 4.2.2 Read-Only Transactions
 
 - Single-site RO transction: use LastTS()
-- Multple-site RO transaction: client pick `TT.now().latest`.
+- Multple-site RO transaction: client picks `TT.now().latest`.
 
 #### 4.2.3 Schema-Change Transactions
 #### 4.4.4 Refinements
@@ -156,7 +156,7 @@ transaction can be assigned timestamp 8. But if there is a prepared transaction
 with involves any of key1, key2 and key3. Such an optimization is not feasible.
 
 - MinNextTS(). If MinNextTS(10) = 100, then t<sub>safe</sub><sup>Paxos</sup> can be 
- advanced to 99 since the next Paxos write has a timestamp no less than 100.
+ advanced to 99 since the next Paxos write will have a timestamp no less than 100.
 
 ## 5 Evaluation
 ### 5.1 Microbenchmarks
