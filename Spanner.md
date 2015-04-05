@@ -141,8 +141,24 @@ been acquired, but before any locks have been released.
   read does conflicts with transaction related to prepared timestamp 9, we can 
   serve with t<sub>safe</sub>=10.
 - LastTS(): a fine-grained mapping from key ranges to commit timestamps.
-- t.safe.Paxos
-- MinNextTS()
+
+Image a RO transaction which involves key1, key2 and key3. The mapping has the 
+following entries:
+
+```
+key1: 6
+key2: 4
+key3: 8
+```
+
+max(6, 4, 8) is 8. If there is no conflicting prepared transaction, the RO 
+transaction can be assigned timestamp 8. But if there is a prepared transaction 
+with involves any of key1, key2 and key3. Such an optimization is not feasible.
+
+- MinNextTS(). If MinNextTS(10) = 100, then t<sub>safe><sup>Paxos</sub> can be 
+ advanced to 99 since the next Paxos write has a timestamp no less than 100.
+
+```
 ## 5 Evaluation
 ### 5.1 Microbenchmarks
 <pre>
