@@ -138,7 +138,7 @@ been acquired, but before any locks have been released.
 #### 4.4.4 Refinements
 - t<sub>sate</sub><sup>TM</sup>: a fine-grained mapping from key ranges to 
   prepared transaction timestamps. For the exmaple in `4.1.3`, if we know the 
-  read does conflicts with transaction related to prepared timestamp 9, we can 
+  read does not conflict with transaction related to prepared timestamp 9, we can 
   serve with t<sub>safe</sub>=10.
 - LastTS(): a fine-grained mapping from key ranges to commit timestamps.
 
