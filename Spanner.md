@@ -155,7 +155,7 @@ max(6, 4, 8) is 8. If there is no conflicting prepared transaction, the RO
 transaction can be assigned timestamp 8. But if there is a prepared transaction 
 with involves any of key1, key2 and key3. Such an optimization is not feasible.
 
-- MinNextTS(). If MinNextTS(10) = 100, then t<sub>safe><sup>Paxos</sub> can be 
+- MinNextTS(). If MinNextTS(10) = 100, then t<sub>safe</sub><sup>Paxos</sup> can be 
  advanced to 99 since the next Paxos write has a timestamp no less than 100.
 
 ## 5 Evaluation
