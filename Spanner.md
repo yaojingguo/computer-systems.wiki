@@ -76,8 +76,15 @@ for satisfying the above requirement.
 
 t<sub>safe</sub> = min(t<sub>safe</sub><sup>Paxos</sup>, t<sub>safe</sub><sup>TM</sup>)
 
+Image a Paxos leader with the following state. It can not satisfy a read with `t 
+= 10` since a commit may happen at 9.
+```
+Paxos write:                     2    4    6    10
+Prepared transaction timestamp:               9
+```
 
 #### 4.1.4 Assigning Timestamps to RO Transactions
+
 ### 4.2 Details
 #### 4.2.1 Read-Write Transactions
 Read-write transactions happens in two-phases: read-phase and write-phase.  
@@ -123,10 +130,17 @@ been acquired, but before any locks have been released.
 </pre>
 
 #### 4.2.2 Read-Only Transactions
+
+- Single-site RO transction: use LastTS()
+- Multple-site RO transaction: client pick `TT.now().latest`.
+
 #### 4.2.3 Schema-Change Transactions
 #### 4.4.4 Refinements
-- t.sate.TM
-- LastTS()
+- t<sub>sate</sub><sup>TM</sup>: a fine-grained mapping from key ranges to 
+  prepared transaction timestamps. For the exmaple in `4.1.3`, if we know the 
+  read does conflicts with transaction related to prepared timestamp 9, we can 
+  serve with t<sub>safe</sub>=10.
+- LastTS(): a fine-grained mapping from key ranges to commit timestamps.
 - t.safe.Paxos
 - MinNextTS()
 ## 5 Evaluation
