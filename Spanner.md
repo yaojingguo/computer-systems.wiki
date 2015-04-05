@@ -200,3 +200,4 @@ What is the replication level of Colossus?
 * [PNUTS](http://www.brianfrankcooper.net/pubs/pnuts.pdf)
 * [The Case for Determinism in Database Systems] (http://www.infoq.com/presentations/spanner-distributed-google)
 * [InfoQ Talk](http://www.infoq.com/presentations/spanner-distributed-google)
+* [Spanner's Concurrency Control](http://dl.acm.org/citation.cfm?id=2527767)
