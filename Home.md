@@ -26,5 +26,6 @@
 - [Speakerdeck](https://speakerdeck.com/paperswelove)
 - [Twitter](https://twitter.com/papers_we_love)
 
-
+### References
+- [Databases Paper Summaries](http://www.eecs.berkeley.edu/~fox/summaries/database/)
 
