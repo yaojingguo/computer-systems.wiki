@@ -246,6 +246,18 @@ Replaying the log records one by one is too strict. If two transaction are not
 conflicting, it is OK to play them in any order or in parallel. 
 
 ## Optimistic Concurrency Control (OCC)
+The following code is a copy from 
+[lec14-handout](http://db.csail.mit.edu/6.830/lectures/lec14-handout.pdf). 
+[lec14-notes](http://db.csail.mit.edu/6.830/lectures/lec14-notes.pdf) gives
+the following conclusion for serial validation:
+
+> Third condition can never occur because if Ti completes its read phase before 
+> Tj, it will also complete it's write phase before Tj.
+
+The fact that Ti completes its read phase before Tj means that Ti first enters 
+the critical section in `tend` for serial validation. Only after Ti aborts or 
+writes, Tj can enter this critical section.
+
 ```
 tnc = 0; // current transaction id
 void tbegin {
@@ -253,6 +265,7 @@ void tbegin {
   write_set = new Set();
   start_tn = tnc; //the transaction that finished just before this one started
 }
+
 // Serial Validation
 boolean tend(Transaction T[], int start_tn, Set my_read_set, Set my_write_set) {
   lock();
@@ -328,8 +341,8 @@ boolean tend(Transaction T[], int start_tn, Set my_read_set, Set my_write_set) {
   }
   return valid;
 }
-
 ```
+
 # Java
 ## Spurious Wakeup
 People use spurious wakeup to mean different things. There are two different 
