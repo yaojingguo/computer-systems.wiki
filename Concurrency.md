@@ -342,6 +342,8 @@ boolean tend(Transaction T[], int start_tn, Set my_read_set, Set my_write_set) {
   return valid;
 }
 ```
+One possible optimization to all the three versions of `tend` is to goto 
+`backup()` after setting `valid` to `false`.
 
 # Java
 ## Spurious Wakeup
