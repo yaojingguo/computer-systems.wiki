@@ -273,6 +273,7 @@ boolean tend(Transaction T[], int start_tn, Set my_read_set, Set my_write_set) {
     backup();
   return valid;
 }
+
 // Two-pass Serial Validation
 boolean tend(Transaction T[], int start_tn, Set my_read_set, Set my_write_set) {
   int mid_tn = tnc;
@@ -296,7 +297,9 @@ boolean tend(Transaction T[], int start_tn, Set my_read_set, Set my_write_set) {
   else
     backup();
   return valid;
-}// Parallel Validation
+}
+
+// Parallel Validation
 List<Transaction> active = new List();
 boolean tend(Transaction T[], int start_tn, Set my_read_set, Set my_write_set) {
   lock();
