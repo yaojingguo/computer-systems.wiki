@@ -87,6 +87,9 @@ Prepared transaction timestamp:               9
 
 ### 4.2 Details
 #### 4.2.1 Read-Write Transactions
+
+Wound-wait prefers old transactions. Usually, old transactions have bigger ids.
+
 Read-write transactions happens in two-phases: read-phase and write-phase.  
 Spanner automatically infers the read locks (see the first paragraph of 4.2.2).  
 And after the read-phase is finished, spanner infers the write locks. The 
