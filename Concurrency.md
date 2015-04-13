@@ -165,11 +165,6 @@ Hierarchial locking is to optimize the above trade-off. Compatibility Matrix
 | SIX | y  | n  | n |  n  | n |
 | X   | n  | n  | n |  n  | n |
 
-hierarchial Locking Rules:
-| To Get | Must Have on all Anscestors |
-|:-------|----------------------------:|
-|IS or S | IS or IX |
-|IX, SIX or X | IX or SIX |
 
 `n` if granting the indented locks ensures lock conflicts. Intention locks are 
 invented to easy the detection of locking conflicts. Without intention locks, 
@@ -194,6 +189,18 @@ Tuple Level:
 |:--:|:---:|
 | S  |  n  |
 | X  |  n  |
+
+Hierarchial Locking Rules:
+| To Get | Must Have on all Anscestors |
+|:-------|----------------------------:|
+|IS or S | IS or IX |
+|IX, SIX or X | IX or SIX |
+
+Hierarchial locking rules together with intention locks aims to reduce potential 
+conflicts. The goal is to detect conflicts as earliest as possible. Detecting 
+conflicts earlier means to abort transaction earlier. Aborting transaction 
+earlier means only a small portion of work which has been done and needs to be 
+undone.
 
 Database implementations which support this feature.
 
