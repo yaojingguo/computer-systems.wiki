@@ -78,6 +78,7 @@ report_sum:         RA  RB
                     90  50
 report_sum report 140.                  
 </pre>
+
 report_sum's RA sees xfer's WA which is an uncommitted write. But report_sum's RB 
 does not see xfer's WB. The isolation level for this schedule is READ UNCOMMITTED.
 A Write-Write conflict free schedule with Write-Read conflicts produces a 
@@ -161,10 +162,12 @@ Hierarchial locking is to optimize the above trade-off. Compatibility Matrix
 
 `n` if granting the indented locks ensures lock conflicts. Intention locks are 
 invented to easy the detection of locking conflicts. Without intention locks, 
-hierarchial locking still works. For example, if A want to X-lock tuple-1 in 
-page-1. If page-1 is already S-locked, lock conflicts. If tuple-2 in page-1 is 
-IX-locked, then check whether tuple-1 and tuple-2 are the same tuple. If 
-yes, lock conflicts. This procedure corresponds to the following part of 
+hierarchial locking still works. For example, if A wants to update tuple-1 in 
+page-1. A first tries to aquire IX-lock on page-1.
+If page-1 is already S-locked, lock conflicts. If page-1 is already
+IX-locked, A can acquire a IX-lock. When A needs to update tuple-1, it tries to
+acquire X-lock on tuple-1. If there is no locks on tuple-1, A can acqure X-lock 
+and do the update. This procedure corresponds to the following part of 
 Compatibility Matrix. Page Level:
 
 |    |  IX |
