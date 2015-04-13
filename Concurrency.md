@@ -150,6 +150,11 @@ single granualarity locking
 | fine | high | high  |
 | coarse | low | low |
 
+Intention locks:
+- IS: Intention Shared
+- IX: Intention Exclusive
+- SIX: S + IX
+
 Hierarchial locking is to optimize the above trade-off. Compatibility Matrix
 
 |     | IS | IX | S | SIX | X |
