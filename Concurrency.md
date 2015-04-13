@@ -202,6 +202,22 @@ conflicts earlier means to abort transaction earlier. Aborting transaction
 earlier means only a small portion of work which has been done and needs to be 
 undone.
 
+Every transaction first declares its intentions at the beginning with intention 
+locks and acquire actual locks during its execution. This pattern works because
+a transaction usually does not know the exact operations which need to be performed at 
+its beginning. But it usally has an overview of what it is going to do. 
+Intention locks captures such an overview.
+
+- IS on a page: read some tuples in a page
+- IX on a page: write some tuples in a page
+- SIX: scan the tuples in a page and update some records based on their values.
+
+Core idea of hierarchial locking with intention locks:
+- Allow transactions to proceeds unless they are certain to conflict with each 
+  other. 
+It has a higher concurrency level than only with coarse locking. And it 
+has a lower overhead compared with only finest locking.
+
 Database implementations which support this feature.
 
 | Database             |   Hierarchial Locking     |  Lock Escalation |
