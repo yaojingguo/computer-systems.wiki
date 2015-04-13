@@ -166,10 +166,11 @@ Hierarchial locking is to optimize the above trade-off. Compatibility Matrix
 | X   | n  | n  | n |  n  | n |
 
 hierarchial Locking Rules:
-| To Get | Must Have on all Anscestors |
-|:-------|----------------------------:|
-|IS or S | IS or IX |
-|IX, SIX or X | IX or SIX |
+
+| To Get      | Must Have on all Anscestors |
+|-------------|-----------------------------|
+|IS or S      | IS or IX                    |
+|IX, SIX or X | IX or SIX                   |
 
 `n` if granting the indented locks ensures lock conflicts. Intention locks are 
 invented to easy the detection of locking conflicts. Without intention locks, 
