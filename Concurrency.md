@@ -385,6 +385,48 @@ One possible optimization to all the three versions of `tend` is to goto
 `backup()` after setting `valid` to `false`.
 
 # Java
+## Monitor
+What advantages do Object.wait/notify provide over synchronized?
+
+Take the classic bounded buffer example. The implementation with synchronized:
+
+```
+BoundedBuffer
+  append
+    grab the lock
+    if appendable? 
+      doAppend
+      return true
+    else
+      return false  
+    
+  remove
+    grab the lock
+    if removable?
+      doRemove
+      return true
+    else
+      return false
+```
+
+If a thread want to do append and don't want to continue its execution until
+an append is performed. Busy checking is needed:
+
+```
+do {
+  if (append) break
+ } while (true)
+```
+
+But if the bounded buffer is implemented with monitor 
+(refer to Monitors: An Operating System Structuring Concept), the code is simple
+`append`.
+
+The key functionality that a monitor provides is the ability for a thread to wait 
+(release CPU) and get signaled if some other thread sigals it. With only 
+synchronized, the thread can't release CPU since no one will sigals it. So it
+must keep trying its desired operation.
+
 ## Spurious Wakeup
 People use spurious wakeup to mean different things. There are two different 
 meanings:
