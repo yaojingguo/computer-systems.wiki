@@ -393,20 +393,20 @@ Take the classic bounded buffer example. The implementation with synchronized:
 ```
 BoundedBuffer
   append
-    grab the lock
-    if appendable? 
-      doAppend
-      return true
-    else
-      return false  
+    synchronized(this) 
+      if appendable? 
+        doAppend
+        return true
+      else
+        return false  
     
   remove
-    grab the lock
-    if removable?
-      doRemove
-      return true
-    else
-      return false
+    synchronized(this) 
+      if removable?
+        doRemove
+        return true
+      else
+        return false
 ```
 
 If a thread want to do append and don't want to continue its execution until
