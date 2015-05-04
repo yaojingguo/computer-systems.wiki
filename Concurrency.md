@@ -409,7 +409,7 @@ BoundedBuffer
         return false
 ```
 
-If a thread want to do append and don't want to continue its execution until
+If a thread wants to do an append and don't want to continue its execution until
 an append is performed. Busy checking is needed:
 
 ```
@@ -419,13 +419,13 @@ do {
 ```
 
 But if the bounded buffer is implemented with monitor 
-(refer to Monitors: An Operating System Structuring Concept), the code is simple
+(refer to `Monitors: An Operating System Structuring Concept`), the code is simple
 `append`.
 
 The key functionality that a monitor provides is the ability for a thread to wait 
 (release CPU) and get signaled if some other thread sigals it. With only 
 synchronized, the thread can't release CPU since no one will sigals it. So it
-must keep trying its desired operation.
+must keep trying its desired operation (wasting CPU cycles).
 
 ## Spurious Wakeup
 People use spurious wakeup to mean different things. There are two different 
