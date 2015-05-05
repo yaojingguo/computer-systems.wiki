@@ -20,6 +20,8 @@ broker registry:
 consumer registry:
   consumer group
   topics
+
+consumer group:
   ownership registry:
     map[partition]consumer
   offset registry:
