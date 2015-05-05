@@ -36,13 +36,13 @@ partitions.
 
 rebalance retries can be avoid if some coordination between consumers are used.
 
-<pre>
+```
 |<-    0  ->|<-  1    ->|<-  2    ->|     
 -------------------------------------
 |0 |1 |2 |3 |4 |5 |6 |7 |8 |9 |10|11|
 -------------------------------------
 |<- 0  ->|<- 1  ->|<-  2 ->|<- 3  ->|
-</pre>
+```
 
 consumer id is in [0..n-1] (n is the consumer count). New consumer id is n-1.
 - add sequence:    rebalance from 0 to n-1
