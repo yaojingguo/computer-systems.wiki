@@ -44,7 +44,7 @@ rebalance retries can be avoid if some coordination between consumers are used.
 |<- 0  ->|<- 1  ->|<-  2 ->|<- 3  ->|
 </pre>
 
-consumer id is in [0..n-1] (n is the consumer count). New consumer id is n-1.
+consumer id is in 0..n-1 (n is the consumer count). New consumer id is n-1.
 - add sequence:    rebalance from 0 to n-1
 - remove sequence: assume i is removed. rebalance in two directions: from i-1 to 
   0 and from i+1 to n-1
