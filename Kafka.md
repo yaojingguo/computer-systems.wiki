@@ -44,10 +44,32 @@ rebalance retries can be avoid if some coordination between consumers are used.
 |<- 0  ->|<- 1  ->|<-  2 ->|<- 3  ->|
 ```
 
-consumer id is in 0..n-1 (n is the consumer count). New consumer id is n-1.
+The following state machine shows the state transitions:
+
+- consumer number from 12 to 11
+- Consumer number from 11 to 10
+
+```
++----+      +----+     +----+
+| 12 | ---->| 11 |---->| 10 |   
++----+      +----+     +----+
+```
+
+For the transition from 12 to 11, all the surviving consumers needs to run 
+Algorithm 1. What happens if the transition from 12 to 11 is running when 
+another consumer removal trigger the transitions from 11 to 10? Since Algorithm 
+will be executed by the surviving 10 consumers twice, the state machine will 
+stablilize in state 10.
+
+
+Consumer id is in 0..n-1 (n is the consumer count). New consumer id is n-1.
 - add sequence:    rebalance from 0 to n-1
 - remove sequence: assume i is removed. rebalance in two directions: from i-1 to 
   0 and from i+1 to n-1
+
+Broker change:
+- Remove: means some partitions are gone if the broker hosts some partitions.
+- Add: means re-partition of topics.
 
 ### 3.3 Delivery Guarantees
 Duplicated message deliveries are possible since the receiving of a message and 
