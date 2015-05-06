@@ -55,9 +55,9 @@ The following state machine shows the state transitions:
 +----+      +----+     +----+
 ```
 
-For the transition from 12 to 11, all the surviving consumers needs to run 
+For the transition from 12 to 11, all the surviving consumers need to run 
 Algorithm 1. What happens if the transition from 12 to 11 is running when 
-another consumer removal trigger the transitions from 11 to 10? Since Algorithm 
+another consumer removal triggers the transitions from 11 to 10? Since Algorithm 
 will be executed by the surviving 10 consumers twice, the state machine will 
 stablilize in state 10.
 
