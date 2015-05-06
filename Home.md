@@ -3,6 +3,7 @@
 - [MapReduce](wiki/MapReduce)
 - [GFS](wiki/GFS)
 - [FDS](wiki/FDS)
+- [Kafka](wiki/Kafka)
 - [Bigtable](wiki/Bigtable)
 - [Paxos](wiki/Paxos)
 - [Dynamo](wiki/Dynamo)
