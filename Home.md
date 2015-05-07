@@ -12,6 +12,7 @@
 - [Consistency](wiki/Consistency)
 - [Concurrency](wiki/Concurrency)
 - [Hadoop](wiki/Hadoop)
+- [Zookeeper](wiki/Zookeeper)
 
 ## Network System
 - [Basics](wiki/Basics)
