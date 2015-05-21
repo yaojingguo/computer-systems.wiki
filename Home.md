@@ -20,6 +20,7 @@
 
 ## Paper Reading
 - [Should I read papers?](http://michaelrbernste.in/2014/10/21/should-i-read-papers.html)
+- [The Morning Paper](http://blog.acolyer.org/2015/03/01/cant-we-all-just-agree/)
 
 ### Paper We Loved
 - [Github](https://github.com/papers-we-love/papers-we-love)
