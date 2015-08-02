@@ -230,8 +230,8 @@ PostgreSQL provides snapshot isolation level. Since snapshot isolation has
 the Write Skew problem, it is not serializable. Multiple versioned memory
 is usually needed to provide snapshot isolation level.
 
-The reason way multple vesioned memory is needed is illustrated by the
-following example. Orignally, A = 1. If no multple vesioned memory is 
+The reason way multiple vesioned memory is needed is illustrated by the
+following example. Orignally, A = 1. If no multiple vesioned memory is 
 provided, T2 will have R(A=2) which is A's value before T2 begins.
 
 ```
@@ -241,8 +241,6 @@ T2:               Begin R(A=1) Commit
 
 PostgreSQL's default isolation level is READ COMMITTED. For this isolation
 level, multiple versioned memory is not needed.
-
-
 
 ## Two-Phase Commit Protocol
 <pre>
