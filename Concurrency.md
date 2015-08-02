@@ -232,7 +232,9 @@ is usually needed to provide snapshot isolation level.
 
 The reason why multiple vesioned memory is needed is illustrated by the
 following example. Orignally, A = 1. If no multiple vesioned memory is 
-provided, T2 will have R(A=2) which is A's value before T2 begins.
+provided, T2 will have R(A=2) which is A's value before T2 begins. But
+snapshot isolation demands that a transaction read the last committed
+value before it begins.
 
 ```
 T1: Begin   W(A=2)                      Commit
