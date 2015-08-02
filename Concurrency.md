@@ -230,7 +230,7 @@ PostgreSQL provides snapshot isolation level. Since snapshot isolation has
 the Write Skew problem, it is not serializable. Multiple versioned memory
 is usually needed to provide snapshot isolation level.
 
-The reason way multiple vesioned memory is needed is illustrated by the
+The reason why multiple vesioned memory is needed is illustrated by the
 following example. Orignally, A = 1. If no multiple vesioned memory is 
 provided, T2 will have R(A=2) which is A's value before T2 begins.
 
