@@ -49,7 +49,9 @@ Suppose that a dependency X -> A cause a violation of 3NF. There are two cases:
 - X is a proper subset of some key K. partial dependency.
 - X is not a proper subset of any key. transitive dependency.
 
-SBDC: Reserves(<u>sid: integer</u>, <u>bid: integer</u>, <u>day: date</u>, cardno: string)
+SBDC: Reserves(<u>sid: integer</u>, <u>bid: integer</u>, <u>day: date</u>, cardno: string), S -> C
+
+SBDC is not 3NF. But if added with C -> S, CBD is also a key. Then SBDC is 3NF.
 
 ## ER
 
