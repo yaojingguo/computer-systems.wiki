@@ -1,3 +1,10 @@
+## BCNF
+
+Let R be a relation schema, F be the set of FDs given to hold over R, X be a subset of the attributes of R, and A an attribute of R. R is in BCNF if, for every FD X-->A in FD, one of the following statements is true:
+
+1. A  ⊆ X; that is, it is trivial FD, or
+1. X is a superkey.
+
 ## 3NF
 
 Let R be a relation schema, F be the set of FDs given to hold over R, X be a subset of R, and A be an attribute of R. R is the 3NF if, for every FD X → A in F, one of the following statements is true:
