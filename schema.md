@@ -62,6 +62,8 @@ Association:
 - N to N: association table
 
 
+## MySQL System Overview
+
 ## MySQL inno_db Tuning
 - Default isolation level: REPEATABLE READ
 - Index: B-Tree, adaptive hash indexes
@@ -70,6 +72,7 @@ Association:
 - 2 Phase Commit
 - SS2PL
 - Deadlock detection: timeout
+
 
 
 
