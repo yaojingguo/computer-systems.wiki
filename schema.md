@@ -63,4 +63,10 @@ Association:
 
 
 ## MySQL inno_db
+- Default isolation level: REPEATABLE READ
+- Index: B-Tree, adaptive hash indexes
+- Data page structure:
+- explain command and hint
+
+
 
