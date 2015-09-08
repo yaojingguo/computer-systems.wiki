@@ -64,6 +64,8 @@ Association:
 
 ## MySQL System Overview
 
+![MySQL System Overview](https://raw.github.com/yaojingguo/data-mining/master/images/db-overview.jpg)
+
 ## MySQL inno_db Tuning
 - Default isolation level: REPEATABLE READ
 - Index: B-Tree, adaptive hash indexes
@@ -71,7 +73,6 @@ Association:
 - 2 Phase Commit
 - SS2PL
 - Deadlock detection: timeout
-
 
 
 
