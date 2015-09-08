@@ -56,9 +56,10 @@ SBDC is not 3NF. But if added with C -> S, CBD is also a key. Then SBDC is 3NF.
 ## Entity–relationship Model
 
 Association:
-1 to 1: referring attribute on either side
-1 to N: referring attribute on N side
-N to N: association table
+
+- 1 to 1: referring attribute on either side
+- 1 to N: referring attribute on N side
+- N to N: association table
 
 
 ## MySQL inno_db
