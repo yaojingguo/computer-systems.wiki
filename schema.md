@@ -12,3 +12,5 @@ Let R be a relation schema, F be the set of FDs given to hold over R, X be a sub
 1. A ⊆ X; that is, it is trivial FD, or
 1. X is a superkey, or
 1. A is part of some key for R.
+
+## ER
