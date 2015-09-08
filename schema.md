@@ -1,5 +1,6 @@
 ## Functional Dependencies
 
+
 Let R be a relation schema and let X and Y be non-empty sets of attributes in R.
 We say that an instance of R satisfies the FD: X -> Y if the following holds for
 every pair of tuples t1 and t2 in r:
@@ -15,6 +16,13 @@ If t1.X = t2.X, the t1.Y = t2.Y
 | a2 | b1 | c3 | d1 |
 
 AB -> C
+
+The set of all FDs implied by a given set F of FDs is called
+the closure of F, denoted as F<sup>+</sup>.Armstrong's Axioms can be used to build F<sup>+</sup>.
+
+- Reflexivity: If Y ⊆ X, then X -> Y.
+- Augmentation: If X -> Y, then XZ -> YZ for any Z.
+- Transitivity: If X -> Y and Y -> Z, then X -> Z.
 
 ## BCNF
 
