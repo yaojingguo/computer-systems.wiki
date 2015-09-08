@@ -53,7 +53,8 @@ SBDC: Reserves(<u>sid: integer</u>, <u>bid: integer</u>, <u>day: date</u>, cardn
 
 SBDC is not 3NF. But if added with C -> S, CBD is also a key. Then SBDC is 3NF.
 
-## ER
+## Entity–relationship Model
+
 
 ## MySQL inno_db
 
