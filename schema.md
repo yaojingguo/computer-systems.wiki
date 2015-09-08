@@ -1,0 +1,7 @@
+## 3NF
+
+Let R be a relation schema, F be the set of FDs given to hold over R, X be a subset of R, and A be an attribute of R. R is the 3NF if, for every FD X → A in F, one of the following statements is true:
+
+1. A ⊆ X; that is, it is trivial FD, or
+1. X is a superkey, or
+1. A is part of some key for R.
