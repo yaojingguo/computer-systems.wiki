@@ -62,7 +62,7 @@ Association:
 - N to N: association table
 
 
-## MySQL inno_db
+## MySQL inno_db Tuning
 - Default isolation level: REPEATABLE READ
 - Index: B-Tree, adaptive hash indexes
 - Data page structure:
