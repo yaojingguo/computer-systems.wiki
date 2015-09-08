@@ -14,3 +14,6 @@ Let R be a relation schema, F be the set of FDs given to hold over R, X be a sub
 1. A is part of some key for R.
 
 ## ER
+
+## MySQL inno_db
+
