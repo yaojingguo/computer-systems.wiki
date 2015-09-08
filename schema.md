@@ -18,7 +18,7 @@ Let R be a relation schema, F be the set of FDs given to hold over R, X be a sub
 1. X is a superkey, or
 1. A is part of some key for R.
 
-Reserves(<u>sid: integer</u>, <u>bid: integer</u>, <u>day: date</u>)
+Reserves(<u>sid: integer</u>, <u>bid: integer</u>, <u>day: date</u>, cardno: string)
 
 ## ER
 
