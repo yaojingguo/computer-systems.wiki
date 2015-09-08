@@ -14,7 +14,7 @@ If t1.X = t2.X, the t1.Y = t2.Y
 | a1 | b2 | c2 | d1 |
 | a2 | b1 | c3 | d1 |
 
-
+AB -> C
 
 ## BCNF
 
