@@ -67,8 +67,7 @@ Association:
 - Index: B-Tree, adaptive hash indexes
 - Data page structure:
 - explain command and hint
-
-- 2 Phase Commit:
+- 2 Phase Commit
 - SS2PL
 - Deadlock detection: timeout
 
