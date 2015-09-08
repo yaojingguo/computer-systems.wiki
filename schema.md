@@ -1,3 +1,21 @@
+## Functional Dependencies
+
+Let R be a relation schema and let X and Y be non-empty sets of attributes in R.
+We say that an instance of R satisfies the FD: X -> Y if the following holds for
+every pair of tuples t1 and t2 in r:
+
+If t1.X = t2.X, the t1.Y = t2.Y
+
+
+| A  | B  | C  | D  |
+|----|----|----|----|
+| a1 | b1 | c1 | d1 |
+| a1 | b1 | c1 | d2 |
+| a1 | b2 | c2 | d1 |
+| a2 | b1 | c3 | d1 |
+
+
+
 ## BCNF
 
 Let R be a relation schema, F be the set of FDs given to hold over R, X be a subset of the attributes of R, and A an attribute of R. R is in BCNF if, for every FD X-->A in FD, one of the following statements is true:
@@ -18,7 +36,7 @@ Let R be a relation schema, F be the set of FDs given to hold over R, X be a sub
 1. X is a superkey, or
 1. A is part of some key for R.
 
-Reserves(<u>sid: integer</u>, <u>bid: integer</u>, <u>day: date</u>, cardno: string)
+SBDC: Reserves(<u>sid: integer</u>, <u>bid: integer</u>, <u>day: date</u>, cardno: string)
 
 
 - X is a proper subset of some key K. partial dependency.
