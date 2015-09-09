@@ -64,7 +64,8 @@ Association:
 
 ## MySQL System Overview
 
-![MySQL System Overview](https://raw.github.com/yaojingguo/data-mining/master/images/db-overview.jpg)
+![DB Overview](https://raw.github.com/yaojingguo/data-mining/master/images/db-overview.jpg)
+![MySQL Overview](https://raw.github.com/yaojingguo/data-mining/master/images/mysql-overview.jpg)
 
 ## MySQL inno_db Tuning
 - Default isolation level: REPEATABLE READ
