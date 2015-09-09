@@ -70,7 +70,7 @@ Association:
 ## MySQL inno_db Tuning
 - Default isolation level: REPEATABLE READ
 - Index: B-Tree, adaptive hash indexes
-- explain command and hint
+- explain command and hint: [EXPLAIN Output Format](http://dev.mysql.com/doc/refman/5.6/en/explain-output.html)
 - 2 Phase Commit
 - SS2PL
 - Deadlock detection: timeout
