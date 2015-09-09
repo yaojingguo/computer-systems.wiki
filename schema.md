@@ -64,7 +64,7 @@ Association:
 
 ## MySQL System Overview
 
-![DB Overview](https://raw.github.com/yaojingguo/data-mining/master/images/db-overview.jpg)
+![DB Overview](https://raw.github.com/yaojingguo/data-mining/master/images/db-overview.png)
 ![MySQL Overview](https://raw.github.com/yaojingguo/data-mining/master/images/mysql-overview.jpg)
 
 ## MySQL inno_db Tuning
