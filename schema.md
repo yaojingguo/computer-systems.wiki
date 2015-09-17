@@ -77,7 +77,3 @@ Association:
 - SS2PL
 - Deadlock detection: timeout
 
-
-
-> 1
-> xxx
