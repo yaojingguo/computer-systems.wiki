@@ -50,8 +50,8 @@ Let R be a relation schema, F be the set of FDs given to hold over R, X be a sub
 
 Suppose that a dependency X -> A cause a violation of 3NF. There are two cases:
 
-- X is a proper subset of some key K. partial dependency.
-- X is not a proper subset of any key. transitive dependency.
+- X is a proper subset of some key K. Partial dependency.
+- X is not a proper subset of any key. Transitive dependency.
 
 SBDC: Reserves(<u>sid: integer</u>, <u>bid: integer</u>, <u>day: date</u>, cardno: string), S -> C
 
