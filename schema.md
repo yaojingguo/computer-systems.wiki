@@ -31,10 +31,14 @@ Let R be a relation schema, F be the set of FDs given to hold over R, X be a sub
 1. A  ⊆ X; that is, it is trivial FD, or
 1. X is a superkey.
 
+Consider the following relation. If we know that the relation is BCNF, 
+can the value of `A` in the second row be `a`?
+
 | X | Y | A |
 |---|---|---|
 | x | y<sub>1</sub> | a |
 | x | y<sub>2</sub> | ? |
+
 
 ## 3NF
 
