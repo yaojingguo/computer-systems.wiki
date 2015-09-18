@@ -57,7 +57,7 @@ SBDC: Reserves(<u>sid: integer</u>, <u>bid: integer</u>, <u>day: date</u>, cardn
 
 SBDC is not 3NF. But if added with C -> S, CBD is also a key. Then SBDC is 3NF.
 
-Using decomposition with ER-diagram usually leads to 3NF.
+Using decomposition with ER-diagram usually leads to 3NF. BCNF is stronger than 3NF.
 
 ## Entity–relationship Model
 
