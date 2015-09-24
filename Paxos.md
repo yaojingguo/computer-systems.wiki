@@ -33,7 +33,7 @@ Questions in [6.824 Lecture Notes](http://pdos.csail.mit.edu/6.824/notes/l05.txt
 * How does the master lease works in Section 5.2?
 * How to expend the concept of leases to all replicas?
 * Why Epoch numbers?
-
+[SCN](http://docs.oracle.com/database/121/CNCPT/glossary.htm#CHDBFAEG)
 Three acceptors: 1, 2, 3. Acceptor 1 accepts (n\_a=1, v\_a=A). Then the proposor 
 dies. Another proposor start a new Paxos. If it proposes to 2 and 3, it can 
 chose a new value. If it proposes to 1 and 2, it will learn (v\_a=A). Is this 
