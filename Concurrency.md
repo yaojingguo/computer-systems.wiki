@@ -300,7 +300,6 @@ Spanner way:
 
 References:
 
-- [6.830](http://db.csail.mit.edu/6.830/lectures/lec16-notes.pdf)
 - [6.824](http://pdos.csail.mit.edu/6.824-2013/notes/l15.txt)
 
 ## Recovery
