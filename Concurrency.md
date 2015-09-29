@@ -249,23 +249,27 @@ level, multiple versioned memory is not needed.
 COORD:  coordiator
 SUBORD: subordinator
 USER:
-
-6.830 way
-1 USER sends the whole SQL to COORD
-2 COORD parses the whole SQL to SQLs related to different SUBORDs and sends these 
-  SQLs to corresponding SUBORDs.
-3 Once COORD gets a commit from USER, it initializes 2PC.
-
-6.824 way
-1 USER sends SQL to SUBORDs
-2 USER sends a commit to COORD
-3 COORD initializes 2PC.
-
-Spanner way
-1 USER sends SQL to SUBORDs
-2 USER initliazes the first phase of 2PC.
-3 COORD initliazes the second phase of 2PC.
 </pre>
+
+6.830 way:
+
+1. USER sends the whole SQL to COORD
+2. COORD parses the whole SQL to SQLs related to different SUBORDs and sends these 
+  SQLs to corresponding SUBORDs.
+3. Once COORD gets a commit from USER, it initializes 2PC.
+
+6.824 way:
+
+1. USER sends SQL to SUBORDs
+2. USER sends a commit to COORD
+3. COORD initializes 2PC.
+
+Spanner way:
+
+1. USER sends SQL to SUBORDs
+2. USER initliazes the first phase of 2PC.
+3. COORD initliazes the second phase of 2PC.
+
 
 * [6.830](http://db.csail.mit.edu/6.830/lectures/lec16-notes.pdf)
 * [6.824](http://pdos.csail.mit.edu/6.824-2013/notes/l15.txt)
