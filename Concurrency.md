@@ -263,21 +263,21 @@ says:
 Think about this scenario:
 
 1. COORD writes the commit log record
-2. COORD tells the use that the transaction has been committed.
-3. The user send a request to read the data updated by one SUBORD before the
+2. COORD tells the user that the transaction has been committed.
+3. The user sends a request to read the data updated by one SUBORD before the
    SUBORD writes its own commit log record.
 
 Will the user see the stale data before the transaction? The answer is no since
 the user can't read the data. SUBORD still holds the write lock on the data.
-Only after SUBORD writes the commit log record and release the write lock, the
+Only after SUBORD writes the commit log record and releases the write lock, the
 user can proceed to read the data.
 
 The key point to understand the 2PC commit point is that after the commit log
 record is writted by COORD, no partipants including COORD and SUBORDs can change
-their mind. There are only two results afterwards. Some failure causes the
-system blocking. Or finally all partipants commit this transaction.
+their minds. There are only two results afterwards. 
 
-[1]: http://dl.acm.org/citation.cfm?id=7266 "Transaction management in the R* distributed database management system"
+- Some failure causes the system blocking. 
+- Finally all participants commit this transaction.
 
 6.830 way:
 
@@ -533,3 +533,5 @@ With volatile, synchronization-order consistency demands that r1 can
  * [Write–read conflict](http://en.wikipedia.org/wiki/Write%E2%80%93read_conflict)
  * [Read–write conflict](http://en.wikipedia.org/wiki/Read%E2%80%93write_conflict)
  * [Write–write conflict](http://en.wikipedia.org/wiki/Write%E2%80%93write_conflict)
+
+[1]: http://dl.acm.org/citation.cfm?id=7266 "Transaction management in the R* distributed database management system"
