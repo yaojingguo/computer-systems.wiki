@@ -246,23 +246,50 @@ PostgreSQL's default isolation level is READ COMMITTED. For this isolation
 level, multiple versioned memory is not needed.
 
 ## Two-Phase Commit Protocol
+Terms:
 <pre>
 COORD:  coordiator
 SUBORD: subordinator
 USER:
 </pre>
 
+The commit point of 2PC is the force-write of commit log record by COORD. [1]
+says:
+
+> The completion of the force-write takes the transaction to its commit point.
+> Once this point is passed the user can be told that the transaction has been
+> committed.
+
+Think about this scenario:
+
+1. COORD writes the commit log record
+2. COORD tells the use that the transaction has been committed.
+3. The user send a request to read the data updated by one SUBORD before the
+   SUBORD writes its own commit log record.
+
+Will the user see the stale data before the transaction? The answer is no since
+the user can't read the data. SUBORD still holds the write lock on the data.
+Only after SUBORD writes the commit log record and release the write lock, the
+user can proceed to read the data.
+
+The key point to understand the 2PC commit point is that after the commit log
+record is writted by COORD, no partipants including COORD and SUBORDs can change
+their mind. There are only two results afterwards. Some failure causes the
+system blocking. Or finally all partipants commit this transaction.
+
+[1]: http://dl.acm.org/citation.cfm?id=7266 "Transaction management in the R* distributed database management system"
+
 6.830 way:
 
 1. USER sends the whole SQL to COORD
 2. COORD parses the whole SQL to SQLs related to different SUBORDs and sends these 
   SQLs to corresponding SUBORDs.
-3. Once COORD gets a commit from USER, it initializes 2PC.
+3. Once COORD gets a commit request from USER, it initializes 2PC.
 
 6.824 way:
 
 1. USER sends SQL to SUBORDs
-2. USER sends a commit to COORD
+2. USER sends a commit request to COORD
 3. COORD initializes 2PC.
 
 Spanner way:
@@ -271,9 +298,10 @@ Spanner way:
 2. USER initliazes the first phase of 2PC.
 3. COORD initliazes the second phase of 2PC.
 
+References:
 
-* [6.830](http://db.csail.mit.edu/6.830/lectures/lec16-notes.pdf)
-* [6.824](http://pdos.csail.mit.edu/6.824-2013/notes/l15.txt)
+- [6.830](http://db.csail.mit.edu/6.830/lectures/lec16-notes.pdf)
+- [6.824](http://pdos.csail.mit.edu/6.824-2013/notes/l15.txt)
 
 ## Recovery
 ARIES logging protocol.
