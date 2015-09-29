@@ -191,6 +191,7 @@ Tuple Level:
 | X  |  n  |
 
 Hierarchial Locking Rules:
+
 | To Get | Must Have on all Anscestors |
 |:-------|----------------------------:|
 |IS or S | IS or IX |
