@@ -4,3 +4,4 @@
 
 ## Hack on Raft
 - [Scaling Raft](http://www.cockroachlabs.com/blog/scaling-raft/)
+- [Raft-related issues](https://github.com/cockroachdb/cockroach/issues?q=raft+is%3Aopen)
