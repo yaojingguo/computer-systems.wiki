@@ -8,4 +8,5 @@
 
 
 ## TODO
-- Read directory part of Spanner. One directory only one primary key.
+- Read directory part of Spanner. One directory only one primary key?
+- Review Raft paper and watch Raft video. Raft replicates ops one by one. Or tow ops can proceed in parallel?
