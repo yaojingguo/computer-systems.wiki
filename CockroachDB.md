@@ -13,3 +13,4 @@
 
 ## Spanner VS CockroachDB
 - Spanner has fragments, directory, tablet and spanserver. CockroachDB has range and nodes.
+- Spanner uses one Paxos group for one tablet. CockroachDB use one Raft group for one node (MultiRaft).
