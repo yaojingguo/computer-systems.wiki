@@ -40,6 +40,17 @@ The paper says:
 > directory, which is a set of contiguous keys that share a
 > common prefix.
 
+But in Section 2.3, the paper says:
+
+> Each row in a directory table with key K, together
+> with all of the rows in descendant tables that start with K
+> in lexicographic order, forms a directory.
+
+Does a directory contains one key K or multiple Ks? The former paragraph and latter 
+paragraph give different answers. I think that the former is correct. The reason
+is that is directory is 64MB. Usually a directory row and its descendant rows
+can't occupy such a storage space. The granularity is too fine.
+
 ### 2.3 Data Model
 ## 3 TrueTime
 ## 4 Concurrency Control
