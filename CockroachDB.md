@@ -10,3 +10,7 @@
 ## TODO
 - Read directory part of Spanner. One directory only one primary key?
 - Review Raft paper and watch Raft video. Raft replicates ops one by one. Or tow ops can proceed in parallel?
+
+
+## Spanner VS CockroachDB
+- Spanner has fragments, directory, tablet and spanserver. CockroachDB has range and nodes.
