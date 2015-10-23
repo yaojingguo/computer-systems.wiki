@@ -33,6 +33,13 @@ RSM re-configuration is not supported.
 Witness is mentioned. My guess is that it has the similar usage as Harp and 
 Cheap Paxos.
 
+The paper says:
+
+> On top of the bag of key-value mappings, the Spanner
+> implementation supports a bucketing abstraction called a
+> directory, which is a set of contiguous keys that share a
+> common prefix.
+
 ### 2.3 Data Model
 ## 3 TrueTime
 ## 4 Concurrency Control
