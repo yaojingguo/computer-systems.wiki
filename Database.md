@@ -73,7 +73,7 @@ READ, SNAPSHOT and SERIALIZABLE. Reference is
 https://msdn.microsoft.com/en-us/library/ms173763.aspx.
 
 Oracle has isolation level: READ COMMITTED (default), SERIALIZABLE and Read-only
-Reference is http://docs.oracle.com/cd/B28359_01/server.111/b28318/consist.htm
+Reference is http://docs.oracle.com/cd/B28359_01/server.111/b28318/consist.htm.
 
 
 MySQL InnoDB has isolation levels: READ UNCOMMITED, READ COMMITTEED, REPEATABLE
