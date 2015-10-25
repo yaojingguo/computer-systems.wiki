@@ -67,3 +67,16 @@ Association:
 - 1 to N: referring attribute on N side
 - N to N: association table
 
+## Isolation Level
+SQL Server has isolation levels: READ UNCOMMITED, READ COMMITTEED (default), REPEATABLE
+READ, SNAPSHOT and SERIALIZABLE. Reference is
+https://msdn.microsoft.com/en-us/library/ms173763.aspx.
+
+Oracle has isolation level: READ COMMITTED (default), SERIALIZABLE and Read-only
+Reference is http://docs.oracle.com/cd/B28359_01/server.111/b28318/consist.htm
+
+
+MySQL InnoDB has isolation levels: READ UNCOMMITED, READ COMMITTEED, REPEATABLE
+READ (default) and SERIALIZABLE. Reference is
+https://dev.mysql.com/doc/refman/5.6/en/set-transaction.html.
+
