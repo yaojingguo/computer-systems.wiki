@@ -19,7 +19,7 @@
 - [RPC](wiki/RPC)
 
 ## Database System
-- [database](wiki/database)
+- [database](wiki/Database)
 
 ## Paper Reading
 - [Should I read papers?](http://michaelrbernste.in/2014/10/21/should-i-read-papers.html)
