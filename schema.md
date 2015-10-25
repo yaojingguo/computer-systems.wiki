@@ -67,17 +67,3 @@ Association:
 - 1 to N: referring attribute on N side
 - N to N: association table
 
-
-## MySQL System Overview
-
-![DB Overview](https://raw.github.com/yaojingguo/data-mining/master/images/db-overview.png)
-![MySQL Overview](https://raw.github.com/yaojingguo/data-mining/master/images/mysql-overview.jpg)
-
-## MySQL inno_db Tuning
-- Default isolation level: REPEATABLE READ
-- Index: B-Tree, adaptive hash indexes
-- explain command and hint: [EXPLAIN Output Format](http://dev.mysql.com/doc/refman/5.6/en/explain-output.html)
-- 2 Phase Commit
-- SS2PL
-- Deadlock detection: timeout
-
