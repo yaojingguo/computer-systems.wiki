@@ -11,6 +11,18 @@ Paragraph 1:
 Paragraph 2:
 > This is accomplished by setting the low water mark of the timestamp cache to the expiration of the previous lease plus the maximum clock offset.
 
+## Code
+
+```
+DIR=$(mktemp -d /tmp/dbXXXXXX)
+./cockroach cert create-ca
+./cockroach cert create-node 172.17.0.10 localhost $(hostname)
+./cockroach cert create-client root
+./cockroach init --stores=ssd=$DIR
+./cockroach start --stores=ssd="$DIR" >ck.log 2>&1 --gossip=self= &
+
+./cockroach sql --addr 172.17.0.10:26257
+```
 ## Spanner VS CockroachDB
 - Spanner has fragments, directory, tablet and spanserver. CockroachDB has range and nodes.
 - Spanner uses one Paxos group for one tablet. CockroachDB use one Raft group for one node (MultiRaft).
