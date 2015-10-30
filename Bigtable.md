@@ -37,7 +37,15 @@ Bigtable handles table split/merge in a way similar to B-Tree.
 # 5.1 Tablet Locations
 Tablet location is a three-level hierarchy analogous to a B+tree index in a database system
 
-Each tablet contains keys in the range of `[prev-tablet-endRowKey,endRowKey]`.
+Each tablet contains keys in the range of `(prev-tablet-endRowKey,endRowKey]`.
+HBase region contains keys in the range of `[startKey, endKey)`. Refer to 
+[61. Catalog Tables](http://hbase.apache.org/book.html#arch.catalog) and
+[HRegionInfo
+Javadoc](http://hbase.apache.org/apidocs/org/apache/hadoop/hbase/HRegionInfo.html)
+for details. Cockroach only contains endKey. Keys in a single CockroachDB range
+is the range of `(prev-range-endKey, endKey]`. See [CockroachDB
+design](https://github.com/cockroachdb/cockroach/blob/master/docs/design.md) for
+details.
 
 <pre>
 row_key = table_name + end_row_key. 
