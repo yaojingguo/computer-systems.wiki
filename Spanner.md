@@ -108,7 +108,7 @@ Prepared transaction timestamp:               9
 
 Wound-wait prefers old transactions. Usually, old transactions have bigger ids.
 
-Read-write transactions happens in two-phases: read-phase and write-phase.  
+Read-write transactions happen in two-phases: read-phase and write-phase.  
 Spanner automatically infers the read locks (see the first paragraph of 4.2.2).  
 And after the read-phase is finished, spanner infers the write locks. The 
 difficult transaction in [Case] can be handled well by Spanner.
@@ -118,7 +118,7 @@ y = read(x)
 write(y)
 </pre>
 
-Is there some general transactions which Spanner can't do the lock inference?
+Are there some general transactions which Spanner can't do the lock inference?
 It is possible that Spanner can't handle some transaction written in a extremely 
 dynamically way.
 
