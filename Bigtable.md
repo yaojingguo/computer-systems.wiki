@@ -34,9 +34,6 @@ Tablet server
 
 Bigtable handles table split/merge in a way similar to B-Tree.
 
-## 5.1 Tablet Location
-Each tablet contains keys in the range of `[prev-tablet-endRowKey,endRowKey]`.
-
 ## 5.2 Tablet assignment
 Tablet assignment changes:
 1. Tablet merge
@@ -62,6 +59,8 @@ paper is for reducing workloads on Chubby.
 
 # 5.1 Tablet Locations
 Tablet location is a three-level hierarchy analogous to a B+tree index in a database system
+
+Each tablet contains keys in the range of `[prev-tablet-endRowKey,endRowKey]`.
 
 <pre>
 row_key = table_name + end_row_key. 
