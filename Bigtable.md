@@ -34,29 +34,6 @@ Tablet server
 
 Bigtable handles table split/merge in a way similar to B-Tree.
 
-## 5.2 Tablet assignment
-Tablet assignment changes:
-1. Tablet merge
-2. Tablet movement for load balancing or tablet server failures
-3. Tablet split
-
-Only 3 is initialized by a tablet server. A tablet server can do 1 and 2 since 
-1 and 2 needs involvements from more than one tablet server. The master can also do 3. 
-But in order to minimize load on the master, 3 is initialized by a tablet 
-server.
-
-<pre>
-Why does the master periodically ask each tablet server for the status of its 
-lock? Why not let master only monitor the server file in Chubby?
-
-The lock on the server file held by tablet server will expire if something is 
-wrong with the tablet server. So it is enough for the master to periodically 
-check the lock on the server file. In this way, master will only interact with 
-tablet servers for tablet assignment changes. With tablet assignment changes, 
-no interaction between the master and tablet servers. Maybe the approach in the 
-paper is for reducing workloads on Chubby.
-</pre>
-
 # 5.1 Tablet Locations
 Tablet location is a three-level hierarchy analogous to a B+tree index in a database system
 
@@ -90,6 +67,30 @@ Tablet location caching is similar to B+tree index caching in a database.
 METADATA tablets are prefetched.
 
 ## 5.2 Tablet Assignment
+Tablet assignment changes:
+
+1. Tablet merge
+2. Tablet movement for load balancing or tablet server failures
+3. Tablet split
+
+Only 3 is initialized by a tablet server. A tablet server can do 1 and 2 since 
+1 and 2 needs involvements from more than one tablet server. The master can also do 3. 
+But in order to minimize load on the master, 3 is initialized by a tablet 
+server.
+
+<pre>
+Why does the master periodically ask each tablet server for the status of its 
+lock? Why not let master only monitor the server file in Chubby?
+
+The lock on the server file held by tablet server will expire if something is 
+wrong with the tablet server. So it is enough for the master to periodically 
+check the lock on the server file. In this way, master will only interact with 
+tablet servers for tablet assignment changes. With tablet assignment changes, 
+no interaction between the master and tablet servers. Maybe the approach in the 
+paper is for reducing workloads on Chubby.
+</pre>
+
+
 Conditions to serving data for a tablet server:
 - The tablet server's server file exists
 - Holding the exclusive lock on the server file
