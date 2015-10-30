@@ -34,6 +34,9 @@ Tablet server
 
 Bigtable handles table split/merge in a way similar to B-Tree.
 
+## 5.1 Tablet Location
+Each tablet contains keys in the range of `[prev-tablet-endRowKey,endRowKey]`.
+
 ## 5.2 Tablet assignment
 Tablet assignment changes:
 1. Tablet merge
