@@ -13,6 +13,7 @@ Paragraph 2:
 
 - What is the difference between clock skew and clock offset?
 - Learn [Van Emde Boas tree](https://en.wikipedia.org/wiki/Van_Emde_Boas_tree) in CLRS.
+- Internals of MongoDB, VoltDB, CouchBase and Lucene index as illustrated in the diagram of `Read vs. Write Optimization Spectrum` section.
 
 ## Code
 
