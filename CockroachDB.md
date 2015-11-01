@@ -14,7 +14,10 @@ Paragraph 2:
 - What is the difference between clock skew and clock offset?
 - Learn [Van Emde Boas tree](https://en.wikipedia.org/wiki/Van_Emde_Boas_tree) in CLRS.
 - Internals of MongoDB, VoltDB, CouchBase and Lucene index as illustrated in the diagram of `Read vs. Write Optimization Spectrum` section.
+- `util/http.go` mentions ` ProtoEncoding includes application/x-protobuf and application/x-google-protobuf.`. But protorpc now uses `application/octet-stream` and `application/x-google-protobuf`.   
 
+ - References: http://stackoverflow.com/a/1425984/431698
+ 
 ## Code
 
 ```
