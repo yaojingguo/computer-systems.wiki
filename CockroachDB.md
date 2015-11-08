@@ -18,7 +18,9 @@ Paragraph 2:
 
  - References: http://stackoverflow.com/a/1425984/431698
 
- 
+ - `/tmp/.agnc` permission problem
+- protobuf for Decimal, Cockroach's go driver does not support for now. Work on it? Check grpc.io for references.
+
 ## Code
 
 ```
@@ -35,9 +37,6 @@ DIR=$(mktemp -d /tmp/dbXXXXXX)
 ```
 git push fork --delete
 ```
-
-- `/tmp/.agnc` permission problem
-- protobuf for Decimal, Cockroach's go driver does not support for now. Work on it? Check grpc.io for references.
 
 ## Spanner VS CockroachDB
 - Spanner has fragments, directory, tablet and spanserver. CockroachDB has range and nodes.
