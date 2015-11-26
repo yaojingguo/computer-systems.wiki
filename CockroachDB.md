@@ -19,8 +19,8 @@ Paragraph 2:
  - References: http://stackoverflow.com/a/1425984/431698
 
 - `/tmp/.agnc` permission problem
-- protobuf for Decimal, Cockroach's go driver does not support for now. Work on it? Check grpc.io for references.
-- protobuf code generation for go
+- protobuf extension
+
 
 ## Code
 
