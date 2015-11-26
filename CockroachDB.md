@@ -1,7 +1,9 @@
-## Understand CockroachDB Transaction
-- [Life of a transaction](https://github.com/cockroachdb/cockroach/wiki/Life-of-a-transaction)
-
 ## TODO
+- protobuf extension
+- goto protobuf JSON support
+- http://stackoverflow.com/questions/10858787/what-are-the-uses-for-tags-in-go
+
+## Memo
 - Review Raft paper and watch Raft video. Raft replicates ops one by one. Or tow ops can proceed in parallel?
 - The following two paragraphs from design doc seems to conflict with each other:
 
@@ -17,9 +19,7 @@ Paragraph 2:
 - `util/http.go` mentions ` ProtoEncoding includes application/x-protobuf and application/x-google-protobuf.`. But protorpc now uses `application/octet-stream` and `application/x-google-protobuf`.   
 
  - References: http://stackoverflow.com/a/1425984/431698
-- protobuf extension
-- goto protobuf JSON support
-- http://stackoverflow.com/questions/10858787/what-are-the-uses-for-tags-in-go
+
 
 
 ## Code
