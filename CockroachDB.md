@@ -17,8 +17,6 @@ Paragraph 2:
 - `util/http.go` mentions ` ProtoEncoding includes application/x-protobuf and application/x-google-protobuf.`. But protorpc now uses `application/octet-stream` and `application/x-google-protobuf`.   
 
  - References: http://stackoverflow.com/a/1425984/431698
-
-- `/tmp/.agnc` permission problem
 - protobuf extension
 - http://stackoverflow.com/questions/10858787/what-are-the-uses-for-tags-in-go
 
