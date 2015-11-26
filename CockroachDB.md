@@ -20,6 +20,7 @@ Paragraph 2:
 
 - `/tmp/.agnc` permission problem
 - protobuf extension
+- http://stackoverflow.com/questions/10858787/what-are-the-uses-for-tags-in-go
 
 
 ## Code
