@@ -1,6 +1,5 @@
 ## TODO
 - What `make build` does?
-- Git reset again. both branches modifies the same file. Does Bash extglob work for `git reset`?
 
 ## Memo
 - Review Raft paper and watch Raft video. Raft replicates ops one by one. Or tow ops can proceed in parallel?
