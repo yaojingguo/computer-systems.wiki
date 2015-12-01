@@ -2,7 +2,11 @@
 - Fix 2 pending issues
 - Study LLRB part
  - IntervalTree
-
+cockroachdb
+```
+ Clients cache both levels of range metadata, and we expect that data locality for individual clients will be high. Clients may end up with stale cache entries. 
+```
+compare it with BigTable
 ## Memo
 - Review Raft paper and watch Raft video. Raft replicates ops one by one. Or tow ops can proceed in parallel?
 - The following two paragraphs from design doc seems to conflict with each other:
