@@ -1,6 +1,5 @@
 ## TODO
 - What `make build` does?
-- What `make test` does? Does `make test` depend on `make build`?
 - Git reset again. both branches modifies the same file. Does Bash extglob work for `git reset`?
 
 ## Memo
