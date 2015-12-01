@@ -1,6 +1,3 @@
-## TODO
-- What `make build` does?
-
 ## Memo
 - Review Raft paper and watch Raft video. Raft replicates ops one by one. Or tow ops can proceed in parallel?
 - The following two paragraphs from design doc seems to conflict with each other:
