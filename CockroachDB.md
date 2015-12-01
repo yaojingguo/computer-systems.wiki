@@ -1,7 +1,6 @@
 ##
 - Fix 2 pending issues
 - Study LLRB part
- - BST Ceiling & Floor
  - IntervalTree
 
 ## Memo
