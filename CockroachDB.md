@@ -1,6 +1,8 @@
 ##
 - Fix 2 pending issues
 - Study LLRB part
+ - BST Ceiling & Floor
+ - IntervalTree
 
 ## Memo
 - Review Raft paper and watch Raft video. Raft replicates ops one by one. Or tow ops can proceed in parallel?
