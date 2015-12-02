@@ -1,5 +1,4 @@
 ##
-- Fix 1 pending issue
 - Study LLRB part
  - IntervalTree
 cockroachdb
