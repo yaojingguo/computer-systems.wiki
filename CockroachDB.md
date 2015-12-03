@@ -1,5 +1,8 @@
 ## TODO
-### Code
+### Hacking
+- [#2555](https://github.com/cockroachdb/cockroach/issues/2555)
+
+### Code Reading
 - How does Range Metadata merge/split? Read `Splitting / Merging Ranges`. Like B-Tree? How does BigTable/HBase do it?
 
 > Clients cache both levels of range metadata, and we expect that data locality for individual clients will be high. Clients may end up with stale cache entries. 
@@ -10,6 +13,7 @@
 - Review BST, B-Tree
 - LLRB delete part
 - van Emde Boas tree
+- Review data structure in http://web.stanford.edu/class/cs166/
 
 ## Memo
 - Review Raft paper and watch Raft video. Raft replicates ops one by one. Or tow ops can proceed in parallel?
