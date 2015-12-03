@@ -1,6 +1,6 @@
 ##
-- How Range Metadata grow up? Like B-Tree, How BigTable HBase does it?
-- How LLRB is used in cockroachdb?
+- How does Range Metadata merge/split? Read `Splitting / Merging Ranges`. Like B-Tree? How does BigTable/HBase do it?
+- Internals of Range-Spanning Binary Tree. How LLRB is used in cockroachdb?
  
 ```
  Clients cache both levels of range metadata, and we expect that data locality for individual clients will be high. Clients may end up with stale cache entries. 
