@@ -1,7 +1,7 @@
 ##
-- Study LLRB part
- - IntervalTree
-cockroachdb
+- How Range Metadata grow up? Like B-Tree, How BigTable HBase does it?
+- How LLRB is used in cockroachdb?
+ 
 ```
  Clients cache both levels of range metadata, and we expect that data locality for individual clients will be high. Clients may end up with stale cache entries. 
 ```
