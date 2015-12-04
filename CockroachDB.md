@@ -22,6 +22,7 @@ T(n) = T(n/2) + C
 T(n) = T(n/2) + Cn
 T(n) = T(n^1/2) + C
 ```
+- Review suffix array and suffix array and suffix tree
 
 ## Memo
 - Review Raft paper and watch Raft video. Raft replicates ops one by one. Or tow ops can proceed in parallel?
