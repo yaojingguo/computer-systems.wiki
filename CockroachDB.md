@@ -14,6 +14,14 @@
 - LLRB delete part
 - van Emde Boas tree
 - Review data structure in http://web.stanford.edu/class/cs166/
+- Review recursion equation for `lg(n)`, `n`, `nlg(n)`, `lg(lg(n))`
+
+```
+T(n) = 2 T(n/2) + C
+T(n) = T(n/2) + C
+T(n) = T(n/2) + Cn
+T(n) = T(n^1/2) + C
+```
 
 ## Memo
 - Review Raft paper and watch Raft video. Raft replicates ops one by one. Or tow ops can proceed in parallel?
