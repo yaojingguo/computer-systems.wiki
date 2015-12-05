@@ -13,6 +13,8 @@
 - Review BST, B-Tree
 - LLRB delete part
 - van Emde Boas tree
+- Longest repeating subsequence: [DP Solution](http://www.geeksforgeeks.org/longest-repeating-subsequence/), Suffix Array Solution
+- Longest common substring: CLRS DP Solution, Suffix Tree solution
 
 ## Memo
 - Review Raft paper and watch Raft video. Raft replicates ops one by one. Or tow ops can proceed in parallel?
