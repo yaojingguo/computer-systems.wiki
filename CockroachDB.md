@@ -15,12 +15,7 @@
 - van Emde Boas tree
 - Review recursion equation for `lg(n)`, `n`, `nlg(n)`, `lg(lg(n))`
 
-```
-T(n) = 2 T(n/2) + C     n
-T(n) = T(n/2) + C       lg(n)
-T(n) = T(n/2) + Cn      nlg(n)
-T(n) = T(n^1/2) + C
-```
+
 - Review suffix array and suffix array and suffix tree
 
 ## Memo
