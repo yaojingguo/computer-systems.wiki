@@ -13,7 +13,6 @@
 - Review BST, B-Tree
 - LLRB delete part
 - van Emde Boas tree
-- Review recursion equation for `lg(n)`, `n`, `nlg(n)`, `lg(lg(n))`
 
 ## Memo
 - Review Raft paper and watch Raft video. Raft replicates ops one by one. Or tow ops can proceed in parallel?
