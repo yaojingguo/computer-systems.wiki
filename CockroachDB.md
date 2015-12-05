@@ -13,7 +13,6 @@
 - Review BST, B-Tree
 - LLRB delete part
 - van Emde Boas tree
-- Review data structure in http://web.stanford.edu/class/cs166/
 - Review recursion equation for `lg(n)`, `n`, `nlg(n)`, `lg(lg(n))`
 
 ```
