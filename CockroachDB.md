@@ -15,9 +15,6 @@
 - van Emde Boas tree
 - Review recursion equation for `lg(n)`, `n`, `nlg(n)`, `lg(lg(n))`
 
-
-- Review suffix array and suffix array and suffix tree
-
 ## Memo
 - Review Raft paper and watch Raft video. Raft replicates ops one by one. Or tow ops can proceed in parallel?
 - The following two paragraphs from design doc seems to conflict with each other:
