@@ -11,7 +11,6 @@
 
 ### Algorithm
 - Review BST, B-Tree
-- LLRB delete part
 - van Emde Boas tree
 
 For future:
