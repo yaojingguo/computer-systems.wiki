@@ -17,6 +17,7 @@
 For future:
 
 - Longest common substring: CLRS DP Solution, Suffix Tree solution
+- [Ukkonen's suffix tree algorithm in plain English?](http://stackoverflow.com/questions/9452701/ukkonens-suffix-tree-algorithm-in-plain-english)
 
 
 
