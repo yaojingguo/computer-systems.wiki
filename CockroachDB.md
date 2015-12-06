@@ -9,12 +9,14 @@
 
 - Internals of Range-Spanning Binary Tree. How LLRB is used in cockroachdb?
 
-### CLRS
+### Algorithm
 - Review BST, B-Tree
 - LLRB delete part
 - van Emde Boas tree
 
 - Longest common substring: CLRS DP Solution, Suffix Tree solution
+
+- [Quick3string](http://algs4.cs.princeton.edu/code/edu/princeton/cs/algs4/Quick3string.java.html)
 
 ## Memo
 - Review Raft paper and watch Raft video. Raft replicates ops one by one. Or tow ops can proceed in parallel?
