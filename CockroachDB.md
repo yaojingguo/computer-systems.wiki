@@ -10,6 +10,7 @@
 - Internals of Range-Spanning Binary Tree. How LLRB is used in cockroachdb?
 
 ### Algorithm
+- B-Tree: delete part
 - van Emde Boas tree
 
 For future:
