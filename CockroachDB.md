@@ -10,14 +10,9 @@
 - Internals of Range-Spanning Binary Tree. How LLRB is used in cockroachdb?
 
 ### Algorithm
-- van Emde Boas tree
-
 For future:
-
 - Longest common substring: CLRS DP Solution, Suffix Tree solution
 - [Ukkonen's suffix tree algorithm in plain English?](http://stackoverflow.com/questions/9452701/ukkonens-suffix-tree-algorithm-in-plain-english)
-
-
 
 ## Memo
 - Review Raft paper and watch Raft video. Raft replicates ops one by one. Or tow ops can proceed in parallel?
