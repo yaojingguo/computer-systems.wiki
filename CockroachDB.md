@@ -8,6 +8,7 @@
 > Clients cache both levels of range metadata, and we expect that data locality for individual clients will be high. Clients may end up with stale cache entries. 
 
 - Internals of Range-Spanning Binary Tree. How LLRB is used in cockroachdb?
+- snapshot vs READ COMMITTED vs REPEATABLE READ
 
 ### Algorithm
 For future:
