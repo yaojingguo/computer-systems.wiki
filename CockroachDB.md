@@ -10,8 +10,6 @@
 - Internals of Range-Spanning Binary Tree. How LLRB is used in cockroachdb?
 
 ### Algorithm
-- vEB the last 10 minutes of the video
-
 For future:
 - Longest common substring: CLRS DP Solution, Suffix Tree solution
 - [Ukkonen's suffix tree algorithm in plain English?](http://stackoverflow.com/questions/9452701/ukkonens-suffix-tree-algorithm-in-plain-english)
