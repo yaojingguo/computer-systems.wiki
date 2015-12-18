@@ -21,6 +21,8 @@ For future:
 ### Compiler
 - [6.035: Computer Language Engineering](http://6.035.scripts.mit.edu/sp14/)
 
+- SLR LALR LR comparison
+
 ## Memo
 - Review Raft paper and watch Raft video. Raft replicates ops one by one. Or tow ops can proceed in parallel?
 - The following two paragraphs from design doc seems to conflict with each other:
