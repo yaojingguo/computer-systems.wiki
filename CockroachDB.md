@@ -15,6 +15,12 @@ For future:
 - Longest common substring: CLRS DP Solution, Suffix Tree solution
 - [Ukkonen's suffix tree algorithm in plain English?](http://stackoverflow.com/questions/9452701/ukkonens-suffix-tree-algorithm-in-plain-english)
 
+### Concurrency
+- The Art of Multiprocessor Programming
+
+### Compiler
+- [6.035: Computer Language Engineering](http://6.035.scripts.mit.edu/sp14/)
+
 ## Memo
 - Review Raft paper and watch Raft video. Raft replicates ops one by one. Or tow ops can proceed in parallel?
 - The following two paragraphs from design doc seems to conflict with each other:
