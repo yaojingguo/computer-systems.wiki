@@ -1,14 +1,6 @@
-## TODO
-### Hacking
-- [#2555](https://github.com/cockroachdb/cockroach/issues/2555)
-
-### Code Reading
-- How does Range Metadata merge/split? Read `Splitting / Merging Ranges`. Like B-Tree? How does BigTable/HBase do it?
-
-> Clients cache both levels of range metadata, and we expect that data locality for individual clients will be high. Clients may end up with stale cache entries. 
-
-- Internals of Range-Spanning Binary Tree. How LLRB is used in cockroachdb?
-- snapshot vs READ COMMITTED vs REPEATABLE READ
+## Learning
+- Compiler
+- Isolation level
 
 ### Algorithm
 For future:
@@ -22,6 +14,18 @@ For future:
 - [6.035: Computer Language Engineering](http://6.035.scripts.mit.edu/sp14/)
 
 - SLR LALR LR comparison
+
+## TODO
+### Hacking
+- [#2555](https://github.com/cockroachdb/cockroach/issues/2555)
+
+### Code Reading
+- How does Range Metadata merge/split? Read `Splitting / Merging Ranges`. Like B-Tree? How does BigTable/HBase do it?
+
+> Clients cache both levels of range metadata, and we expect that data locality for individual clients will be high. Clients may end up with stale cache entries. 
+
+- Internals of Range-Spanning Binary Tree. How LLRB is used in cockroachdb?
+- snapshot vs READ COMMITTED vs REPEATABLE READ
 
 ## Memo
 - Review Raft paper and watch Raft video. Raft replicates ops one by one. Or tow ops can proceed in parallel?
