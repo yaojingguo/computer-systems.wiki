@@ -12,12 +12,14 @@ For future:
 
 ### Compiler
 - [6.035: Computer Language Engineering](http://6.035.scripts.mit.edu/sp14/)
-
 - SLR LALR LR comparison
 
 ## TODO
 ### Hacking
 - [#2555](https://github.com/cockroachdb/cockroach/issues/2555)
+- 6.035 until semantic analysis
+- sql 92 standard isolation level
+- review PL2 chapter 2
 
 ### Code Reading
 - How does Range Metadata merge/split? Read `Splitting / Merging Ranges`. Like B-Tree? How does BigTable/HBase do it?
