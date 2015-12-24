@@ -18,7 +18,6 @@ For future:
 ### Hacking
 - [#2555](https://github.com/cockroachdb/cockroach/issues/2555)
 - 6.035 until semantic analysis
-- sql 92 standard isolation level
 - review PL2 chapter 2
 
 ### Code Reading
