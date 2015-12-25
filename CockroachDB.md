@@ -20,6 +20,12 @@ For future:
 - 6.035 until semantic analysis
 - review PL2 chapter 2
 
+> Compile parses a regular expression and returns, if successful, a Regexp object that can be used to match against text.
+
+> When matching against text, the regexp returns a match that begins as early as possible in the input (leftmost), and among those it chooses the one that a backtracking search would have found first. This so-called leftmost-first matching is the same semantics that Perl, Python, and other implementations use, although this package implements it without the expense of backtracking. For POSIX leftmost-longest matching, see CompilePOSIX.
+
+What is the meaning of backtracking here?
+
 ### Code Reading
 - How does Range Metadata merge/split? Read `Splitting / Merging Ranges`. Like B-Tree? How does BigTable/HBase do it?
 
