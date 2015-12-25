@@ -26,6 +26,24 @@ For future:
 
 What is the meaning of backtracking here?
 
+- run transactions with different isolation levels together
+- Knuth permutation
+- How %s handles:
+
+```
+	expIsolations := [][]roachpb.IsolationType{
+		{SSI, SSI, SSI},
+		{SI, SSI, SSI},
+		{SSI, SI, SSI},
+		{SI, SI, SSI},
+		{SSI, SSI, SI},
+		{SI, SSI, SI},
+		{SSI, SI, SI},
+		{SI, SI, SI},
+	}
+
+```
+
 ### Code Reading
 - How does Range Metadata merge/split? Read `Splitting / Merging Ranges`. Like B-Tree? How does BigTable/HBase do it?
 
