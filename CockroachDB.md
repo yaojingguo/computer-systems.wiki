@@ -16,6 +16,7 @@ For future:
 
 ## TODO
 ### Hacking
+- https://github.com/cockroachdb/cockroach/issues/3527/
 - [#2555](https://github.com/cockroachdb/cockroach/issues/2555)
 - 6.035 until semantic analysis
 - review PL2 chapter 2
