@@ -1,3 +1,5 @@
+./cockroach start --dev > roach.log 2>&1 &
+
 ## Learning
 - Compiler
 - Isolation level
