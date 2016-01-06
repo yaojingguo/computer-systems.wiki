@@ -83,7 +83,7 @@ math.MaxInt32/NORMAL = 1
 math.MaxInt32/HIGH = 1
 ```
 
-When `userPriority` is passed a bigger value, the documentation about
+When `userPriority` is passed a bigger value, the documentation about the
 probability of `MakePriority` does not hold. One possible way to assign user
 priority values is:
 
