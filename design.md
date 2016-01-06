@@ -56,7 +56,14 @@ HIGH   = 0x5fffffff
 ```
 
 These priorities split the range [1, 2^31-1] into four roughly equal parts. By
-the documentation of `MakePriority`, we should have the following statements:
+the followoing documentation of `MakePriority`, 
+
+> // MakePriority generates a random priority value, biased by the
+> // specified userPriority. If userPriority=100, the resulting
+> // priority is 100x more likely to be probabilistically greater
+> // than a similar invocation with userPriority=1.
+
+we should have the following statements:
 
 
 | user priority a | user priority a | the likelihood that a's resulting priority is probabilistically greater that b's| 
