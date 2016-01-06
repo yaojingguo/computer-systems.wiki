@@ -1,4 +1,4 @@
-## wrong description of MakePriority
+## wrong description of MakePriority function
 
 Comment one for `MakePriority` in [data.go]:
 
