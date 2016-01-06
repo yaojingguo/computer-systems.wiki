@@ -25,7 +25,7 @@ comment is that for two big user priority values, the resulting priorities
 are always equal to each other. For example, user priority `0x40000000` and user priority 
 `0x5fffffff` always result the same priority `0x7fffffff`.
 
-Comment one for `MakePriority` in [data.go]:
+Comment two for `MakePriority` in [data.go]:
 
 ```
 // The idea here is to bias selection of a random priority from the
