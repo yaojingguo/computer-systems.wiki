@@ -23,7 +23,7 @@ likelihood = P(100's resulting priority is bigger that 1's) / P(1's resulting pr
 So the likelihood should be roughly `199` instead of `100`. Another problem of the
 comment is that for two big user priority values, the resulting priorities
 are always equal to each other. For example, user priority `0x40000000` and user priority 
-`0x5fffffff` always results the same priority `0x7fffffff`.
+`0x5fffffff` always result the same priority `0x7fffffff`.
 
 Comment one for `MakePriority` in [data.go]:
 
