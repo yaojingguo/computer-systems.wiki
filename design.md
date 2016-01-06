@@ -68,9 +68,9 @@ So we should have the following statements:
 
 | user priority a | user priority a | the likelihood that a's resulting priority is probabilistically greater that b's| 
 |--------|-----|-----|
-| NORMAL | LOW | 2x |
-| HIGH | LOW | 3x |
-| HIGH | NORMAL | 1.5x |
+| NORMAL | LOW | 2x since 0x40000000/0x1fffffff ≈ 2 |
+| HIGH | LOW | 3x since 0x5fffffff/0x1fffffff ≈ 3 |
+| HIGH | NORMAL | 1.5x since 0x5fffffff/0x40000000 ≈ 1.5 |
 
 
 But the above statements do not hold. The reason is the rounding error of
