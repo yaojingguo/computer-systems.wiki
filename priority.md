@@ -20,7 +20,7 @@ P(100's resulting priority is bigger that 1's) = bottom/max + P(1's resulting pr
 likelihood = P(100's resulting priority is bigger that 1's) / P(1's resulting priority is bigger that 100's)
 ```
 
-So the likelihood should be roughly `199`.
+So the likelihood should be roughly `199` instead of `100`.
 
 Comment one for `MakePriority` in [data.go]:
 
