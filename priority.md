@@ -19,7 +19,7 @@ P(100's resulting priority is bigger that 1's) = bottom/max + P()
 likelihood = P(1's resulting priority is bigger that 100's) / P(100's resulting priority is bigger that 1's)
 ```
 
-So the likelihood should be roughly 199.
+So the likelihood should be roughly `199`.
 
 Comment two:
 ```
