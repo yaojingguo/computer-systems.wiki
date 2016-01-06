@@ -1,6 +1,7 @@
 ## wrong description of MakePriority
 
-Comment one:
+Comment one for `MakePriority` in [data.go]:
+
 ```
 // MakePriority generates a random priority value, biased by the
 // specified userPriority. If userPriority=100, the resulting
@@ -21,7 +22,8 @@ likelihood = P(1's resulting priority is bigger that 100's) / P(100's resulting 
 
 So the likelihood should be roughly `199`.
 
-Comment two:
+Comment one for `MakePriority` in [data.go]:
+
 ```
 // The idea here is to bias selection of a random priority from the
 // range [1, 2^31-1) such that if userPriority=100, it's 100x more
@@ -47,3 +49,5 @@ the above comment should be:
 //   1000          |  top 1/1000ths of positive int32s
 //   ...etc
 ```
+
+[data.go]: https://github.com/cockroachdb/cockroach/blob/master/roachpb/data.go
