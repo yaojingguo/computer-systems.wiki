@@ -73,7 +73,7 @@ So we should have the following statements:
 | HIGH | NORMAL | 1.5x since `0x5fffffff/0x40000000 ≈ 1.5` |
 
 
-But the above statements do not hold. The reason is the rounding error of
+But the above statements do not hold. The cause is the rounding error of
 `math.MaxInt32/userPriority`: 
 
 ```
