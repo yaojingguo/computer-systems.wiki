@@ -76,13 +76,13 @@ So we should have the following statements:
 But the above statements do not hold. The reason is the rounding error of
 `math.MaxInt32/userPriority`: 
 
-
 ```
 math.MaxInt32/LOW = 4
 math.MaxInt32/NORMAL = 1
 math.MaxInt32/HIGH = 1
 ```
 
+HIGH and NORMAL always result the same priority because of the rounding error.
 When `userPriority` is passed a bigger value, the documentation about the
 probability of `MakePriority` does not hold. One possible way to assign user
 priority values is:
