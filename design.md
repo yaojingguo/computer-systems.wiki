@@ -47,7 +47,7 @@ HIGH   = 5
 ```
 
 These three priorities split the range into four equal parts. If we follow
-[Transact-SQL]'s way, we assign LOW, NORMAL and HIGH in the following way:
+[Transact-SQL]'s way, we can assign LOW, NORMAL and HIGH in the following way:
 
 ```
 LOW    = 0x1fffffff
