@@ -66,7 +66,7 @@ The followoing documentation of `MakePriority` says:
 So we should have the following statements:
 
 
-| user priority a | user priority a | the likelihood that a's resulting priority is probabilistically greater that b's| 
+| user priority a | user priority b | the likelihood that a's resulting priority is probabilistically greater that b's| 
 |--------|-----|-----|
 | NORMAL | LOW | 2x since `0x40000000/0x1fffffff ≈ 2` |
 | HIGH | LOW | 3x since `0x5fffffff/0x1fffffff ≈ 3` |
@@ -95,7 +95,7 @@ HIGH   = 1000
 
 The following statements hold for the above assignments:
 
-| user priority a | user priority a | the likelihood that a's resulting priority is probabilistically greater that b's |
+| user priority a | user priority b | the likelihood that a's resulting priority is probabilistically greater that b's |
 |-----|---|-----|
 | LOW | 1 | 10x |
 | NORMAL | LOW | 10x |
