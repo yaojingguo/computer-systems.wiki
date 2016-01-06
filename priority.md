@@ -1,4 +1,4 @@
-## wrong description of MakePriority function
+## probability behavior of MakePriority function is broken
 
 Comment one for `MakePriority` in [data.go]:
 
