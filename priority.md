@@ -15,8 +15,8 @@ The likelihood should be computed in the following way:
 max = math.MaxInt32
 top = max/userPriority # The fraction part of the quotient will be discarded here.
 bottom = max-top
-P(1's resulting priority is bigger that 100's) = top/max * (1-(1/top))/2
-P(100's resulting priority is bigger that 1's) = bottom/max + P()
+P(1's resulting priority is bigger that 100's) = (top/max) * (1-(1/top))/2
+P(100's resulting priority is bigger that 1's) = bottom/max + P(1's resulting priority is bigger that 100's)
 likelihood = P(1's resulting priority is bigger that 100's) / P(100's resulting priority is bigger that 1's)
 ```
 
