@@ -56,7 +56,7 @@ HIGH   = 0x5fffffff
 ```
 
 These priorities split the range [1, 2^31-1] into four roughly equal parts. By
-the documentation of `MakePriority`, we should have the following conclustion:
+the documentation of `MakePriority`, we should have the following statements:
 
 
 | user priority a | user priority a | the likelihood that a's resulting priority is probabilistically greater that b's| 
@@ -66,7 +66,7 @@ the documentation of `MakePriority`, we should have the following conclustion:
 | HIGH | NORMAL | 1.5x |
 
 
-But the above conclusions does not hold. The reason is ther rounding error of
+But the above statements do not hold. The reason is the rounding error of
 `math.MaxInt32/userPriority`: 
 
 
@@ -88,14 +88,11 @@ HIGH   = 1000
 
 The following statements hold for the above assignments:
 
-
 | user priority a | user priority a | the likelihood that a's resulting priority is probabilistically greater that b's |
 |-----|---|-----|
 | LOW | 1 | 10x |
 | NORMAL | LOW | 10x |
 | HIGH | NORMAL | 10x |
-
-
 
 ## Scope of USER PRIORITY
 
