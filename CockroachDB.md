@@ -2,10 +2,11 @@
 
 ## Learning
 - Compiler
+- Algorithms
+- Network System
+- Computer Architecture
 
 ### Algorithm
-For future:
-- Longest common substring: CLRS DP Solution, Suffix Tree solution
 - [Ukkonen's suffix tree algorithm in plain English?](http://stackoverflow.com/questions/9452701/ukkonens-suffix-tree-algorithm-in-plain-english)
 
 ### Concurrency
@@ -17,8 +18,6 @@ For future:
 
 ## TODO
 ### Hacking
-- [#2555](https://github.com/cockroachdb/cockroach/issues/2555)
-- 6.035 until semantic analysis
 - review PL2 chapter 2
 
 > Compile parses a regular expression and returns, if successful, a Regexp object that can be used to match against text.
