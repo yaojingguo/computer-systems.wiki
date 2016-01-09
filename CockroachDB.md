@@ -2,7 +2,6 @@
 
 ## Learning
 - Compiler
-- Isolation level
 
 ### Algorithm
 For future:
