@@ -33,11 +33,11 @@ make test PKG=./sql TESTS="TestLogic" TESTFLAGS="-d testdata/yao --alsologtostde
 
 # Go
 ## testing.
-a new line is not needed for logging a message Log and Logf
+- a new line is not needed for logging a message Log and Logf
 --- FAIL: Test3 (0.00s)
 	my_test.go:18: a fatal number: 100
 
 ## log
-2016/03/12 10:53:45 a log message: 100
-2016/03/12 10:53:45 another log message: 100
+- 2016/03/12 10:53:45 a log message: 100
+- 2016/03/12 10:53:45 another log message: 100
 
