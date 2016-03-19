@@ -91,3 +91,14 @@ git push fork --delete
 - Spanner has fragments, directory, tablet and spanserver. CockroachDB has range and nodes.
 - Spanner uses one Paxos group for one tablet. CockroachDB use one Raft group for one node (MultiRaft).
 - Spanner many have multiple hierarchies. CockroachDB use one monolithic map for all tables.
+
+# Go
+## testing.
+a new line is not needed for logging a message Log and Logf
+--- FAIL: Test3 (0.00s)
+	my_test.go:18: a fatal number: 100
+
+## log
+2016/03/12 10:53:45 a log message: 100
+2016/03/12 10:53:45 another log message: 100
+
