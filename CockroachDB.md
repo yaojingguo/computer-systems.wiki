@@ -1,6 +1,27 @@
 ./cockroach start --dev > roach.log 2>&1 &
 
 
+## Docker
+http://stackoverflow.com/questions/19234831/where-are-docker-images-stored-on-the-host-machine
+http://blog.thoward37.me/articles/where-are-docker-images-stored/
+
+- copy /var/lib/docker to another machine
+- ui setup failed
+- ./build/circle-local.sh failed.
+
+
+Go:
+- go gRpc API
+- go net API
+- invoke methods on nil pointer
+
+
+Cockroach:
+- trace a single a single get and insert KV SQL.
+ - How to lookup a row from the KV cluster
+ - Who is the transaction coordinator?
+ - Who is the split coordinator?
+
 # Memo
 - Review Raft paper and watch Raft video. Raft replicates ops one by one. Or tow ops can proceed in parallel?
 - The following two paragraphs from design doc seems to conflict with each other:
