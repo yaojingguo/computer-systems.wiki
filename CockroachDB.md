@@ -1,5 +1,9 @@
 ./cockroach start --dev > roach.log 2>&1 &
 
+## TODO
+- #4003
+- Find another issue
+- Read design doc and code together
 
 ## Docker
 http://stackoverflow.com/questions/19234831/where-are-docker-images-stored-on-the-host-machine
