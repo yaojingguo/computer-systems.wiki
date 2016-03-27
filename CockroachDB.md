@@ -66,3 +66,16 @@ make test PKG=./sql TESTS="TestLogic" TESTFLAGS="-d testdata/yao --alsologtostde
 - 2016/03/12 10:53:45 a log message: 100
 - 2016/03/12 10:53:45 another log message: 100
 
+```
+
+                          another retry
+                          +-----+
+                          |     |
+                          | +----
+          first try       | v    
+ false  -------------->  true------------------------+
+  ^                       | ^                        |
+  |                       | |                        |
+  | exit loop w/o error   | | exit loop w/ error     |
+  +-----------------------+ +------------------------+
+```
