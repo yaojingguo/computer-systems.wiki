@@ -13,6 +13,7 @@
 - [Concurrency](wiki/Concurrency)
 - [Hadoop](wiki/Hadoop)
 - [Zookeeper](wiki/Zookeeper)
+- [Dremel](wiki/Dremel)
 
 ## Network System
 - [Basics](wiki/Basics)
