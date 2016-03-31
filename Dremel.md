@@ -1,5 +1,5 @@
 ## Dremel vs Drill
-| | Dremel | Drill | Comment |
+| * | Dremel | Drill | Comment |
 |-|--------|-------|---------|
 | query rewriting | happens at root server and intermediate servers. PROS:
 parallize and pipeline query rewriting,
