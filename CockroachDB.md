@@ -1,9 +1,5 @@
 ./cockroach start --dev > roach.log 2>&1 &
 
-## TODO
-- #4003
-- Find another issue
-- Read design doc and code together
 
 ## Docker
 http://stackoverflow.com/questions/19234831/where-are-docker-images-stored-on-the-host-machine
@@ -17,8 +13,6 @@ http://blog.thoward37.me/articles/where-are-docker-images-stored/
 Go:
 - go gRpc API
 - go net API
-- invoke methods on nil pointer
-
 
 Cockroach:
 - trace a single a single get and insert KV SQL.
@@ -65,4 +59,22 @@ make test PKG=./sql TESTS="TestLogic" TESTFLAGS="-d testdata/yao --alsologtostde
 ## log
 - 2016/03/12 10:53:45 a log message: 100
 - 2016/03/12 10:53:45 another log message: 100
+
+
+https://github.com/cockroachdb/cockroach/issues/6465
+Read cockroachlabs blogs. 
+
+How railroad diagram is generated.
+How https://www.cockroachlabs.com/docs/ is generated?
+https://github.com/cockroachdb/cockroach/issues/4709
+
+opentracing, Dapper
+The the wiki page: Life of a transaction
+https://github.com/cockroachdb/cockroach/wiki/Life%20of%20a%20transaction
+range lookup. gossip
+
+Merge https://github.com/yaojingguo/computer-systems/wiki/CockroachDB into this note
+
+- cockroachdb top-k improvement
+
 
