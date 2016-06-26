@@ -1,15 +1,3 @@
-./cockroach start --dev > roach.log 2>&1 &
-
-
-## Docker
-http://stackoverflow.com/questions/19234831/where-are-docker-images-stored-on-the-host-machine
-http://blog.thoward37.me/articles/where-are-docker-images-stored/
-
-- copy /var/lib/docker to another machine
-- ui setup failed
-- ./build/circle-local.sh failed.
-
-
 Go:
 - go gRpc API
 - go net API
