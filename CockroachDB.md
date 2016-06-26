@@ -1,3 +1,13 @@
+## Issue
+- https://github.com/cockroachdb/cockroach/issues/5492
+- https://github.com/cockroachdb/cockroach/issues/4709
+- https://github.com/cockroachdb/cockroach/issues/6465
+
+## TODO
+- opentracing, Dapper
+- The the wiki page: Life of a transaction
+- HLC implementation code
+
 Go:
 - go gRpc API
 - go net API
@@ -38,31 +48,12 @@ make test PKG=./sql TESTS="TestLogic" TESTFLAGS="-d testdata/yao --alsologtostde
 - Spanner uses one Paxos group for one tablet. CockroachDB use one Raft group for one node (MultiRaft).
 - Spanner many have multiple hierarchies. CockroachDB use one monolithic map for all tables.
 
-# Go
-## testing.
-- a new line is not needed for logging a message Log and Logf
---- FAIL: Test3 (0.00s)
-	my_test.go:18: a fatal number: 100
-
-## log
-- 2016/03/12 10:53:45 a log message: 100
-- 2016/03/12 10:53:45 another log message: 100
 
 
-https://github.com/cockroachdb/cockroach/issues/6465
-Read cockroachlabs blogs. 
 
-How railroad diagram is generated.
-How https://www.cockroachlabs.com/docs/ is generated?
-https://github.com/cockroachdb/cockroach/issues/4709
 
-opentracing, Dapper
-The the wiki page: Life of a transaction
-https://github.com/cockroachdb/cockroach/wiki/Life%20of%20a%20transaction
-range lookup. gossip
 
-Merge https://github.com/yaojingguo/computer-systems/wiki/CockroachDB into this note
 
-- cockroachdb top-k improvement
+
 
 
