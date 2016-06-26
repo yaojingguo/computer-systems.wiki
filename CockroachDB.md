@@ -35,12 +35,7 @@ Paragraph 2:
  - References: http://stackoverflow.com/a/1425984/431698
 
 
-# Code
 
-```
-make test PKG=./sql TESTS="TestLogic" TESTFLAGS="-v -d testdata/txn"
-make test PKG=./sql TESTS="TestLogic" TESTFLAGS="-d testdata/yao --alsologtostderr=FATAL --logtostderr=false"
-```
 
 
 # Spanner VS CockroachDB
