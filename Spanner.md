@@ -108,6 +108,8 @@ Prepared transaction timestamp:               9
 
 Wound-wait prefers old transactions. Usually, old transactions have bigger ids.
 
+- [What is the difference between wait-die and wound-wait?](http://stackoverflow.com/a/32794401)
+
 Read-write transactions happen in two-phases: read-phase and write-phase.  
 Spanner automatically infers the read locks (see the first paragraph of 4.2.2).  
 And after the read-phase is finished, spanner infers the write locks. The 
@@ -120,7 +122,18 @@ write(y)
 
 Are there some general transactions which Spanner can't do the lock inference?
 It is possible that Spanner can't handle some transaction written in a extremely 
-dynamically way.
+dynamically way. Imagine a transaction containing the following operations:
+
+```
+Write1
+Read1
+Write2
+```
+
+`Read1` reads the result written by `Write1`.  And `Write2` depends the read
+result of `Read1`. This transaction can be splitted into a read phase followed
+by a write phase. One example of `Read1` is to get the latest value of
+`auto_increment` column in MySQL.
 
 Spanner chooses timestamps at commit point as the time stamp for transactions.  
 
