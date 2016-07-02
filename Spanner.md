@@ -220,6 +220,7 @@ t_{abs}(read) < t_abs(any event after read)
 s_{read event} = TT.now().latest() when the read happens
 s_{a new commit} 
 s_{read event} < s_{a new commit} + lock_clock_drifting_error
+MinNextTS() 
 ```
 
 ## 5 Evaluation
