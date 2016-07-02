@@ -216,11 +216,13 @@ with involves any of key1, key2 and key3. Such an optimization is not feasible.
 I think that the value of MinNextTS() can be set in the following way:
 
 ```
-t_{abs}(read) &lt t_abs(any event after read)
-s_{read event} = TT.now().latest() when the read happens
+t_{abs}(read) < t_abs(any event after read)
 s_{a new commit} 
-s_{read event} < s_{a new commit} + lock_clock_drifting_error
-MinNextTS() 
+
+MinNextTS() = TT.now().latest() when the read happens - lock_clock_drifting_error
+< TT.now().lastest() for any event after read) 
+MinNextTS() = TT.now().latest() when the read happens - lock_clock_drifting_error
+< timestamp for any new commit
 ```
 
 ## 5 Evaluation
