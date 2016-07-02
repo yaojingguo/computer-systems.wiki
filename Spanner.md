@@ -213,7 +213,7 @@ with involves any of key1, key2 and key3. Such an optimization is not feasible.
 - MinNextTS(). If MinNextTS(10) = 100, then t<sub>safe</sub><sup>Paxos</sup> can be 
  advanced to 99 since the next Paxos write will have a timestamp no less than 100.
 
-I think that the value of MinNextTS() can be set in the following way:
+I think that the value of MinNextTS() can be set in the following approach:
 
 ```
 t_{abs}(read) < t_abs(any event after read)
@@ -224,6 +224,8 @@ MinNextTS() = TT.now().latest() when the read happens - lock_clock_drifting_erro
 MinNextTS() = TT.now().latest() when the read happens - lock_clock_drifting_error
 < timestamp for any new commit
 ```
+
+But this approach will advance s_{max} eagerly, which is not acceptable.
 
 ## 5 Evaluation
 ### 5.1 Microbenchmarks
