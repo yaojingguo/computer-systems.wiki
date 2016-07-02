@@ -54,6 +54,27 @@ can't occupy such a storage space. And the granularity is too fine.
 ### 2.3 Data Model
 ## 3 TrueTime
 ## 4 Concurrency Control
+2PL and 2PC ensure serializability. As a MVCC system, each write has a
+associated time stamp. Actually, Spanner can just assign each write the physical
+local machine time. The time stamps has nothing to do with serializability. All
+stuff besides 2PL and 2PC aims to ensure:
+
+> a whole-database audit read at a timestamp t will see exactly the effects of
+> every transaction that has committed as of t.
+
+Such a read will observe all writes whose commit time time stams before S<sub>read</sub> in
+absolute time.
+
+```     
+        |
+   v    |    v
+ [----] | [----]
+        |v
+     [----]
+       v|
+      [----]
+```
+
 ### 4.1 Timestamp Management
 #### 4.1.1 Paxos Leader Leases
 Spanner's lease management is much complicated than GFS. Spanner's leader-lease 
@@ -191,6 +212,15 @@ with involves any of key1, key2 and key3. Such an optimization is not feasible.
 
 - MinNextTS(). If MinNextTS(10) = 100, then t<sub>safe</sub><sup>Paxos</sup> can be 
  advanced to 99 since the next Paxos write will have a timestamp no less than 100.
+
+I think that the value of MinNextTS() can be set in the following way:
+
+```
+t_{abs}(read) < t_abs(any event after read)
+s_{read event} = TT.now().latest() when the read happens
+s_{a new commit} 
+s_{read event} < s_{a new commit} + lock_clock_drifting_error
+```
 
 ## 5 Evaluation
 ### 5.1 Microbenchmarks
