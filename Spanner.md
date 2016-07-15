@@ -189,18 +189,18 @@ absolutime time for t is in [t-e, t+e]. The max difference between any two
 clocks is less or equal to 2e.
 
 
-```
+<pre>
  the slowest clock
         |
     |-------|
-    |<- 2e->|
+    |&lt;- 2e->|
             | absolute time
             |
             |<- 2e->|
             |-------|
                 |
           the fastest clock
-```
+</pre>
 
 Pick TT.now().latest() ensures that the  commit timestamp is a absolute time
 during the phase when all locks are held. If the local clock is chosen as
