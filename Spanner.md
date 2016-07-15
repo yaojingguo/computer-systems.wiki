@@ -203,13 +203,13 @@ clocks is less or equal to 2e.
 ```
 
 Pick TT.now().latest() ensures that the  commit timestamp is a absolute time
-during the phase when all locks are held. If the local clock time is chosen as
+during the phase when all locks are held. If the local clock is chosen as
 the commit timestamp, external consistency is still ensured. Imagine a system
 with 2e=7ms. In such a system, the max difference between any two clocks is
-less 7ms. Use Range A to indicate the clock range when T1 pick its Tc. Use Range
-B to indicate teh clock range when T2 starts after 7ms is elapsed. Since Range A
-and Range B are not overlapped if local clock drifting is ingored, T2's commit
-timestamp is larger that T1's.
+less 7ms. Use Range A to indicate the clock range when T1 pick its commit
+timestamp. Use Range B to indicate the clock range when T2 starts after 7ms is
+elapsed. Since Range A and Range B are not overlapped if local clock drifting is
+ingored, T2's commit timestamp is larger that T1's.
 
 ```
   Range A
@@ -221,9 +221,7 @@ timestamp is larger that T1's.
 ```
 
 But such a commit timestamp is not a absolute time during the all-lock-held
-phase.
-
-Imagine a lock is slower 3.5ms compared to the absolutime time.
+phase. Imagine a lock is slower 3.5ms compared to the absolutime time.
 
 ```
 clock time:     1     8
