@@ -193,10 +193,10 @@ clocks is less or equal to 2e.
  the slowest clock
         |
     |-------|
-    |-  2e -|
+    |<- 2e->|
             | absolute time
             |
-            |-  2e -|
+            |<- 2e->|
             |-------|
                 |
           the fastest clock
@@ -228,7 +228,7 @@ clock time:     1     8
 absolute time:  4.5   11.5
 ```
 
-Pick clock time at the beginning of the all-locks-held phase. in this case, it
+Pick clock at the beginning of the all-locks-held phase. in this case, it
 is 1ms which is not a absolute time during the all-lock-held phase.
 
 #### 4.2.2 Read-Only Transactions
