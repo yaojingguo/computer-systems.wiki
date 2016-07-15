@@ -184,6 +184,53 @@ As a result, they can be assigned timestamps at any time when all locks have
 been acquired, but before any locks have been released.
 </pre>
 
+Define the instantaneous error bound as e, if the clock time is t. The
+absolutime time for t is in [t-e, t+e]. The max difference between any two
+clocks is less or equal to 2e.
+
+
+```
+ the slowest clock
+        |
+    |-------|
+            | absolute time
+            |
+            |-------|
+                |
+          the fastest clock
+```
+
+Pick TT.now().latest() ensures that the  commit timestamp is a absolute time
+during the phase when all locks are held. If the local clock time is chosen as
+the commit timestamp, external consistency is still ensured. Imagine a system
+with 2e=7ms. In such a system, the max difference between any two clocks is
+less 7ms. Use Range A to indicate the clock range when T1 pick its Tc. Use Range
+B to indicate teh clock range when T2 starts after 7ms is elapsed. Since Range A
+and Range B are not overlapped if local clock drifting is ingored, T2's commit
+timestamp is larger that T1's.
+
+```
+  Range A
+ |-------| Range B
+     |    |-------|
+     |        |
+     v        v
+==========================> absolute time
+```
+
+But such a commit timestamp is not a absolute time during the all-lock-held
+phase.
+
+Imagine a lock is slower 3.5ms compared to the absolutime time.
+
+```
+clock time:     1     8
+absolute time:  4.5   11.5
+```
+
+Pick clock time at the beginning of the all-locks-held phase. in this case, it
+is 1ms which is not a absolute time during the all-lock-held phase.
+
 #### 4.2.2 Read-Only Transactions
 
 - Single-site RO transction: use LastTS()
