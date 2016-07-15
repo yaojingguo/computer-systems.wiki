@@ -193,8 +193,10 @@ clocks is less or equal to 2e.
  the slowest clock
         |
     |-------|
+    |<--2e->|
             | absolute time
             |
+            |<--2e->|
             |-------|
                 |
           the fastest clock
