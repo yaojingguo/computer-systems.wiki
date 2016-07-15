@@ -184,7 +184,7 @@ As a result, they can be assigned timestamps at any time when all locks have
 been acquired, but before any locks have been released.
 </pre>
 
-Define the instantaneous error bound as e, if the clock time is t. The
+Define the instantaneous error bound as e. If the clock time is t, the
 absolutime time for t is in [t-e, t+e]. The max difference between any two
 clocks is less or equal to 2e.
 
