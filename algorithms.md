@@ -11,7 +11,7 @@ BenchmarkGetFrom100k-4               	  500000	      3321 ns/op
 BenchmarkGetFrom1000k-4              	  500000	      3515 ns/op
 BenchmarkInsertWithSmallTree-4       	 1000000	      1959 ns/op
 BenchmarkFastInsertWithSmallTree-4   	 1000000	      2025 ns/op
-BenchmarkDeleteWithSmallTree-4   	 1000000	      1932 ns/op
+BenchmarkDeleteWithSmallTree-4           1000000	      1932 ns/op
 BenchmarkGetWithSmallTree-4   	          300000	      4386 ns/op
 ```
 
