@@ -1,34 +1,5 @@
-B-Tree based with the direct use of `bytes.Compare`:
+I have tried two ways to augment a B-Tree. One is https://github.com/yaojingguo/cockroach/issue-6465. The other is  is https://github.com/yaojingguo/cockroach/tree/augmented-bst. The difference between these two ways is that the later uses a rightmost interval end array to guide the binary search over `node.interfaces`. The maintenance of this array make `Insert` and `Delete` methods slow. Its use also complicates the traversal of the interval tree which is also slower.
 
-```
-BenchmarkInsert-4                    	 2000000	       965 ns/op
-BenchmarkFastInsert-4                	 2000000	       907 ns/op
-BenchmarkDelete-4                    	 1000000	      1116 ns/op
-BenchmarkGet-4                       	  500000	      3484 ns/op
-BenchmarkGetFrom1k-4                 	  500000	      2912 ns/op
-BenchmarkGetFrom10k-4                	  300000	      3798 ns/op
-BenchmarkGetFrom100k-4               	  500000	      3321 ns/op
-BenchmarkGetFrom1000k-4              	  500000	      3515 ns/op
-BenchmarkInsertWithSmallTree-4       	 1000000	      1959 ns/op
-BenchmarkFastInsertWithSmallTree-4   	 1000000	      2025 ns/op
-BenchmarkDeleteWithSmallTree-4           1000000	      1932 ns/op
-BenchmarkGetWithSmallTree-4   	          300000	      4386 ns/op
-```
 
-LLRB-based with the direct use of `bytes.Compare`:
 
-```
-BenchmarkInsert-4                    	 1000000	      1385 ns/op
-BenchmarkFastInsert-4                	 2000000	      1010 ns/op
-BenchmarkDelete-4                    	 1000000	      3272 ns/op
-BenchmarkGet-4                       	  500000	      3582 ns/op
-BenchmarkGetFrom1k-4                 	  500000	      3298 ns/op
-BenchmarkGetFrom10k-4                	  300000	      3977 ns/op
-BenchmarkGetFrom100k-4               	  500000	      3230 ns/op
-BenchmarkGetFrom1000k-4              	  500000	      3642 ns/op
-BenchmarkInsertWithSmallTree-4       	 1000000	      1691 ns/op
-BenchmarkFastInsertWithSmallTree-4   	 1000000	      1653 ns/op
-BenchmarkDeleteWithSmallTree-4           1000000	      1301 ns/op
-BenchmarkGetWithSmallTree-4   	          300000	      4161 ns/op
-
-```
+Intel(R) Core(TM) i7-4600U CPU @ 2.10GHz, 8G Mem, Go 1.7
