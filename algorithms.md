@@ -1,3 +1,4 @@
+## Augmentation Approaches
 I have tried two approaches to augment a B-Tree. One is [issue-6465-opt branch](https://github.com/yaojingguo/cockroach/issue-6465-opt). The other is is https://github.com/yaojingguo/cockroach/tree/augmented-bst. The difference between these two approaches is that the latter uses a rightmost interval end array to guide the binary search over `node.interfaces`. The maintenance of this array makes `Insert` and `Delete` methods slow. Its use also complicates the traversal of the interval tree. As a result, event the traversal is slower. If `rightmosts` are updated incrementally instead of rebuilt every time, `Insert` and `Delete` method might run faster. But I can't figure out how to speed up the traversal. So I think that the latter is not a viable approach
 
 
@@ -32,6 +33,7 @@ InsertAndDeleteWithSmallTree-4  4.64µs ± 0%
 InsertAndGetWithSmallTree-4     7.89µs ± 0%
 ```
 
+## Optimization 
 A basic implementation of the former approach [issue-6465 branch](https://github.com/yaojingguo/cockroach/issue-6465) has a slow compare to LLRB based interval tree. Profiling shows that the function call of `ToLeft` slow it down. The removal of `ToLeft` function call results issue-6465-opt branch. Here is the result reported by benchstat. First column is for issue-6465 branch. The second column is for issue-6465 branch-opt branch:
 
 ```
@@ -53,6 +55,8 @@ FastInsertWithSmallTree-4       2.29µs ± 2%  2.27µs ± 1%     ~     (p=0.286 
 InsertAndDeleteWithSmallTree-4  3.40µs ± 1%  3.41µs ± 0%     ~     (p=0.413 n=4+5)
 InsertAndGetWithSmallTree-4     6.06µs ±10%  5.65µs ± 1%   -6.75%  (p=0.008 n=5+5)
 ```
+
+## B-Tree Degree Benchmark
 
 ```
 name \ time/op  degree_2     degree_4     degree_8     degree_16    degree_32    degree_64    degree_128   degree_256
