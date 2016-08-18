@@ -66,3 +66,5 @@ Delete-4        2.43µs ± 2%  1.56µs ± 2%  1.27µs ± 0%  1.18µs ± 0%  1.11
 Get-4           4.66µs ± 3%  3.58µs ± 4%  3.39µs ± 1%  3.40µs ± 2%  3.66µs ± 1%  5.15µs ± 1%  5.87µs ± 0%  10.08µs ± 0%
 ```
 
+
+![](https://github.com/yaojingguo/computer-systems/blob/master/images/degree.png)
