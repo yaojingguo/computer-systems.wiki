@@ -55,7 +55,7 @@ InsertAndGetWithSmallTree-4     6.06µs ±10%  5.65µs ± 1%   -6.75%  (p=0.008 
 ```
 
 ```
-name \ time/op  degree_2_btree.txt  degree_4_btree.txt  degree_8_btree.txt  degree_16_btree.txt  degree_32_btree.txt  degree_64_btree.txt  degree_128_btree.txt  degree_256_btree.txt
+name \ time/op  degree_2  degree_4  degree_8  degree_16  degree_32  degree_64  degree_128  degree_256
 Insert-4               2.40µs ± 0%         1.39µs ± 0%         1.12µs ± 0%          1.01µs ± 0%          0.95µs ± 0%          0.93µs ± 0%           0.89µs ± 1%           0.90µs ± 1%
 FastInsert-4           2.17µs ± 3%         1.26µs ± 0%         1.03µs ± 1%          1.06µs ± 7%          0.89µs ± 0%          0.87µs ± 0%           0.83µs ± 0%           0.83µs ± 0%
 Delete-4               2.43µs ± 2%         1.56µs ± 2%         1.27µs ± 0%          1.18µs ± 0%          1.11µs ± 0%          1.07µs ± 0%           1.06µs ± 0%           1.08µs ± 1%
