@@ -32,10 +32,10 @@ InsertAndDeleteWithSmallTree-4  4.64µs ± 0%
 InsertAndGetWithSmallTree-4     7.89µs ± 0%
 ```
 
-A basic implementation of the former approach [issue-6465 branch](https://github.com/yaojingguo/cockroach/issue-6465) has a slow compare to LLRB based interval tree. Profiling shows that the function call of `ToLeft` slow it down. The removal of `ToLeft` function call results issue-6465-opt branch. Here is 
+A basic implementation of the former approach [issue-6465 branch](https://github.com/yaojingguo/cockroach/issue-6465) has a slow compare to LLRB based interval tree. Profiling shows that the function call of `ToLeft` slow it down. The removal of `ToLeft` function call results issue-6465-opt branch. Here is the result reported by benchstat. First column is for issue-6465 branch. The second column is for issue-6465 branch-opt branch:
 
 ```
-name                            issue-6465 time/op  issue-6465-opt time/op  delta
+name                            old time/op  new time/op  delta
 Insert-4                         949ns ± 1%   946ns ± 0%     ~     (p=0.238 n=5+5)
 FastInsert-4                     887ns ± 0%   889ns ± 0%     ~     (p=0.246 n=5+5)
 Delete-4                        1.10µs ± 0%  1.10µs ± 0%     ~     (p=0.286 n=5+5)
