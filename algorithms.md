@@ -1,4 +1,4 @@
-I have tried two approaches to augment a B-Tree. One is https://github.com/yaojingguo/cockroach/issue-6465. The other is is https://github.com/yaojingguo/cockroach/tree/augmented-bst. The difference between these two approaches is that the latter uses a rightmost interval end array to guide the binary search over `node.interfaces`. The maintenance of this array makes `Insert` and `Delete` methods slow. Its use also complicates the traversal of the interval tree. As a result, event the traversal is slower. If `rightmosts` are updated incrementally instead of rebuilt every time, `Insert` and `Delete` method might run faster. But I can't figure out how to speed up the traversal. So I think that the latter is not a viable approach
+I have tried two approaches to augment a B-Tree. One is [issue-6465-opt branch](https://github.com/yaojingguo/cockroach/issue-6465-opt). The other is is https://github.com/yaojingguo/cockroach/tree/augmented-bst. The difference between these two approaches is that the latter uses a rightmost interval end array to guide the binary search over `node.interfaces`. The maintenance of this array makes `Insert` and `Delete` methods slow. Its use also complicates the traversal of the interval tree. As a result, event the traversal is slower. If `rightmosts` are updated incrementally instead of rebuilt every time, `Insert` and `Delete` method might run faster. But I can't figure out how to speed up the traversal. So I think that the latter is not a viable approach
 
 
 benchstat of 10 runs of 4 benchmarks for the latter approach :
@@ -32,6 +32,27 @@ InsertAndDeleteWithSmallTree-4  4.64µs ± 0%
 InsertAndGetWithSmallTree-4     7.89µs ± 0%
 ```
 
-<!--
-Intel(R) Core(TM) i7-4600U CPU @ 2.10GHz, 8G Mem, Go 1.7
--->
+A basic implementation of the former approach [issue-6465 branch](https://github.com/yaojingguo/cockroach/issue-6465) has a slow compare to LLRB based interval tree. Profiling shows that the function call of `ToLeft` slow it down. The removal of `ToLeft` function call results issue-6465-opt branch. Here is 
+
+```
+name                            issue-6465 time/op  issue-6465-opt time/op  delta
+Insert-4                         949ns ± 1%   946ns ± 0%     ~     (p=0.238 n=5+5)
+FastInsert-4                     887ns ± 0%   889ns ± 0%     ~     (p=0.246 n=5+5)
+Delete-4                        1.10µs ± 0%  1.10µs ± 0%     ~     (p=0.286 n=5+5)
+Get-4                           4.76µs ± 1%  3.73µs ± 2%  -21.67%  (p=0.008 n=5+5)
+RandomInsert-4                  3.04µs ± 1%  2.99µs ± 1%   -1.68%  (p=0.016 n=5+4)
+RandomFastInsert-4              2.92µs ± 2%  2.94µs ± 2%     ~     (p=0.651 n=5+5)
+RandomDelete-4                  3.31µs ± 4%  3.30µs ± 5%     ~     (p=1.000 n=5+5)
+RandomGet-4                     1.06ms ± 1%  0.96ms ± 4%   -9.20%  (p=0.008 n=5+5)
+GetFrom1k-4                     4.32µs ± 5%  3.68µs ± 2%  -14.68%  (p=0.008 n=5+5)
+GetFrom10k-4                    5.58µs ± 2%  4.81µs ± 1%  -13.73%  (p=0.008 n=5+5)
+GetFrom100k-4                   4.69µs ± 0%  3.69µs ± 0%  -21.34%  (p=0.016 n=4+5)
+GetFrom1000k-4                  5.04µs ± 0%  3.92µs ± 0%  -22.05%  (p=0.016 n=4+5)
+InsertWithSmallTree-4           2.35µs ± 8%  2.30µs ± 1%     ~     (p=0.579 n=5+5)
+FastInsertWithSmallTree-4       2.29µs ± 2%  2.27µs ± 1%     ~     (p=0.286 n=4+5)
+InsertAndDeleteWithSmallTree-4  3.40µs ± 1%  3.41µs ± 0%     ~     (p=0.413 n=4+5)
+InsertAndGetWithSmallTree-4     6.06µs ±10%  5.65µs ± 1%   -6.75%  (p=0.008 n=5+5)
+```
+
+
+
