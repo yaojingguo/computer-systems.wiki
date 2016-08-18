@@ -1,7 +1,7 @@
-I have tried two ways to augment a B-Tree. One is https://github.com/yaojingguo/cockroach/issue-6465. The other is  is https://github.com/yaojingguo/cockroach/tree/augmented-bst. The difference between these two ways is that the later uses a rightmost interval end array to guide the binary search over `node.interfaces`. The maintenance of this array make `Insert` and `Delete` methods slow. Its use also complicates the traversal of the interval tree. As a result, event the traversal is slower. 
+I have tried two approaches to augment a B-Tree. One is https://github.com/yaojingguo/cockroach/issue-6465. The other is is https://github.com/yaojingguo/cockroach/tree/augmented-bst. The difference between these two approaches is that the latter uses a rightmost interval end array to guide the binary search over `node.interfaces`. The maintenance of this array makes `Insert` and `Delete` methods slow. Its use also complicates the traversal of the interval tree. As a result, event the traversal is slower. If `rightmosts` are updated incrementally instead of rebuilt every time, `Insert` and `Delete` method might speed up. I can figure out how to speed up the traversal. So I think that the latter is not a viable approach
 
 
-benchstat of 10 runs of 4 benchmarks:
+benchstat of 10 runs of 4 benchmarks for the latter approach :
 ```
 name          time/op
 Insert-4      11.4µs ± 2%
@@ -10,7 +10,7 @@ Delete-4      11.5µs ± 1%
 Get-4         6.34µs ± 1%
 ```
 
-one run of all the benchmarks:
+one run of all the benchmarks for the latter approach:
 
 ```
 name                            time/op
