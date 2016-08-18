@@ -57,6 +57,7 @@ InsertAndGetWithSmallTree-4     6.06µs ±10%  5.65µs ± 1%   -6.75%  (p=0.008 
 ```
 
 ## B-Tree Degree Benchmark
+The following report is produced by running benchmarks for each degree fives:
 
 ```
 name \ time/op  degree_2     degree_4     degree_8     degree_16    degree_32    degree_64    degree_128   degree_256
@@ -66,5 +67,6 @@ Delete-4        2.43µs ± 2%  1.56µs ± 2%  1.27µs ± 0%  1.18µs ± 0%  1.11
 Get-4           4.66µs ± 3%  3.58µs ± 4%  3.39µs ± 1%  3.40µs ± 2%  3.66µs ± 1%  5.15µs ± 1%  5.87µs ± 0%  10.08µs ± 0%
 ```
 
+The following diagram puts the above report into a chart. `Average` means the average of the above four methods. When degree is 32, `Average` is minimum. If we can assume that these four methods are used uniformly, degree 32 is a reasonable choice.
 
 ![](https://github.com/yaojingguo/computer-systems/blob/master/images/degree.png)
