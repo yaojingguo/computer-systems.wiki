@@ -73,6 +73,8 @@ The following diagram puts the above report into a chart. `Average` means the av
 
 ## Comparison with LLRB based
 
+For all the reports in this section, the first column is for LLRB  based interval tree. The second column is B-Tree based interval tree.
+
 The following report is produced by running benchmarks for LLRB based interval tree and B-Tree based interval tree each ten times:
 
 ```
@@ -91,9 +93,9 @@ InsertAndDeleteWithSmallTree-4  2.42µs ± 6%  3.28µs ±11%  +35.08%   (p=0.000
 InsertAndGetWithSmallTree-4     5.05µs ± 2%  5.12µs ±11%     ~      (p=0.360 n=8+10)
 ```
 
-The conclusion is that LLRB based interval tree is faster than B-Tree based interval tree for small trees. But for large trees, B-Tree based interval tree is faster than LLRB based interval tree, especially for Delete method.
+The conclusion is that LLRB based interval tree is faster than B-Tree based interval tree for small trees. But for large trees, B-Tree based interval tree is faster than LLRB based interval tree, especially for Delete method. 
 
-Report for random byte slice with a length between 1 and 16:
+The following reports are produced with the use of random byte slice with a random length. Report for random byte slice with a length between 1 and 16:
 ```
 name                old time/op  new time/op  delta
 RandomInsert-4      4.10µs ± 4%  2.52µs ± 3%  -38.48%  (p=0.000 n=10+10)
@@ -156,3 +158,5 @@ RandomFastInsert-4  3.52µs ± 5%  3.02µs ± 7%  -14.24%  (p=0.000 n=10+10)
 RandomDelete-4      6.86µs ± 4%  3.43µs ± 5%  -50.03%  (p=0.000 n=10+10)
 RandomGet-4         1.82ms ± 3%  0.98ms ± 3%  -46.35%  (p=0.000 n=10+10)
 ```
+
+All the reports for random byte slice also indicate that B-Tree based interval tree is faster than LLRB based interval tree.
