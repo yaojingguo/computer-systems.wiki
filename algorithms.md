@@ -1,8 +1,8 @@
 ## Augmentation Approaches
-I have tried two approaches to augment a B-Tree. One is [issue-6465-opt branch](https://github.com/yaojingguo/cockroach/issue-6465-opt). The other is is https://github.com/yaojingguo/cockroach/tree/augmented-bst. The difference between these two approaches is that the latter uses a rightmost interval end array to guide the binary search over `node.interfaces`. The maintenance of this array makes `Insert` and `Delete` methods slow. Its use also complicates the traversal of the interval tree. As a result, event the traversal is slower. If `rightmosts` are updated incrementally instead of rebuilt every time, `Insert` and `Delete` method might run faster. But I can't figure out how to speed up the traversal. So I think that the latter is not a viable approach
+I have tried two approaches to augment a B-tree. One is [issue-6465-opt branch](https://github.com/yaojingguo/cockroach/issue-6465-opt). The other is is https://github.com/yaojingguo/cockroach/tree/augmented-bst. The difference between these two approaches is that the latter uses a rightmost interval end array to guide the binary search over `node.interfaces`. The maintenance of this array makes `Insert` and `Delete` methods slow. Its use also complicates the traversal of the interval tree. As a result, event the traversal is slower. If `rightmosts` are updated incrementally instead of rebuilt every time, `Insert` and `Delete` method might run faster. But I can't figure out how to speed up the traversal. So I think that the latter is not a viable approach
 
 
-benchstat of 10 runs of 4 benchmarks for the latter approach :
+benchstat of 10 runs of 4 benchmarks for the latter approach:
 ```
 name          time/op
 Insert-4      11.4µs ± 2%
@@ -56,7 +56,7 @@ InsertAndDeleteWithSmallTree-4  3.40µs ± 1%  3.41µs ± 0%     ~     (p=0.413 
 InsertAndGetWithSmallTree-4     6.06µs ±10%  5.65µs ± 1%   -6.75%  (p=0.008 n=5+5)
 ```
 
-## B-Tree Degree Benchmark
+## B-tree Degree Benchmark
 The following report is produced by running benchmarks for each degree five times:
 
 ```
@@ -73,9 +73,9 @@ The following diagram puts the above report into a chart. `Average` means the av
 
 ## Comparison with LLRB based
 
-For all the reports in this section, the first column is for LLRB  based interval tree. The second column is B-Tree based interval tree.
+For all the reports in this section, the first column is for LLRB  based interval tree. The second column is B-tree based interval tree.
 
-The following report is produced by running benchmarks for LLRB based interval tree and B-Tree based interval tree each ten times:
+The following report is produced by running benchmarks for LLRB based interval tree and B-tree based interval tree each ten times:
 
 ```
 name                            old time/op  new time/op  delta
@@ -93,7 +93,7 @@ InsertAndDeleteWithSmallTree-4  2.42µs ± 6%  3.28µs ±11%  +35.08%   (p=0.000
 InsertAndGetWithSmallTree-4     5.05µs ± 2%  5.12µs ±11%     ~      (p=0.360 n=8+10)
 ```
 
-The conclusion is that LLRB based interval tree is faster than B-Tree based interval tree for small trees. But for large trees, B-Tree based interval tree is faster than LLRB based interval tree, especially for Delete method. 
+The conclusion is that LLRB based interval tree is faster than B-tree based interval tree for small trees. But for large trees, B-tree based interval tree is faster than LLRB based interval tree, especially for Delete method. 
 
 The following reports are produced with the use of random byte slice with a random length. Report for random byte slice with a length between 1 and 16:
 ```
@@ -159,4 +159,4 @@ RandomDelete-4      6.86µs ± 4%  3.43µs ± 5%  -50.03%  (p=0.000 n=10+10)
 RandomGet-4         1.82ms ± 3%  0.98ms ± 3%  -46.35%  (p=0.000 n=10+10)
 ```
 
-All the reports for random byte slice also indicate that B-Tree based interval tree is faster than LLRB based interval tree.
+All the reports for random byte slice also indicate that B-tree based interval tree is faster than LLRB based interval tree.
