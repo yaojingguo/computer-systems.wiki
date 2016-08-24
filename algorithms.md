@@ -56,7 +56,7 @@ InsertAndDeleteWithSmallTree-4  3.40µs ± 1%  3.41µs ± 0%     ~     (p=0.413 
 InsertAndGetWithSmallTree-4     6.06µs ±10%  5.65µs ± 1%   -6.75%  (p=0.008 n=5+5)
 ```
 
-## B-tree Degree Benchmark
+## B-Tree Degree Benchmark
 The following report is produced by running benchmarks for each degree five times:
 
 ```
