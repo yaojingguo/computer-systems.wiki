@@ -57,7 +57,7 @@ InsertAndGetWithSmallTree-4     6.06µs ±10%  5.65µs ± 1%   -6.75%  (p=0.008 
 ```
 
 ## B-Tree Degree Benchmark
-The following report is produced by running benchmarks for each degree fives:
+The following report is produced by running benchmarks for each degree five times:
 
 ```
 name \ time/op  degree_2     degree_4     degree_8     degree_16    degree_32    degree_64    degree_128   degree_256
@@ -72,6 +72,8 @@ The following diagram puts the above report into a chart. `Average` means the av
 ![degree](https://github.com/yaojingguo/computer-systems/blob/master/images/degree.png)
 
 ## Comparison with LLRB based
+
+The following report is produced by running benchmarks for LLRB based interval tree and B-Tree based interval tree each ten times:
 
 ```
 name                            old time/op  new time/op  delta
@@ -88,3 +90,5 @@ FastInsertWithSmallTree-4       1.70µs ± 8%  2.04µs ±10%  +20.25%  (p=0.000 
 InsertAndDeleteWithSmallTree-4  2.42µs ± 6%  3.28µs ±11%  +35.08%   (p=0.000 n=9+10)
 InsertAndGetWithSmallTree-4     5.05µs ± 2%  5.12µs ±11%     ~      (p=0.360 n=8+10)
 ```
+
+The conclusion is that LLRB based interval tree is faster than B-Tree based interval tree for small trees. But for large trees, B-Tree based interval tree is faster than LLRB based interval tree, especially for Delete method.
