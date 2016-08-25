@@ -160,3 +160,7 @@ RandomGet-4         1.82ms ± 3%  0.98ms ± 3%  -46.35%  (p=0.000 n=10+10)
 ```
 
 All the reports for random byte slice also indicate that B-tree based interval tree is faster than LLRB based interval tree.
+
+## Possible Optimizations
+1. Use Trie for the first byte of byte slices.
+1. Determine the common prefix length for node range start and end. Then `sort.Search` can do byte slice comparison starting from the length.
