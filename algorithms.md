@@ -1,36 +1,26 @@
 ## Augmentation Approaches
-I have tried two approaches to augment a B-tree. One is [issue-6465-opt branch](https://github.com/yaojingguo/cockroach/issue-6465-opt). The other is is https://github.com/yaojingguo/cockroach/tree/augmented-bst. The difference between these two approaches is that the latter uses a rightmost interval end array to guide the binary search over `node.interfaces`. The maintenance of this array makes `Insert` and `Delete` methods slow. Its use also complicates the traversal of the interval tree. As a result, event the traversal is slower. If `rightmosts` are updated incrementally instead of rebuilt every time, `Insert` and `Delete` method might run faster. But I can't figure out how to speed up the traversal. So I think that the latter is not a viable approach
+I have tried two approaches to augment a B-tree. One is [issue-6465-opt branch](https://github.com/yaojingguo/cockroach/issue-6465-opt). The other is [rightmosts-guided-bst branch](https://github.com/yaojingguo/cockroach/tree/augmented-bst). The difference between these two approaches is that the latter uses a rightmost interval end array to guide the binary search over `node.interfaces`. The maintenance of this array makes `Insert` and `Delete` methods slow. Its use also complicates the traversal of the interval tree. As a result, even the traversal is slower. If `rightmosts` are updated incrementally instead of being rebuilt every time, `Insert` and `Delete` methods might run faster. But I can't figure out how to speed up the traversal. So I think that the latter is not a viable approach.
 
 
-benchstat of 10 runs of 4 benchmarks for the latter approach:
+The following is produced by running benchmarks for `rightmosts-guided-bst` branch and `issue-6465-opt` branch each five times.The first column is for `rightmosts-guided-bst` branch. The second column is for `issue-6465-opt` branch.
 ```
-name          time/op
-Insert-4      11.4µs ± 2%
-FastInsert-4   982ns ± 3%
-Delete-4      11.5µs ± 1%
-Get-4         6.34µs ± 1%
-```
-
-one run of all the benchmarks for the latter approach:
-
-```
-name                            time/op
-Insert-4                        11.7µs ± 0%
-FastInsert-4                     957ns ± 0%
-Delete-4                        11.7µs ± 0%
-Get-4                           6.41µs ± 0%
-RandomInsert-4                  11.4µs ± 0%
-RandomFastInsert-4              3.91µs ± 0%
-RandomDelete-4                  16.9µs ± 0%
-RandomGet-4                     1.95ms ± 0%
-GetFrom1k-4                     5.60µs ± 0%
-GetFrom10k-4                    7.49µs ± 0%
-GetFrom100k-4                   6.37µs ± 0%
-GetFrom1000k-4                  6.75µs ± 0%
-InsertWithSmallTree-4           3.56µs ± 0%
-FastInsertWithSmallTree-4       3.20µs ± 0%
-InsertAndDeleteWithSmallTree-4  4.64µs ± 0%
-InsertAndGetWithSmallTree-4     7.89µs ± 0%
+name                            old time/op  new time/op   delta
+Insert-4                         949ns ± 0%  11337ns ± 0%  +1094.60%  (p=0.016 n=5+4)
+FastInsert-4                     890ns ± 1%    966ns ± 0%     +8.51%  (p=0.016 n=5+4)
+Delete-4                        1.10µs ± 1%  11.69µs ± 1%   +966.51%  (p=0.008 n=5+5)
+Get-4                           3.68µs ± 1%   6.36µs ± 2%    +72.84%  (p=0.008 n=5+5)
+RandomInsert-4                  3.05µs ± 2%   9.87µs ± 2%   +224.09%  (p=0.008 n=5+5)
+RandomFastInsert-4              2.93µs ± 2%   3.01µs ± 2%     +2.65%  (p=0.032 n=5+5)
+RandomDelete-4                  3.28µs ± 1%  13.56µs ± 2%   +313.00%  (p=0.008 n=5+5)
+RandomGet-4                      945µs ± 4%   1791µs ± 1%    +89.53%  (p=0.008 n=5+5)
+GetFrom1k-4                     3.78µs ± 5%   5.48µs ± 2%    +45.11%  (p=0.008 n=5+5)
+GetFrom10k-4                    4.80µs ± 1%   7.18µs ± 0%    +49.67%  (p=0.008 n=5+5)
+GetFrom100k-4                   3.70µs ± 1%   6.19µs ± 0%    +67.39%  (p=0.016 n=5+4)
+GetFrom1000k-4                  3.96µs ± 1%   6.74µs ± 1%    +70.05%  (p=0.008 n=5+5)
+InsertWithSmallTree-4           2.28µs ± 2%   3.44µs ± 1%    +50.90%  (p=0.008 n=5+5)
+FastInsertWithSmallTree-4       2.27µs ± 1%   2.99µs ± 1%    +31.62%  (p=0.008 n=5+5)
+InsertAndDeleteWithSmallTree-4  3.42µs ± 1%   4.56µs ± 1%    +33.48%  (p=0.008 n=5+5)
+InsertAndGetWithSmallTree-4     5.59µs ± 2%   7.51µs ± 1%    +34.34%  (p=0.008 n=5+5)
 ```
 
 ## Optimization 
