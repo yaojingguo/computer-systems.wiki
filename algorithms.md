@@ -24,7 +24,7 @@ InsertAndGetWithSmallTree-4     5.59µs ± 2%   7.51µs ± 1%    +34.34%  (p=0.0
 The maintenance of this array makes `Insert` and `Delete` methods slow. Its use also complicates the traversal of the interval tree. As a result, even the traversal is slower. If `rightmosts` are updated incrementally instead of being rebuilt every time, `Insert` and `Delete` methods might run faster. But I can't figure out how to speed up the traversal. So I think that the latter is not a viable approach.
 
 ## Optimization 
-A basic implementation of the former approach [issue-6465 branch](https://github.com/yaojingguo/cockroach/issue-6465) has a slower `Get` method compared to LLRB based interval tree. Profiling shows that the function call of `ToLeft` slows it down. The removal of `ToLeft` function call results `issue-6465-opt` branch. Here is the result reported by benchstat. First column is for `issue-6465` branch. The second column is for `issue-6465-opt` branch:
+A basic implementation of the former approach [issue-6465 branch](https://github.com/yaojingguo/cockroach/issue-6465) has a slower `Get` method compared to LLRB based interval tree. Profiling shows that the function call of `ToLeft` slows it down. The removal of `ToLeft` function call results `issue-6465-opt` branch. Here is the result reported by benchstat. The first column is for `issue-6465` branch. The second column is for `issue-6465-opt` branch:
 
 ```
 name                            old time/op  new time/op  delta
@@ -47,7 +47,7 @@ InsertAndGetWithSmallTree-4     6.06µs ±10%  5.65µs ± 1%   -6.75%  (p=0.008 
 ```
 
 ## B-Tree Degree Benchmark
-The following report is produced by running benchmarks for each degree five times:
+The following report is produced by benchmarking B-tree degrees:
 
 ```
 name \ time/op  degree_2     degree_4     degree_8     degree_16    degree_32    degree_64    degree_128   degree_256
@@ -57,13 +57,13 @@ Delete-4        2.43µs ± 2%  1.56µs ± 2%  1.27µs ± 0%  1.18µs ± 0%  1.11
 Get-4           4.66µs ± 3%  3.58µs ± 4%  3.39µs ± 1%  3.40µs ± 2%  3.66µs ± 1%  5.15µs ± 1%  5.87µs ± 0%  10.08µs ± 0%
 ```
 
-The following diagram puts the above report into a chart. `Average` means the average of the above four methods. When degree is 32, `Average` is minimum. If we can assume that these four methods are used uniformly, degree 32 is a reasonable choice.
+The following diagram puts the above report into a chart. `Average` means the average of the above four methods. When degree is 32, `Average` is minimum. If we assume that these four methods are used uniformly, degree 32 is a reasonable choice.
 
 ![degree](https://github.com/yaojingguo/computer-systems/blob/master/images/degree.png)
 
-## Comparison with LLRB based
+## Comparison with LLRB based Interval Tree
 
-For all the reports in this section, the first column is for LLRB  based interval tree. The second column is B-tree based interval tree.
+For all the reports in this section, the first column is for LLRB based interval tree. The second column is B-tree based interval tree.
 
 The following report is produced by running benchmarks for LLRB based interval tree and B-tree based interval tree each ten times:
 
@@ -83,9 +83,10 @@ InsertAndDeleteWithSmallTree-4  2.42µs ± 6%  3.28µs ±11%  +35.08%   (p=0.000
 InsertAndGetWithSmallTree-4     5.05µs ± 2%  5.12µs ±11%     ~      (p=0.360 n=8+10)
 ```
 
-The conclusion is that LLRB based interval tree is faster than B-tree based interval tree for small trees. But for large trees, B-tree based interval tree is faster than LLRB based interval tree, especially for Delete method. 
+The conclusion is that LLRB based interval tree is faster than B-tree based interval tree for small trees. But for large trees, B-tree based interval tree is faster, especially for `Delete` method. 
 
-The following reports are produced with the use of random byte slice with a random length. Report for random byte slice with a length between 1 and 16:
+The following reports are produced with the use of random byte slices with a random length. Report for random byte slice with a length between 1 and 16:
+
 ```
 name                old time/op  new time/op  delta
 RandomInsert-4      4.10µs ± 4%  2.52µs ± 3%  -38.48%  (p=0.000 n=10+10)
