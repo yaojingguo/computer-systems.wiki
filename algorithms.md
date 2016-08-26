@@ -1,8 +1,6 @@
 ## Augmentation Approaches
-I have tried two approaches to augment a B-tree. One is [issue-6465-opt branch](https://github.com/yaojingguo/cockroach/issue-6465-opt). The other is [rightmosts-guided-bst branch](https://github.com/yaojingguo/cockroach/tree/augmented-bst). The difference between these two approaches is that the latter uses a rightmost interval end array to guide the binary search over `node.interfaces`. The maintenance of this array makes `Insert` and `Delete` methods slow. Its use also complicates the traversal of the interval tree. As a result, even the traversal is slower. If `rightmosts` are updated incrementally instead of being rebuilt every time, `Insert` and `Delete` methods might run faster. But I can't figure out how to speed up the traversal. So I think that the latter is not a viable approach.
+I have tried two approaches to augment a B-tree. One is [issue-6465-opt branch](https://github.com/yaojingguo/cockroach/issue-6465-opt). The other is [rightmosts-guided-bst branch](https://github.com/yaojingguo/cockroach/tree/augmented-bst). The difference between these two approaches is that the latter uses a rightmost interval end array to guide the binary search over `node.interfaces`. The following is produced by running benchmarks for `rightmosts-guided-bst` branch and `issue-6465-opt` branch each five times.The first column is for `rightmosts-guided-bst` branch. The second column is for `issue-6465-opt` branch.
 
-
-The following is produced by running benchmarks for `rightmosts-guided-bst` branch and `issue-6465-opt` branch each five times.The first column is for `rightmosts-guided-bst` branch. The second column is for `issue-6465-opt` branch.
 ```
 name                            old time/op  new time/op   delta
 Insert-4                         949ns ± 0%  11337ns ± 0%  +1094.60%  (p=0.016 n=5+4)
@@ -22,6 +20,8 @@ FastInsertWithSmallTree-4       2.27µs ± 1%   2.99µs ± 1%    +31.62%  (p=0.0
 InsertAndDeleteWithSmallTree-4  3.42µs ± 1%   4.56µs ± 1%    +33.48%  (p=0.008 n=5+5)
 InsertAndGetWithSmallTree-4     5.59µs ± 2%   7.51µs ± 1%    +34.34%  (p=0.008 n=5+5)
 ```
+
+The maintenance of this array makes `Insert` and `Delete` methods slow. Its use also complicates the traversal of the interval tree. As a result, even the traversal is slower. If `rightmosts` are updated incrementally instead of being rebuilt every time, `Insert` and `Delete` methods might run faster. But I can't figure out how to speed up the traversal. So I think that the latter is not a viable approach.
 
 ## Optimization 
 A basic implementation of the former approach [issue-6465 branch](https://github.com/yaojingguo/cockroach/issue-6465) has a slow compare to LLRB based interval tree. Profiling shows that the function call of `ToLeft` slow it down. The removal of `ToLeft` function call results issue-6465-opt branch. Here is the result reported by benchstat. First column is for issue-6465 branch. The second column is for issue-6465 branch-opt branch:
