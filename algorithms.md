@@ -150,7 +150,7 @@ RandomDelete-4      6.86µs ± 4%  3.43µs ± 5%  -50.03%  (p=0.000 n=10+10)
 RandomGet-4         1.82ms ± 3%  0.98ms ± 3%  -46.35%  (p=0.000 n=10+10)
 ```
 
-All the reports for random byte slice also indicate that B-tree based interval tree is faster than LLRB based interval tree.
+All the reports for random byte slices also indicate that B-tree based interval tree is faster than LLRB based interval tree.
 
 ## Possible Optimizations
 1. Do a `256` way or `256^2` branching based on the first byte or the first two bytes.
