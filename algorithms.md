@@ -67,8 +67,6 @@ The following diagram puts the above report into a chart. `Average` means the av
 
 For all the reports in this section, the first column is for LLRB based interval tree. The second column is B-tree based interval tree.
 
-The following report is produced by running benchmarks for LLRB based interval tree and B-tree based interval tree each ten times:
-
 ```
 name                            old time/op  new time/op  delta
 Insert-4                        1.41µs ± 2%  1.00µs ± 6%  -28.99%   (p=0.000 n=8+10)
