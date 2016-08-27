@@ -23,7 +23,7 @@ InsertAndDeleteWithSmallTree-4  3.42µs ± 1%   4.56µs ± 1%    +33.48%  (p=0.0
 InsertAndGetWithSmallTree-4     5.59µs ± 2%   7.51µs ± 1%    +34.34%  (p=0.008 n=5+5)
 ```
 
-The maintenance of this array makes `Insert` and `Delete` methods slow. Its use also complicates the traversal of the interval tree. As a result, even the traversal is slower. If `rightmosts` are updated incrementally instead of being rebuilt every time, `Insert` and `Delete` methods might run faster. But I can't figure out how to speed up the traversal. So I think that the latter is not a viable approach.
+The maintenance of the rightmost interval end array makes `Insert` and `Delete` methods slow. Its use also complicates the traversal of the interval tree. As a result, even the traversal is slower. If `rightmosts` are updated incrementally instead of being rebuilt every time, `Insert` and `Delete` methods might run faster. But I can't figure out how to speed up the traversal. So I think that the latter is not a viable approach.
 
 ## Optimization 
 A basic implementation of the former approach [issue-6465 branch](https://github.com/yaojingguo/cockroach/issue-6465) has a slower `Get` method compared to LLRB based interval tree. Profiling shows that the function call of `ToLeft` slows it down. The removal of `ToLeft` function call results `issue-6465-opt` branch. Here is the result reported by benchstat. The first column is for `issue-6465` branch. The second column is for `issue-6465-opt` branch:
