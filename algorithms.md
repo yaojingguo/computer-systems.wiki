@@ -1,7 +1,7 @@
 All the benchmarking is done on a Thinkpad 440s laptop with a dual-core 2.10GHz Intel Core i7-4600U processor and 8 GB DDR3 memory. The laptop is running Ubuntu 14.04.
 
 ## Augmentation Approaches
-I have tried two approaches to augment a B-tree. One is [issue-6465-opt branch](https://github.com/yaojingguo/cockroach/issue-6465-opt). The other is [rightmosts-guided-bst branch](https://github.com/yaojingguo/cockroach/tree/augmented-bst). The difference between these two approaches is that the latter uses a rightmost interval end array to guide the binary search over `node.interfaces`. In the following benchstat report, the first column is for `rightmosts-guided-bst` branch. The second column is for `issue-6465-opt` branch. 
+I have tried two approaches to augment a B-tree. One is [issue-6465-opt branch](https://github.com/yaojingguo/cockroach/tree/issue-6465-opt). The other is [rightmosts-guided-bst branch](https://github.com/yaojingguo/cockroach/tree/rightmosts-guided-bst). The difference between these two approaches is that the latter uses a rightmost interval end array to guide the binary search over `node.interfaces`. In the following benchstat report, the first column is for `rightmosts-guided-bst` branch. The second column is for `issue-6465-opt` branch. 
 
 ```
 name                            old time/op  new time/op   delta
