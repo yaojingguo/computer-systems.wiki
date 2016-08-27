@@ -1,7 +1,7 @@
 All the benchmarking is done on a Thinkpad 440s laptop with a dual-core 2.10GHz Intel Core i7-4600U processor and 8 GB DDR3 memory. The laptop is running Ubuntu 14.04.
 
 ## Augmentation Approaches
-I have tried two approaches to augment a B-tree. One is [issue-6465-opt branch](https://github.com/yaojingguo/cockroach/tree/issue-6465-opt). The other is [rightmosts-guided-bst branch](https://github.com/yaojingguo/cockroach/tree/rightmosts-guided-bst). The difference between these two approaches is that the latter uses a rightmost interval end array to guide the binary search over `node.interfaces`. In the following benchstat report, the first column is for `rightmosts-guided-bst` branch. The second column is for `issue-6465-opt` branch. 
+I have tried two approaches to augment a B-tree. One is [issue-6465-opt branch](https://github.com/yaojingguo/cockroach/tree/issue-6465-opt). The other is [rightmosts-guided-bst branch](https://github.com/yaojingguo/cockroach/tree/rightmosts-guided-bst). The difference between these two approaches is that the latter uses a rightmost interval end array to guide the binary search over `node.interfaces`. In the following benchstat report, the first column is for `issue-6465-opt` branch. The second column is for `rightmosts-guided-bst` branch. 
 
 ```
 name                            old time/op  new time/op   delta
@@ -26,7 +26,7 @@ InsertAndGetWithSmallTree-4     5.59µs ± 2%   7.51µs ± 1%    +34.34%  (p=0.0
 The maintenance of the rightmost interval end array makes `Insert` and `Delete` methods slow. Its use also complicates the traversal of the interval tree. As a result, even the traversal is slower. If the array is updated incrementally instead of being rebuilt every time, `Insert` and `Delete` methods might run faster. But I can't figure out how to speed up the traversal. So I think that the latter is not a viable approach.
 
 ## Optimization 
-[issue-6465 branch](https://github.com/yaojingguo/cockroach/tree/issue-6465) is a basic implementation of the former approach. It has a slower `Get` method compared to LLRB based interval tree. Profiling shows that the function call of `ToLeft` slows it down. The removal of `ToLeft` function call results `issue-6465-opt` branch. Here is the result reported by benchstat. The first column is for `issue-6465` branch. The second column is for `issue-6465-opt` branch:
+[issue-6465 branch](https://github.com/yaojingguo/cockroach/tree/issue-6465) is a basic implementation of the former approach. It has a slower `Get` method compared to LLRB based interval tree. Profiling shows that the function call of `ToLeft` slows it down. The removal of `ToLeft` function call results `issue-6465-opt` branch. Here is the benchstat report. The first column is for `issue-6465` branch. The second column is for `issue-6465-opt` branch:
 
 ```
 name                            old time/op  new time/op  delta
