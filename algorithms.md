@@ -154,6 +154,6 @@ All the reports for random byte slice also indicate that B-tree based interval t
 
 ## Possible Optimizations
 1. Do a `256` way or `256^2` branching based on the first byte or the first two bytes.
-1. Determine `common prefix length` for node range start and end. Then `sort.Search` only need to do byte slice comparison starting from the `common prefix length`.
+1. Determine `common prefix length` for node range start and end. Then `sort.Search` only needs to do byte slice comparison starting from the `common prefix length`.
 
 @petermattis, please give your comments. If you think that `issue-6465-opt branch` is the right way to go. I will go proceed to dig into these optimizations.
