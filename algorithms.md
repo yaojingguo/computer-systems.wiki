@@ -337,3 +337,69 @@ RandomFastInsert10K-4                       10.0k ± 0%      0.7k ± 3%   -92.99
 RandomDelete10K-4                           10.0k ± 0%      0.7k ± 3%   -92.80%        (p=0.000 n=10+10)
 RandomGet10K-4                               177k ± 0%      177k ± 0%      ~           (p=0.393 n=10+10)
 ```
+
+## 00
+
+llrb vs no_free_list:
+```
+name                               old time/op    new time/op    delta
+Insert100_Cockroach-4                1.90ms ±11%    1.87ms ± 3%    ~            (p=0.515 n=10+8)
+Insert1000_Cockroach-4               10.8ms ± 4%    11.0ms ± 7%    ~            (p=0.278 n=9+10)
+Update100_Cockroach-4                4.59ms ±13%    4.72ms ± 4%    ~            (p=0.182 n=10+9)
+Update1000_Cockroach-4               29.8ms ± 7%    29.5ms ±14%    ~            (p=0.497 n=10+9)
+Upsert100_Cockroach-4                6.17ms ±13%    6.05ms ± 5%    ~            (p=1.000 n=10+8)
+Upsert1000_Cockroach-4               43.5ms ± 6%    43.2ms ± 3%    ~             (p=0.863 n=9+9)
+Delete100_Cockroach-4                1.71ms ± 3%    1.75ms ± 5%    ~             (p=0.114 n=8+9)
+Delete1000_Cockroach-4               13.0ms ± 7%    13.3ms ± 6%    ~            (p=0.211 n=10+9)
+Scan100_Cockroach-4                   362µs ± 8%     365µs ± 6%    ~            (p=0.549 n=9+10)
+Scan1000_Cockroach-4                 2.09ms ± 3%    2.14ms ± 3%  +2.36%          (p=0.019 n=9+9)
+Scan10000_Cockroach-4                20.0ms ± 4%    20.7ms ± 6%  +3.25%          (p=0.011 n=9+9)
+Scan1000Limit100_Cockroach-4          367µs ± 3%     375µs ± 4%  +2.22%        (p=0.043 n=10+10)
+InterleavedSelect1000_Cockroach-4    79.2ms ± 2%    78.8ms ± 2%    ~             (p=0.546 n=9+9)
+TrackChoices100_Cockroach-4          58.4µs ± 3%    57.9µs ± 5%    ~             (p=0.340 n=9+9)
+TrackChoices1000_Cockroach-4         45.5µs ± 8%    44.9µs ± 8%    ~           (p=0.631 n=10+10)
+InsertDistinct100_Cockroach-4        2.40ms ± 5%    2.23ms ± 3%  -7.01%          (p=0.000 n=8+9)
+WideTable100_Cockroach-4             13.6ms ±10%    13.4ms ± 7%    ~           (p=0.579 n=10+10)
+WideTable1000_Cockroach-4             103ms ± 6%     105ms ± 8%    ~            (p=0.095 n=9+10)
+
+name                               old alloc/op   new alloc/op   delta
+Insert100_Cockroach-4                 541kB ± 0%     544kB ± 0%  +0.59%        (p=0.000 n=10+10)
+Insert1000_Cockroach-4               4.71MB ± 0%    4.76MB ± 1%  +1.13%         (p=0.000 n=9+10)
+Update100_Cockroach-4                 870kB ± 0%     874kB ± 0%  +0.49%         (p=0.000 n=8+10)
+Update1000_Cockroach-4               7.20MB ± 0%    7.25MB ± 0%  +0.63%         (p=0.000 n=8+10)
+Upsert100_Cockroach-4                 993kB ± 0%     987kB ± 0%  -0.55%         (p=0.000 n=10+9)
+Upsert1000_Cockroach-4               8.45MB ± 0%    8.40MB ± 0%  -0.59%        (p=0.000 n=10+10)
+Delete100_Cockroach-4                 166kB ± 0%     166kB ± 0%    ~           (p=0.724 n=10+10)
+Delete1000_Cockroach-4               1.16MB ± 0%    1.16MB ± 0%    ~            (p=0.156 n=9+10)
+Scan100_Cockroach-4                  53.7kB ± 0%    53.6kB ± 0%  -0.12%          (p=0.000 n=8+8)
+Scan1000_Cockroach-4                  321kB ± 0%     321kB ± 0%  -0.02%        (p=0.000 n=10+10)
+Scan10000_Cockroach-4                5.53MB ± 0%    5.53MB ± 0%    ~           (p=0.183 n=10+10)
+Scan1000Limit100_Cockroach-4         54.2kB ± 0%    54.1kB ± 0%  -0.12%        (p=0.000 n=10+10)
+InterleavedSelect1000_Cockroach-4     791kB ± 0%     791kB ± 0%  -0.01%         (p=0.013 n=9+10)
+TrackChoices100_Cockroach-4          19.6kB ± 0%    19.6kB ± 0%  +0.40%         (p=0.000 n=8+10)
+TrackChoices1000_Cockroach-4         20.9kB ± 0%    21.0kB ± 0%  +0.44%        (p=0.000 n=10+10)
+InsertDistinct100_Cockroach-4         443kB ± 1%     440kB ± 0%  -0.65%          (p=0.000 n=9+9)
+WideTable100_Cockroach-4             2.65MB ± 0%    2.65MB ± 0%  +0.19%          (p=0.000 n=9+8)
+WideTable1000_Cockroach-4            23.9MB ± 0%    23.9MB ± 0%  +0.19%         (p=0.000 n=9+10)
+
+name                               old allocs/op  new allocs/op  delta
+Insert100_Cockroach-4                 3.00k ± 0%     3.00k ± 0%  -0.03%          (p=0.000 n=8+7)
+Insert1000_Cockroach-4                26.6k ± 0%     26.6k ± 0%    ~            (p=0.344 n=9+10)
+Update100_Cockroach-4                 4.68k ± 0%     4.65k ± 0%  -0.68%         (p=0.000 n=7+10)
+Update1000_Cockroach-4                38.0k ± 0%     37.8k ± 0%  -0.47%         (p=0.000 n=8+10)
+Upsert100_Cockroach-4                 7.30k ± 0%     7.11k ± 0%  -2.59%        (p=0.000 n=10+10)
+Upsert1000_Cockroach-4                59.4k ± 0%     57.6k ± 0%  -3.09%          (p=0.000 n=8+9)
+Delete100_Cockroach-4                 1.77k ± 0%     1.77k ± 0%  -0.11%          (p=0.008 n=6+7)
+Delete1000_Cockroach-4                12.7k ± 0%     12.7k ± 0%  -0.02%        (p=0.003 n=10+10)
+Scan100_Cockroach-4                     467 ± 0%       466 ± 0%  -0.21%          (p=0.000 n=9+9)
+Scan1000_Cockroach-4                  2.35k ± 0%     2.35k ± 0%  -0.04%        (p=0.000 n=10+10)
+Scan10000_Cockroach-4                 21.1k ± 0%     21.1k ± 0%  -0.01%        (p=0.001 n=10+10)
+Scan1000Limit100_Cockroach-4            475 ± 0%       474 ± 0%  -0.21%        (p=0.000 n=10+10)
+InterleavedSelect1000_Cockroach-4     3.05k ± 0%     3.05k ± 0%  -0.06%        (p=0.000 n=10+10)
+TrackChoices100_Cockroach-4            98.0 ± 0%      98.0 ± 0%    ~     (all samples are equal)
+TrackChoices1000_Cockroach-4           94.0 ± 0%      94.0 ± 0%    ~     (all samples are equal)
+InsertDistinct100_Cockroach-4         3.94k ± 1%     3.88k ± 0%  -1.58%          (p=0.000 n=9+9)
+WideTable100_Cockroach-4              25.9k ± 0%     25.8k ± 0%  -0.38%        (p=0.000 n=10+10)
+WideTable1000_Cockroach-4              242k ± 0%      241k ± 0%  -0.41%         (p=0.000 n=9+10)
+
+```
