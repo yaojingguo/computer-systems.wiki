@@ -2,9 +2,7 @@ This implementation does not use a Tree interface which implemented by LLRB base
 
 In all the following report, the first column is for the LLRB implementation in `issue-6465-opt` branch. The second column is for the B-tree implementation in `issue-6465-opt` branch. 
 
-`NewTree` for B-tree is more expensive than for LLB since B-tree has an additional field `Degree`. For tree size is 4, LLRB is better than B-tree in terms of `time/op`. 
-
-For all bigger tree sizes, B-tree is better than LLRB.
+`NewTree` for B-tree is more expensive than for LLB since B-tree has an additional field `Degree`. For tree size is 4, there is not a clear winner. But for all bigger tree sizes, B-tree is better than LLRB.
 
 ```
 name                                     old time/op    new time/op    delta
