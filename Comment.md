@@ -2,7 +2,6 @@ This implementation does not use a Tree interface which implemented by LLRB base
 
 In all the following report, the first column is for the LLRB implementation in `issue-6465-opt` branch. The second column is for the B-tree implementation in `issue-6465-opt` branch. When `btree` tag is used, B-tree implementation will be used.
 
-
 ## Micro Benchmarks
 The benchmarks are defined in https://github.com/yaojingguo/benchmark-interval-tree. The following reports are produced by running `benchstat` on the result of executing `b.sh` with some irrelevant reports removed. 
 
@@ -182,7 +181,7 @@ RandomDelete1M-4                            1.00M ± 0%     0.07M ± 0%   -92.99
 ```
 
 ## `-bench 00_C`
- For these tests, 
+The report shows that B-tree is slightly better than LLRB. This report is consistent with micro benchmarks because these tests use small tree sizes. For example, the max tree used by Insert100_Cockroach is about 50.
 
 ```
 name                               old time/op    new time/op    delta
