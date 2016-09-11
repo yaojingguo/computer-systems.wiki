@@ -1,6 +1,6 @@
 This implementation does not use a Tree interface which implemented by LLRB based interval tree and B-Tree based interval tree because such an indirection will cause more memory allocations. Instead, it choose LLRB implementation or B-tree implementation based on tags given at build time. The only difference between the old LLRB implementation and the new LLRB implementation is that `Overlapper` is struct instead of a function in the new LLRB implementation.
 
-In all the following report, the first column is for the LLRB implementation in `issue-6465-opt` branch. The second column is for the B-tree implementation in `issue-6465-opt` branch. 
+In all the following report, the first column is for the LLRB implementation in `issue-6465-opt` branch. The second column is for the B-tree implementation in `issue-6465-opt` branch. When `btree` tag is used, B-tree implementation will be used.
 
 
 ## Micro Benchmarks
@@ -181,7 +181,7 @@ RandomFastInsert1M-4                        1.00M ± 0%     0.07M ± 0%   -93.04
 RandomDelete1M-4                            1.00M ± 0%     0.07M ± 0%   -92.99%        (p=0.000 n=10+10)
 ```
 
-`go test -run - -bench 00_C ./sql`
+## `go test -run - -bench 00_C ./sql`
 ```
 name                               old time/op    new time/op    delta
 Insert100_Cockroach-4                2.64ms ±33%    2.65ms ±23%     ~           (p=0.739 n=10+10)
