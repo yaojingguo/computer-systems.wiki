@@ -4,7 +4,7 @@ In all the following report, the first column is for the LLRB implementation in 
 
 
 ## Micro Benchmarks
-The benchmarks are defined in https://github.com/yaojingguo/benchmark-interval-tree.
+The benchmarks are defined in https://github.com/yaojingguo/benchmark-interval-tree. The following reports are produced by running `benchstat` on the result of executing `b.sh` with some irrelevant reports removed. 
 
 The report shows that there is no clear winner for tree size 4. But for all bigger tree sizes, B-tree is better than LLRB. `NewTree` for B-tree is more expensive than for LLB since B-tree has an additional field `Degree`. 
 
