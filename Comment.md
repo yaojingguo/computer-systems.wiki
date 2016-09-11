@@ -181,7 +181,9 @@ RandomFastInsert1M-4                        1.00M ± 0%     0.07M ± 0%   -93.04
 RandomDelete1M-4                            1.00M ± 0%     0.07M ± 0%   -92.99%        (p=0.000 n=10+10)
 ```
 
-## `go test -run - -bench 00_C ./sql`
+## `-bench 00_C`
+ For these tests, 
+
 ```
 name                               old time/op    new time/op    delta
 Insert100_Cockroach-4                2.64ms ±33%    2.65ms ±23%     ~           (p=0.739 n=10+10)
