@@ -7,14 +7,6 @@ In all the following report, the first column is for the LLRB implementation in 
 ```
 name                                     old time/op    new time/op    delta
 NewTree-4                                  89.5ns ± 6%   285.2ns ± 1%  +218.61%         (p=0.000 n=10+9)
-Insert-4                                   2.96µs ±14%    2.58µs ± 6%   -12.91%         (p=0.000 n=10+9)
-FastInsert-4                               2.67µs ± 6%    2.56µs ± 5%    -4.09%          (p=0.015 n=8+8)
-Delete-4                                   5.29µs ± 6%    5.37µs ± 6%      ~           (p=0.393 n=10+10)
-Get-4                                      13.2µs ±11%     8.3µs ± 5%   -36.99%        (p=0.000 n=10+10)
-RandomInsert-4                             3.27µs ±12%    2.73µs ± 3%   -16.74%        (p=0.000 n=10+10)
-RandomFastInsert-4                         2.96µs ±16%    2.62µs ± 5%   -11.34%        (p=0.003 n=10+10)
-RandomDelete-4                             5.82µs ±10%    5.56µs ± 7%    -4.40%        (p=0.035 n=10+10)
-RandomGet-4                                11.6µs ±11%     7.7µs ± 8%   -33.73%         (p=0.000 n=10+9)
 InsertWithRangeGroupTestIntervals-4        2.14µs ± 7%    2.08µs ±12%      ~           (p=0.123 n=10+10)
 FastInsertWithRangeGroupTestIntervals-4    1.99µs ± 9%    2.07µs ±10%      ~           (p=0.105 n=10+10)
 DeleteWithRangeGroupTestIntervals-4        3.38µs ± 8%    4.12µs ± 8%   +21.98%        (p=0.000 n=10+10)
@@ -76,14 +68,6 @@ RandomDelete1M-4                            27.4s ± 8%     16.7s ±18%   -39.09
 
 name                                     old alloc/op   new alloc/op   delta
 NewTree-4                                  0.00B ±NaN%    0.00B ±NaN%      ~     (all samples are equal)
-Insert-4                                     768B ± 0%      400B ± 0%   -47.92%        (p=0.000 n=10+10)
-FastInsert-4                                 768B ± 0%      400B ± 0%   -47.92%        (p=0.000 n=10+10)
-Delete-4                                     768B ± 0%      400B ± 0%   -47.92%        (p=0.000 n=10+10)
-Get-4                                      1.92kB ± 0%    1.92kB ± 0%      ~     (all samples are equal)
-RandomInsert-4                               768B ± 0%      400B ± 0%   -47.92%        (p=0.000 n=10+10)
-RandomFastInsert-4                           768B ± 0%      400B ± 0%   -47.92%        (p=0.000 n=10+10)
-RandomDelete-4                               768B ± 0%      400B ± 0%   -47.92%        (p=0.000 n=10+10)
-RandomGet-4                                1.68kB ±16%    1.60kB ± 6%      ~            (p=0.582 n=10+9)
 InsertWithRangeGroupTestIntervals-4          576B ± 0%      400B ± 0%   -30.56%        (p=0.000 n=10+10)
 FastInsertWithRangeGroupTestIntervals-4      576B ± 0%      400B ± 0%   -30.56%        (p=0.000 n=10+10)
 DeleteWithRangeGroupTestIntervals-4          576B ± 0%      400B ± 0%   -30.56%        (p=0.000 n=10+10)
@@ -145,14 +129,6 @@ RandomDelete1M-4                           96.0MB ± 0%    38.3MB ± 0%   -60.11
 
 name                                     old allocs/op  new allocs/op  delta
 NewTree-4                                   0.00 ±NaN%     0.00 ±NaN%      ~     (all samples are equal)
-Insert-4                                     8.00 ± 0%      6.00 ± 0%   -25.00%        (p=0.000 n=10+10)
-FastInsert-4                                 8.00 ± 0%      6.00 ± 0%   -25.00%        (p=0.000 n=10+10)
-Delete-4                                     8.00 ± 0%      6.00 ± 0%   -25.00%        (p=0.000 n=10+10)
-Get-4                                        32.0 ± 0%      32.0 ± 0%      ~     (all samples are equal)
-RandomInsert-4                               8.00 ± 0%      6.00 ± 0%   -25.00%        (p=0.000 n=10+10)
-RandomFastInsert-4                           8.00 ± 0%      6.00 ± 0%   -25.00%        (p=0.000 n=10+10)
-RandomDelete-4                               8.00 ± 0%      6.00 ± 0%   -25.00%        (p=0.000 n=10+10)
-RandomGet-4                                  29.9 ±10%      29.3 ± 9%      ~           (p=0.505 n=10+10)
 InsertWithRangeGroupTestIntervals-4          6.00 ± 0%      6.00 ± 0%      ~     (all samples are equal)
 FastInsertWithRangeGroupTestIntervals-4      6.00 ± 0%      6.00 ± 0%      ~     (all samples are equal)
 DeleteWithRangeGroupTestIntervals-4          6.00 ± 0%      6.00 ± 0%      ~     (all samples are equal)
