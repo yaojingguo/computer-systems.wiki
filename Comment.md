@@ -1,6 +1,8 @@
 This implementation does not use a Tree interface which implemented by LLRB based interval tree and B-Tree based interval tree because such an indirection will cause more memory allocations. Instead, it choose LLRB implementation or B-tree implementation based on tags given at build time. The only difference between the old LLRB implementation and the new LLRB implementation is that `Overlapper` is struct instead of a function in the new LLRB implementation.
 
-In all the following report, the first column is for the LLRB implementation in `issue-6465-opt` branch. The second column is for the B-tree implementation in `issue-6465-opt` branch.
+In all the following report, the first column is for the LLRB implementation in `issue-6465-opt` branch. The second column is for the B-tree implementation in `issue-6465-opt` branch. 
+
+`NewTree` for B-tree is more expensive than for LLB because B-tree an additional field `Degree`.
 
 ```
 name                                     old time/op    new time/op    delta
