@@ -6,3 +6,12 @@ In the experiments, YCSB and TPC-C benchmarks are used. A lightweight main memor
 
 TIMESTAMP and MVCC schemes are like the eager validation version of OCC scheme. If an partition scheme optimized for access patterns is present, the scalibility is the best.
 
+2PL schemes:
+ - 2PL with DL_DETECT: do the detection and abort transaction only when the deadlock is about to happen.
+ - 2PL with NO_WAIT:   more eager deadlock detection and transaction abort.
+ - 2PL with WAIT_DIE:  wait some time and then abort if older and abort if younger. 
+T/O:
+ - Basic T/O: copy for read.
+ - MVCC:
+ - OCC: copy for read/write in read phase.
+
