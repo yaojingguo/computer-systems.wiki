@@ -2,12 +2,15 @@
 
 ## High-Performance Concurrency Control Mechanisms for Main-Memory Databases
 
+## Errata-1
+
 Table2
 
 > 
 
 `|200|Tx75|` since End filed already contains a transaction ID. How it can be Infinity?
 
+## Errata-2
 Section 2.6 says:
 
 > If the state of transaction TE is Active or Preparing, V is the latest committed version but there is a later uncommitted version. This is a write-write conflict.
