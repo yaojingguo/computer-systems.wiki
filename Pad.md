@@ -24,7 +24,7 @@ In the second paragraph of section 4.2.2, `WaitForList` should be `WaitingTxnLis
 
 ### Summary
 
-This paper proposes MVCC concurrency scheme for main memory database systems: MVCC optimistic (MV/O) and MVCC pessimistic (MV/L). Both schemes favor writer: make readers wait on writers. And both ensure that transactions never block during normal processing. MV/O ensures serializability by checking read visibility and phantoms at preparation phase. MV/L ensures serializability by using record locks and bucket locks to install wait-for dependencies.
+This paper proposes MVCC concurrency scheme for main memory database systems: MVCC optimistic (MV/O) and MVCC pessimistic (MV/L). Both ensure that transactions never block during normal processing. Instead, they create commit dependencies (make readers wait on writers). MV/O ensures serializability by checking read visibility and phantoms at preparation phase. And it let writer to abort readers. MV/L ensures serializability by using record locks and bucket locks to install wait-for dependencies where writers wait on readers.
 
 A sever with 2 Xeon X5650 CPUs and 48G memory is for evaluating these concurrency schemes. A homogeneous workload and a heterogeneous workload are used for the evaluation. The evaluation shows both schemes perform better than single-locking except under low contention workloads.
 
