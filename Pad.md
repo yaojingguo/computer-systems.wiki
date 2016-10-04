@@ -1,4 +1,9 @@
 # Paper summary
-## Speedy Transactions in Multicore In-Memory Databases
+## SQL Server Column Store Indexes
+### Review
+- optimizer part
+- query 4
+
+
 
 
