@@ -1,8 +1,15 @@
 # Paper summary
-## SQL Server Column Store Indexes
+## H2O: A Hands-free Adaptive Store
 
-This paper introduces SQL server column store index. The column store index is fully integrated with query processing and query optimizer in SQL server. The use of this new index greatly speeds up OLAP queries.Test system: 2 4-core processors, 24G memory, 136G SAS drives in RAID0. Workload is 4 queries from TPC-DS.
+## Morsel-Driven Parallelism: A NUMA-Aware Query Evaluation Framework for the Many-Core Age
 
+## Design and Evaluation of Main Memory Hash Join Algorithms for Multi-core CPUs
+
+## Multi-Core, Main-Memory Joins: Sort vs. Hash Revisited
+
+## Fast Databases with Fast Durability and Recovery Through Multicore Parallelism
+
+## Rethinking Main Memory OLTP Recovery
 
 
 
