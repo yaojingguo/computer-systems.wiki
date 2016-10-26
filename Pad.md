@@ -5,3 +5,19 @@
 ## Fast Databases with Fast Durability and Recovery Through Multicore Parallelism
 
 ## Rethinking Main Memory OLTP Recovery
+1. x
+1. x
+1. x
+1. x
+1. x
+1. x
+1. x
+1. x
+1. x
+1. x
+1. x
+1. x
+1. x
+1. x
+1. x
+1. x
