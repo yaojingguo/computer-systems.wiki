@@ -1,127 +1,33 @@
-`develop-llrb` vs `llrb`
-
+## 查分设计
 ```
-name                               old time/op    new time/op    delta
-Insert100_Cockroach-4                1.91ms ± 8%    1.95ms ±10%    ~           (p=0.529 n=10+10)
-Insert1000_Cockroach-4               10.5ms ± 3%    10.6ms ± 4%    ~           (p=0.247 n=10+10)
-Update100_Cockroach-4                4.39ms ± 7%    4.41ms ± 8%    ~            (p=0.968 n=10+9)
-Update1000_Cockroach-4               26.7ms ± 3%    27.5ms ± 2%  +2.99%        (p=0.000 n=10+10)
-Upsert100_Cockroach-4                5.84ms ± 2%    5.88ms ± 3%    ~           (p=0.529 n=10+10)
-Upsert1000_Cockroach-4               40.2ms ± 2%    41.6ms ± 3%  +3.39%         (p=0.000 n=9+10)
-Delete100_Cockroach-4                1.69ms ± 2%    1.68ms ± 2%    ~             (p=0.546 n=9+9)
-Delete1000_Cockroach-4               12.8ms ± 3%    12.7ms ± 2%    ~             (p=0.136 n=9+9)
-Scan100_Cockroach-4                   355µs ± 1%     350µs ± 1%  -1.49%         (p=0.001 n=9+10)
-Scan1000_Cockroach-4                 2.07ms ± 1%    2.03ms ± 1%  -1.74%          (p=0.001 n=9+9)
-Scan10000_Cockroach-4                19.7ms ± 2%    19.7ms ± 4%    ~            (p=0.549 n=9+10)
-Scan1000Limit100_Cockroach-4          361µs ± 1%     358µs ± 1%    ~             (p=0.113 n=9+9)
-InterleavedSelect1000_Cockroach-4    77.7ms ± 1%    76.1ms ± 1%  -2.07%         (p=0.000 n=9+10)
-TrackChoices100_Cockroach-4          58.5µs ± 4%    57.9µs ± 7%    ~           (p=0.481 n=10+10)
-TrackChoices1000_Cockroach-4         42.5µs ± 2%    42.5µs ± 1%    ~           (p=1.000 n=10+10)
-InsertDistinct100_Cockroach-4        2.27ms ± 8%    2.29ms ± 7%    ~           (p=0.631 n=10+10)
-WideTable100_Cockroach-4             13.0ms ± 6%    13.1ms ± 3%    ~           (p=0.393 n=10+10)
-WideTable1000_Cockroach-4            98.9ms ± 2%    99.2ms ± 3%    ~           (p=0.684 n=10+10)
-
-name                               old alloc/op   new alloc/op   delta
-Insert100_Cockroach-4                 530kB ± 0%     530kB ± 0%  -0.00%          (p=0.001 n=7+8)
-Insert1000_Cockroach-4               4.61MB ± 1%    4.59MB ± 0%    ~            (p=0.515 n=10+8)
-Update100_Cockroach-4                 848kB ± 0%     849kB ± 0%  +0.12%         (p=0.022 n=10+9)
-Update1000_Cockroach-4               7.01MB ± 0%    7.01MB ± 0%    ~           (p=0.393 n=10+10)
-Upsert100_Cockroach-4                 967kB ± 0%     967kB ± 0%    ~           (p=0.143 n=10+10)
-Upsert1000_Cockroach-4               8.20MB ± 0%    8.20MB ± 0%    ~             (p=0.139 n=9+8)
-Delete100_Cockroach-4                 166kB ± 0%     165kB ± 0%    ~           (p=0.315 n=10+10)
-Delete1000_Cockroach-4               1.16MB ± 0%    1.16MB ± 0%    ~           (p=0.190 n=10+10)
-Scan100_Cockroach-4                  53.6kB ± 0%    53.6kB ± 0%  -0.00%          (p=0.001 n=9+8)
-Scan1000_Cockroach-4                  321kB ± 0%     321kB ± 0%    ~            (p=0.561 n=9+10)
-Scan10000_Cockroach-4                5.53MB ± 0%    5.53MB ± 0%    ~            (p=0.905 n=10+9)
-Scan1000Limit100_Cockroach-4         54.1kB ± 0%    54.1kB ± 0%    ~           (p=0.895 n=10+10)
-InterleavedSelect1000_Cockroach-4     791kB ± 0%     791kB ± 0%  -0.02%        (p=0.027 n=10+10)
-TrackChoices100_Cockroach-4          19.2kB ± 0%    19.2kB ± 0%    ~             (p=0.117 n=9+8)
-TrackChoices1000_Cockroach-4         20.5kB ± 0%    20.5kB ± 0%    ~           (p=0.616 n=10+10)
-InsertDistinct100_Cockroach-4         436kB ± 1%     436kB ± 1%    ~           (p=0.853 n=10+10)
-WideTable100_Cockroach-4             2.61MB ± 0%    2.61MB ± 0%    ~           (p=0.315 n=10+10)
-WideTable1000_Cockroach-4            23.6MB ± 0%    23.6MB ± 0%    ~           (p=0.436 n=10+10)
-
-name                               old allocs/op  new allocs/op  delta
-Insert100_Cockroach-4                 2.49k ± 0%     2.49k ± 0%    ~     (all samples are equal)
-Insert1000_Cockroach-4                21.5k ± 0%     21.5k ± 0%    ~            (p=0.329 n=10+8)
-Update100_Cockroach-4                 3.74k ± 0%     3.75k ± 0%  +0.24%         (p=0.040 n=10+9)
-Update1000_Cockroach-4                29.6k ± 0%     29.6k ± 0%    ~           (p=0.188 n=10+10)
-Upsert100_Cockroach-4                 6.13k ± 0%     6.13k ± 0%    ~           (p=0.169 n=10+10)
-Upsert1000_Cockroach-4                47.9k ± 0%     47.9k ± 0%    ~            (p=0.484 n=10+9)
-Delete100_Cockroach-4                 1.75k ± 0%     1.75k ± 0%    ~     (all samples are equal)
-Delete1000_Cockroach-4                12.6k ± 0%     12.6k ± 0%    ~           (p=0.110 n=10+10)
-Scan100_Cockroach-4                     464 ± 0%       464 ± 0%    ~     (all samples are equal)
-Scan1000_Cockroach-4                  2.34k ± 0%     2.34k ± 0%    ~     (all samples are equal)
-Scan10000_Cockroach-4                 21.1k ± 0%     21.1k ± 0%    ~            (p=0.294 n=8+10)
-Scan1000Limit100_Cockroach-4            472 ± 0%       472 ± 0%    ~     (all samples are equal)
-InterleavedSelect1000_Cockroach-4     3.04k ± 0%     3.04k ± 0%  -0.02%         (p=0.029 n=7+10)
-TrackChoices100_Cockroach-4            83.0 ± 0%      83.0 ± 0%    ~     (all samples are equal)
-TrackChoices1000_Cockroach-4           79.0 ± 0%      79.0 ± 0%    ~     (all samples are equal)
-InsertDistinct100_Cockroach-4         3.67k ± 1%     3.67k ± 1%    ~           (p=0.926 n=10+10)
-WideTable100_Cockroach-4              24.3k ± 0%     24.3k ± 0%    ~           (p=0.928 n=10+10)
-WideTable1000_Cockroach-4              226k ± 0%      226k ± 0%    ~           (p=0.382 n=10+10)
++----------+               +---------+
+| 51chafen |               | 托福服务 |
++----------+               +---------+
 ```
 
-`llrb` vs `btree`:
-```
-name                               old time/op    new time/op    delta
-Insert100_Cockroach-4                1.95ms ±10%    1.97ms ± 9%    ~           (p=0.684 n=10+10)
-Insert1000_Cockroach-4               10.6ms ± 4%    10.6ms ± 4%    ~           (p=0.971 n=10+10)
-Update100_Cockroach-4                4.41ms ± 8%    4.76ms ± 7%  +7.91%          (p=0.001 n=9+9)
-Update1000_Cockroach-4               27.5ms ± 2%    28.2ms ± 2%  +2.65%        (p=0.001 n=10+10)
-Upsert100_Cockroach-4                5.88ms ± 3%    5.97ms ± 3%    ~           (p=0.165 n=10+10)
-Upsert1000_Cockroach-4               41.6ms ± 3%    42.0ms ± 2%    ~           (p=0.247 n=10+10)
-Delete100_Cockroach-4                1.68ms ± 2%    1.70ms ± 3%    ~            (p=0.211 n=9+10)
-Delete1000_Cockroach-4               12.7ms ± 2%    12.7ms ± 3%    ~             (p=0.605 n=9+9)
-Scan100_Cockroach-4                   350µs ± 1%     356µs ± 2%  +1.61%        (p=0.002 n=10+10)
-Scan1000_Cockroach-4                 2.03ms ± 1%    2.08ms ± 2%  +2.58%         (p=0.000 n=9+10)
-Scan10000_Cockroach-4                19.7ms ± 4%    20.0ms ± 2%  +1.37%        (p=0.035 n=10+10)
-Scan1000Limit100_Cockroach-4          358µs ± 1%     363µs ± 2%  +1.40%         (p=0.002 n=9+10)
-InterleavedSelect1000_Cockroach-4    76.1ms ± 1%    76.5ms ± 2%    ~            (p=0.065 n=10+9)
-TrackChoices100_Cockroach-4          57.9µs ± 7%    58.0µs ± 4%    ~           (p=0.796 n=10+10)
-TrackChoices1000_Cockroach-4         42.5µs ± 1%    42.9µs ± 3%    ~           (p=0.210 n=10+10)
-InsertDistinct100_Cockroach-4        2.29ms ± 7%    2.18ms ± 6%  -5.06%        (p=0.003 n=10+10)
-WideTable100_Cockroach-4             13.1ms ± 3%    13.0ms ± 3%    ~           (p=0.089 n=10+10)
-WideTable1000_Cockroach-4            99.2ms ± 3%    99.0ms ± 2%    ~           (p=0.912 n=10+10)
+51chafen在新东方的内网，托福服务在阿里云。51chafen和托福服务分别有自己独立的数据库。托福账户和托福成绩保存在51chafen数据库。托福账户状态：
 
-name                               old alloc/op   new alloc/op   delta
-Insert100_Cockroach-4                 530kB ± 0%     530kB ± 0%  -0.02%         (p=0.000 n=8+10)
-Insert1000_Cockroach-4               4.59MB ± 0%    4.61MB ± 1%    ~            (p=0.360 n=8+10)
-Update100_Cockroach-4                 849kB ± 0%     847kB ± 0%  -0.25%         (p=0.000 n=9+10)
-Update1000_Cockroach-4               7.01MB ± 0%    6.99MB ± 0%  -0.27%        (p=0.000 n=10+10)
-Upsert100_Cockroach-4                 967kB ± 0%     955kB ± 0%  -1.28%         (p=0.000 n=10+9)
-Upsert1000_Cockroach-4               8.20MB ± 0%    8.09MB ± 0%  -1.41%          (p=0.000 n=8+9)
-Delete100_Cockroach-4                 165kB ± 0%     165kB ± 0%    ~           (p=0.971 n=10+10)
-Delete1000_Cockroach-4               1.16MB ± 0%    1.16MB ± 0%    ~           (p=0.971 n=10+10)
-Scan100_Cockroach-4                  53.6kB ± 0%    53.5kB ± 0%  -0.15%         (p=0.000 n=8+10)
-Scan1000_Cockroach-4                  321kB ± 0%     321kB ± 0%  -0.03%        (p=0.000 n=10+10)
-Scan10000_Cockroach-4                5.53MB ± 0%    5.53MB ± 0%  -0.00%         (p=0.000 n=9+10)
-Scan1000Limit100_Cockroach-4         54.1kB ± 0%    54.0kB ± 0%  -0.18%         (p=0.000 n=10+8)
-InterleavedSelect1000_Cockroach-4     791kB ± 0%     791kB ± 0%    ~           (p=0.072 n=10+10)
-TrackChoices100_Cockroach-4          19.2kB ± 0%    19.2kB ± 0%  -0.01%          (p=0.006 n=8+8)
-TrackChoices1000_Cockroach-4         20.5kB ± 0%    20.5kB ± 0%    ~           (p=0.753 n=10+10)
-InsertDistinct100_Cockroach-4         436kB ± 1%     432kB ± 1%  -0.70%         (p=0.003 n=10+9)
-WideTable100_Cockroach-4             2.61MB ± 0%    2.61MB ± 0%  -0.19%        (p=0.000 n=10+10)
-WideTable1000_Cockroach-4            23.6MB ± 0%    23.6MB ± 0%    ~            (p=0.515 n=10+8)
+- 新建
+- 需要查分
+- 不需要查分
 
-name                               old allocs/op  new allocs/op  delta
-Insert100_Cockroach-4                 2.49k ± 0%     2.49k ± 0%  -0.04%         (p=0.000 n=10+9)
-Insert1000_Cockroach-4                21.5k ± 0%     21.5k ± 0%  -0.10%         (p=0.008 n=8+10)
-Update100_Cockroach-4                 3.75k ± 0%     3.71k ± 0%  -0.87%         (p=0.000 n=9+10)
-Update1000_Cockroach-4                29.6k ± 0%     29.3k ± 0%  -0.77%        (p=0.000 n=10+10)
-Upsert100_Cockroach-4                 6.13k ± 0%     5.94k ± 0%  -3.14%         (p=0.000 n=10+9)
-Upsert1000_Cockroach-4                47.9k ± 0%     46.0k ± 0%  -3.81%          (p=0.000 n=9+9)
-Delete100_Cockroach-4                 1.75k ± 0%     1.75k ± 0%  -0.11%          (p=0.001 n=8+9)
-Delete1000_Cockroach-4                12.6k ± 0%     12.6k ± 0%  -0.02%        (p=0.001 n=10+10)
-Scan100_Cockroach-4                     464 ± 0%       463 ± 0%  -0.22%        (p=0.000 n=10+10)
-Scan1000_Cockroach-4                  2.34k ± 0%     2.34k ± 0%  -0.04%        (p=0.000 n=10+10)
-Scan10000_Cockroach-4                 21.1k ± 0%     21.1k ± 0%  -0.00%        (p=0.007 n=10+10)
-Scan1000Limit100_Cockroach-4            472 ± 0%       471 ± 0%  -0.21%        (p=0.000 n=10+10)
-InterleavedSelect1000_Cockroach-4     3.04k ± 0%     3.04k ± 0%  -0.04%         (p=0.000 n=10+9)
-TrackChoices100_Cockroach-4            83.0 ± 0%      83.0 ± 0%    ~     (all samples are equal)
-TrackChoices1000_Cockroach-4           79.0 ± 0%      79.0 ± 0%    ~     (all samples are equal)
-InsertDistinct100_Cockroach-4         3.67k ± 1%     3.62k ± 0%  -1.24%         (p=0.000 n=10+9)
-WideTable100_Cockroach-4              24.3k ± 0%     24.2k ± 0%  -0.40%        (p=0.000 n=10+10)
-WideTable1000_Cockroach-4              226k ± 0%      225k ± 0%  -0.52%         (p=0.000 n=10+8)
+工单保存在托福服务的数据库。
 
-```
+托福服务在每一小时的开始为51chafen数据库中处于新建和需要查分状态的托福账户生成工单。爬虫在每小时的5秒之后启动，开始提取工单。每次提取是一个数据库的transaction, 每个交易读取一条工单，删除一条工单。按照以下的顺序进行读取：
+
+1. 满足FIFO的新建托福账户
+1. 需要查分的账户
+
+爬虫在每次为一个托福账户查到新的成绩时，把成绩更新到数据库。
+
+每次51chafen在录入一个新的托福账户时，在托福服务的工单表中插入一条新的工单。以上的工单读取顺序保证新录入的工单会被优先处理。
+
+## 对产品的影响
+每个托福账户应该有一个状态：
+- 有所有的成绩，不需要查分
+- 有还没有查到的成绩，需要查分
+
+
+
+
+
