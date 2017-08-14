@@ -1,7 +1,3 @@
-## yizhihongxing
-publicenemy_no1_al@hotmail.com
-
-
 # Computer System Engineering
 ## Distributed System
 - [MapReduce](wiki/MapReduce)
