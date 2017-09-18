@@ -1,7 +1,6 @@
 # Computer System Engineering
 ## Distributed System
 - [MapReduce](wiki/MapReduce)
-- [GFS](wiki/GFS)
 - [FDS](wiki/FDS)
 - [Kafka](wiki/Kafka)
 - [Bigtable](wiki/Bigtable)
