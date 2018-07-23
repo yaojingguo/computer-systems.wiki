@@ -486,8 +486,11 @@ must keep trying its desired operation (wasting CPU cycles).
 People use spurious wakeup to mean different things. There are two different 
 meanings:
 - [An Introduction to Programming with C# Threads](http://research.microsoft.com/pubs/70177/tr-2005-68.pdf)
-- [Wikipedia entry](http://en.wikipedia.org/wiki/Spurious_wakeup), 
-  java.lang.Object.wait method
+- [Wikipedia entry](http://en.wikipedia.org/wiki/Spurious_wakeup), [java.lang.Object.wait](https://docs.oracle.com/javase/10/docs/api/java/lang/Object.html#wait(long,int))
+
+__References__:
+- [Why does pthread_cond_wait have spurious wakeups?](https://stackoverflow.com/a/8594644/431698)
+- [什么是spurious wakeups（虚假唤醒）](https://blog.csdn.net/Tornado1102/article/details/76158390)
 
 ## Double Checked Locking
 * http://jeremymanson.blogspot.hk/2008/05/double-checked-locking.html
