@@ -2,17 +2,15 @@
 ## Distributed System
 - [MapReduce](wiki/MapReduce)
 - [FDS](wiki/FDS)
-- [Kafka](wiki/Kafka)
 - [Bigtable](wiki/Bigtable)
 - [Paxos](wiki/Paxos)
-- [Dynamo](wiki/Dynamo)
 - [Spanner](wiki/Spanner)
 - [Time and Clocks](wiki/Time)
 - [Consistency](wiki/Consistency)
 - [Concurrency](wiki/Concurrency)
 - [Hadoop](wiki/Hadoop)
 - [Zookeeper](wiki/Zookeeper)
-- [Dremel](wiki/Dremel)
+
 
 ## Network System
 - [Basics](wiki/Basics)
