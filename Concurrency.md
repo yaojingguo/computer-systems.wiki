@@ -478,8 +478,8 @@ But if the bounded buffer is implemented with monitor
 `append`.
 
 The key functionality that a monitor provides is the ability for a thread to wait 
-(release CPU) and get signaled if some other thread sigals it. With only 
-synchronized, the thread can't release CPU since no one will sigals it. So it
+(release CPU) and get signaled if some other thread signals it. With only
+synchronized, the thread can't release CPU since no one will signals it. So it
 must keep trying its desired operation (wasting CPU cycles).
 
 ## Spurious Wakeup
