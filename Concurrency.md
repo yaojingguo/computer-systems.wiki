@@ -169,7 +169,7 @@ Hierarchial locking is to optimize the above trade-off. Compatibility Matrix
 `n` if granting the indented locks ensures lock conflicts. Intention locks are 
 invented to easy the detection of locking conflicts. Without intention locks, 
 transaction must use `S` or 'X' on all levels. For example, if transaction A
-want to update tuple-1 in page-1. Without intention locks, even it uses a `X`
+want to update tuple-1 in page-1. Without intention locks, it uses a `X`
 lock on page-1. No other transactions which needs to update other tuples in
 page-1 will be locked. So without intention locks, hierarchical locking does 
 not works. 
