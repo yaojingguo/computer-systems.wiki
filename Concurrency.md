@@ -159,7 +159,7 @@ Intention locks:
 
 Why intension locks? 
 
-[2] is paper by Jim Gary to propose hierarchial locking and intention locks. The following
+[2] is a paper by Jim Gary to propose hierarchial locking and intention locks. The following
 text from [2] gives the purpose of intention locks:
 
 > In order to lock a subtree rooted at node R in share or exclusive mode it is
