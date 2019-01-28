@@ -159,7 +159,8 @@ Intention locks:
 
 Why intension locks? 
 
-[Granularity of Locks and Degrees of Consistency in a Shared Data Base](http://jimgray.azurewebsites.net/papers/granularity%20of%20locks%20and%20degrees%20of%20consistency%20rj%201654.pdf) explains it well:
+[2] is paper by Jim Gary to propose hierarchial locking and intention locks. The following
+text from [2] gives the purpose of intention locks:
 
 > In order to lock a subtree rooted at node R in share or exclusive mode it is
 > important to prevent share or exclusive locks in the ancestors of R which
@@ -168,6 +169,29 @@ Why intension locks?
 > node to be locked in share or exclusive mode. These tags signal the fact that
 > locking is being done at a "finer" level and prevent implicitly or explicitly
 > exclusive or share locks on the ancestors.
+
+And here are some other texts from [2] related to intention locks:
+
+> The three modes: X, S and I are incompatible with one another, but distinct
+> S requests may be granted together and distinct I request may be granted
+> together.
+
+> Share mode allows reading but not modification of the corresponding resource by
+> the requestor and by other transactions.
+
+> The semantics of exclusive mode is that the grantee may read and modify the
+> resource while the exclusive lock is set.
+
+> Intention mode was introduced to be incompatible with share and exclusive mode
+> (to prevent share and exclusive locks). However, intention mode is compatible
+> with itself since two transactions having intention access to a node will
+> explicitly lock descendants of the node in X, S or I mode and thereby will either
+> be compatible with one another or will be scheduled on the basis of their
+> requests at the finer level. For example, two transactions can be concurrently
+> granted the data base and some area and some file in intention mode. In this
+> case their explicit locks on records in the file will resolve any conflicts
+> among them.
+
 
 Compatibility Matrix
 
@@ -545,3 +569,4 @@ With volatile, synchronization-order consistency demands that r1 can
  * [Write–write conflict](http://en.wikipedia.org/wiki/Write%E2%80%93write_conflict)
 
 [1]: http://dl.acm.org/citation.cfm?id=7266 "Transaction management in the R* distributed database management system"
+[2: ]http://jimgray.azurewebsites.net/papers/granularity%20of%20locks%20and%20degrees%20of%20consistency%20rj%201654.pdf "Granularity of Locks and Degrees of Consistency in a Shared Data Base"
