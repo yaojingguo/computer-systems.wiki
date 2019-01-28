@@ -569,4 +569,4 @@ With volatile, synchronization-order consistency demands that r1 can
  * [Write–write conflict](http://en.wikipedia.org/wiki/Write%E2%80%93write_conflict)
 
 [1]: http://dl.acm.org/citation.cfm?id=7266 "Transaction management in the R* distributed database management system"
-[2: ]http://jimgray.azurewebsites.net/papers/granularity%20of%20locks%20and%20degrees%20of%20consistency%20rj%201654.pdf "Granularity of Locks and Degrees of Consistency in a Shared Data Base"
+[2]: http://jimgray.azurewebsites.net/papers/granularity%20of%20locks%20and%20degrees%20of%20consistency%20rj%201654.pdf "Granularity of Locks and Degrees of Consistency in a Shared Data Base"
