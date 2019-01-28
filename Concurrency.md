@@ -155,7 +155,9 @@ Intention locks:
 - IX: Intention Exclusive
 - SIX: S + IX
 
-Why intension locks?
+Why intension locks? 
+
+[Granularity of Locks and Degrees of Consistency in a Shared Data Base](http://jimgray.azurewebsites.net/papers/granularity%20of%20locks%20and%20degrees%20of%20consistency%20rj%201654.pdf) explains it well:
 
 > In order to lock a subtree rooted at node R in share or exclusive mode it is
 > important to prevent share or exclusive locks in the ancestors of R which
