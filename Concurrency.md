@@ -155,6 +155,17 @@ Intention locks:
 - IX: Intention Exclusive
 - SIX: S + IX
 
+Why intension locks?
+
+> In order to lock a subtree rooted at node R in share or exclusive mode it is
+> important to prevent share or exclusive locks in the ancestors of R which
+> implicitly lock R and its descendants. Hence a new access mode, intention mode
+> (I), is introduced. Intention mode is used to "tag" (lock) all ancestors of a
+> node to be locked in share or exclusive mode. These tags signal the fact that
+> locking is being done at a "finer" level and prevent implicitly or explicitly
+> exclusive or share locks on the ancestors.
+
+
 Hierarchial locking is to optimize the above trade-off. Compatibility Matrix
 
 |     | IS | IX | S | SIX | X |
@@ -201,17 +212,7 @@ Hierarchial Locking Rules:
 |IS or S | IS or IX |
 |IX, SIX or X | IX or SIX |
 
-Hierarchial locking rules together with intention locks aims to reduce potential 
-conflicts. The goal is to detect conflicts as earliest as possible. Detecting 
-conflicts earlier means to abort transaction earlier. Aborting transaction 
-earlier means only a small portion of work which has been done and needs to be 
-undone.
 
-Every transaction first declares its intentions at the beginning with intention 
-locks and acquire actual locks during its execution. This pattern works because
-a transaction usually does not know the exact operations which need to be performed at 
-its beginning. But it usally has an overview of what it is going to do. 
-Intention locks captures such an overview.
 
 - IS on a page: read some tuples in a page
 - IX on a page: write some tuples in a page
