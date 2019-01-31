@@ -560,7 +560,7 @@ an uninitialized helper instance. `w2 w3 r1 w1`.
 With volatile, synchronization-order consistency demands that r1 can 
 </pre>
 
-## Excerpt from [2]
+## Excerpts from [2]
 
 > The three modes: X, S and I are incompatible with one another, but distinct
 > S requests may be granted together and distinct I request may be granted
