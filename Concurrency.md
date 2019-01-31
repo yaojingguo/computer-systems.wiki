@@ -560,6 +560,28 @@ an uninitialized helper instance. `w2 w3 r1 w1`.
 With volatile, synchronization-order consistency demands that r1 can 
 </pre>
 
+## Excerpt from [2]
+
+> The three modes: X, S and I are incompatible with one another, but distinct
+> S requests may be granted together and distinct I request may be granted
+> together.
+
+> Share mode allows reading but not modification of the corresponding resource by
+> the requestor and by other transactions.
+
+> The semantics of exclusive mode is that the grantee may read and modify the
+> resource while the exclusive lock is set.
+
+> Intention mode was introduced to be incompatible with share and exclusive mode
+(to prevent share and exclusive locks). However, intention mode is compatible
+> with itself since two transactions having intention access to a node will
+> explicitly lock descendants of the node in X, S or I mode and thereby will either
+> be compatible with one another or will be scheduled on the basis of their
+> requests at the finer level. For example, two transactions can be concurrently
+> granted the data base and some area and some file in intention mode. In this
+> case their explicit locks on records in the file will resolve any conflicts
+> among them.
+
 ## Reference
  * [Concurrency Control and Recovery](http://db.csail.mit.edu/6.830/lectures/franklin97concurrency.pdf)
  * http://en.wikipedia.org/wiki/Two-phase_locking
