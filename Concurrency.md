@@ -585,7 +585,7 @@ With volatile, synchronization-order consistency demands that r1 can
 ## Reference
  * [Concurrency Control and Recovery](http://db.csail.mit.edu/6.830/lectures/franklin97concurrency.pdf)
  * http://en.wikipedia.org/wiki/Two-phase_locking
- * The Serializability of Concurrent Database Updates
+ * [The Serializability of Concurrent Database Updates](https://dl.acm.org/citation.cfm?id=322158)
  * [Write–read conflict](http://en.wikipedia.org/wiki/Write%E2%80%93read_conflict)
  * [Read–write conflict](http://en.wikipedia.org/wiki/Read%E2%80%93write_conflict)
  * [Write–write conflict](http://en.wikipedia.org/wiki/Write%E2%80%93write_conflict)
